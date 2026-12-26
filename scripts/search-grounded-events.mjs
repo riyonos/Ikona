@@ -233,7 +233,8 @@ async function callGemini(prompt) {
     }
     const errBody = await res.text().catch(() => '');
     lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 260)}`;
-    if (res.status === 429 || res.status === 404) continue;
+    console.log(`  ! ${lastErr}`);
+    if (res.status === 429 || res.status === 404 || res.status === 400) continue;
     throw new Error(lastErr);
   }
   throw new Error(lastErr);
