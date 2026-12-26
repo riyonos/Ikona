@@ -53,11 +53,13 @@ export const ChurchMapView: React.FC<ChurchMapViewProps> = ({
 
   // Build self-contained Leaflet + CartoDB HTML document
   const html = useMemo(() => {
-    const bg = isDark ? '#0D0E12' : '#EFECE4';
-    const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const bg = isDark ? '#181A20' : '#E8E3D8';
+    // Esri World Gray Canvas: ultra-clean metro-style basemap (zero API key, no highway clutter)
+    const tileUrl =
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
     const tileFilter = isDark
-      ? 'invert(100%) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.22)'
-      : 'sepia(0.24) brightness(0.97) contrast(0.92) saturate(0.35)';
+      ? 'invert(92%) brightness(0.96) contrast(1.08) saturate(0)'
+      : 'sepia(0.18) brightness(0.98) contrast(0.95) saturate(0.25)';
     const pinColor = isDark ? '#D4AF37' : '#B88D1D';
     const pinStroke = isDark ? '#0D0E12' : '#FFFFFF';
     const clusterBg = isDark ? 'rgba(212, 175, 55, 0.22)' : 'rgba(184, 141, 29, 0.20)';
@@ -121,8 +123,8 @@ export const ChurchMapView: React.FC<ChurchMapViewProps> = ({
     }).setView([42.5, -94.0], 3);
 
     L.tileLayer('${tileUrl}', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap',
+      maxZoom: 16,
+      attribution: '© Esri © OpenStreetMap',
     }).addTo(map);
 
     const parishes = ${pinsJson};
@@ -210,7 +212,7 @@ export const ChurchMapView: React.FC<ChurchMapViewProps> = ({
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0D0E12' : '#EFECE4', borderColor: theme.border }]}>
       <TypedWebView
-        key={`${isDark ? 'osm-dark' : 'osm-light'}-${parishes.length}`}
+        key={`${isDark ? 'gray-dark-v2' : 'gray-light-v2'}-${parishes.length}`}
         ref={webViewRef}
         source={{ html }}
         originWhitelist={['*']}

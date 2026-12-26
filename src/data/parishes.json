@@ -551,7 +551,8 @@
     "lng": -87.9065374,
     "website": "http://www.stbasilchurch.org",
     "facebook": "https://www.facebook.com/StBasilOfOstrog/",
-    "eventsUrl": "https://stbasilchurch.org/calendar/"
+    "eventsUrl": "https://stbasilchurch.org/calendar/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?height=600&wkst=1&bgcolor=%23ffffff&ctz=America%2FChicago&showTabs=1&src=c2FpbnRiYXNpbGNhbGVuZGFyQGdtYWlsLmNvbQ&color=%234285F4"
   },
   {
     "id": "serborth-248",
@@ -1214,7 +1215,8 @@
     "address": "601 South Harrisburg Street, Oberlin, PA 17113",
     "lat": 40.231757,
     "lng": -76.804649,
-    "website": "http://stnicholassteelton.org/"
+    "website": "http://stnicholassteelton.org/",
+    "facebook": "https://www.facebook.com/StNicholasChurchSteelton"
   },
   {
     "id": "serborth-224",
@@ -1303,7 +1305,8 @@
     "lat": 28.725978,
     "lng": -81.360596,
     "website": "http://www.svetapetka.org",
-    "facebook": "https://www.facebook.com/StPetka"
+    "facebook": "https://www.facebook.com/StPetka",
+    "eventsUrl": "https://svetapetka.org/category/events/"
   },
   {
     "id": "serborth-387",
@@ -1333,7 +1336,8 @@
     "lat": 42.333409,
     "lng": -87.9473553,
     "website": "http://www.stsavamonastery.org/",
-    "eventsUrl": "https://stsavamonastery.org/calendar/"
+    "eventsUrl": "https://stsavamonastery.org/calendar/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?src=77a940fcdffec40a37f0b399e15f0d41b11a48028916eb8e33bcf038bef422d7%40group.calendar.google.com&ctz=America%2FChicago&hl=en&showTitle=0&showPrint=0&showCalendars=0&showTz=0&mode=MONTH"
   },
   {
     "id": "serborth-263",
@@ -1478,7 +1482,8 @@
     "address": "41 Alewife Brook Parkway, Cambridge, MA 02140",
     "lat": 42.4033517,
     "lng": -71.133981,
-    "website": "http://www.stsavaboston.org"
+    "website": "http://www.stsavaboston.org",
+    "facebook": "https://www.facebook.com/SerbianOrthodoxChurchBoston"
   },
   {
     "id": "serborth-350",
@@ -1559,7 +1564,8 @@
     "lat": 42.333409,
     "lng": -87.9473553,
     "website": "http://www.stsavamonastery.org/",
-    "eventsUrl": "https://stsavamonastery.org/calendar/"
+    "eventsUrl": "https://stsavamonastery.org/calendar/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?src=77a940fcdffec40a37f0b399e15f0d41b11a48028916eb8e33bcf038bef422d7%40group.calendar.google.com&ctz=America%2FChicago&hl=en&showTitle=0&showPrint=0&showCalendars=0&showTz=0&mode=MONTH"
   },
   {
     "id": "serborth-217",

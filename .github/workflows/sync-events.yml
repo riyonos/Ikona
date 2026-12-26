@@ -21,15 +21,20 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Extract event flyers from public parish websites (if GEMINI_API_KEY set)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/extract-flyers.mjs
+
       - name: Crawl parish .ics and Google Calendar feeds
         run: node scripts/sync-ics-events.mjs
 
       - name: Commit updated parishEvents.json if changed
         run: |
-          if [ -n "$(git status --porcelain src/data/parishEvents.json)" ]; then
+          if [ -n "$(git status --porcelain src/data/parishEvents.json src/data/flyerEvents.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/data/parishEvents.json
+            git add src/data/parishEvents.json src/data/flyerEvents.json
             git commit -m "chore(events): daily parish events sync"
             git push
           else

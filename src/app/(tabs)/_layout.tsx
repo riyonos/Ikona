@@ -69,14 +69,14 @@ const TabIconAtlas: React.FC<{ color: string }> = ({ color }) => (
 
 const TabIconMap: React.FC<{ color: string }> = ({ color }) => (
   <Svg width={TAB_ICON_SIZE} height={TAB_ICON_SIZE} viewBox="0 0 24 24" fill="none">
+    <Rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke={color} strokeWidth={1.6} />
     <Path
-      d="M12 21C12 21 18.5 14.8 18.5 10A6.5 6.5 0 0 0 5.5 10C5.5 14.8 12 21 12 21Z"
+      d="M3.5 11.5L20.5 7.5M9.5 3.5L13 20.5"
       stroke={color}
-      strokeWidth={1.6}
+      strokeWidth={1.4}
       strokeLinecap="round"
-      strokeLinejoin="round"
     />
-    <Circle cx="12" cy="10" r="2.4" stroke={color} strokeWidth={1.6} />
+    <Circle cx="15" cy="14" r="2" fill={color} />
   </Svg>
 );
 

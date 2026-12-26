@@ -141,8 +141,33 @@ for (const parish of parishes) {
   }
 }
 
+// Merge curated flyer/manual events & extracted public-website flyer events
+for (const extraFile of ['src/data/manualEvents.json', 'src/data/flyerEvents.json']) {
+  const extraPath = path.resolve(extraFile);
+  if (!fs.existsSync(extraPath)) continue;
+  const extras = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
+  for (const ev of extras) {
+    const startDate = new Date(ev.startIso);
+    if (Number.isNaN(startDate.getTime()) || startDate < now) continue;
+    const dedupeKey = `${ev.parishId}:${(ev.title?.en || '').toLowerCase()}:${ev.startIso.slice(0, 10)}`;
+    if (seenKeys.has(dedupeKey)) continue;
+    seenKeys.add(dedupeKey);
+    events.push({
+      id: ev.id,
+      parishId: ev.parishId,
+      title: ev.title,
+      description: ev.description,
+      startIso: ev.startIso,
+      endIso: ev.endIso,
+      sourceType: ev.sourceType || 'website',
+      sourceLabel: ev.sourceLabel,
+      sourceUrl: ev.sourceUrl,
+    });
+  }
+}
+
 events.sort((a, b) => new Date(a.startIso).getTime() - new Date(b.startIso).getTime());
 const outPath = path.resolve('src/data/parishEvents.json');
 fs.writeFileSync(outPath, JSON.stringify(events, null, 2), 'utf8');
-console.log(`\nTotal REAL upcoming events (next 90 days): ${events.length}`);
+console.log(`\nTotal REAL upcoming events (next 120 days + flyers): ${events.length}`);
 console.log(`Wrote ${outPath}`);

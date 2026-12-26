@@ -34,6 +34,23 @@
     "sourceUrl": "https://www.stelijahaliquippa.com"
   },
   {
+    "id": "serborth-231-78soll2do9h12bo3i2p80o7on8@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "No Folklore or Cultural Classes",
+      "en": "No Folklore or Cultural Classes"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-01-01T00:00:00",
+    "endIso": "2027-01-02T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
+  },
+  {
     "id": "serborth-343-5v2cqsc7chs2enhcdqh37emhd1@g",
     "parishId": "serborth-343",
     "title": {
@@ -85,6 +102,90 @@
     "sourceUrl": "https://www.stelijahaliquippa.com"
   },
   {
+    "id": "serborth-231-78soll2do9h12bo3i2p80o7on8@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "No Folklore or Cultural Classes",
+      "en": "No Folklore or Cultural Classes"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-01-08T00:00:00",
+    "endIso": "2027-01-09T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
+  },
+  {
+    "id": "serborth-231-10i705blfd5qqd2jrdjs8pl9bt@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "Sunday School Reunion Party",
+      "en": "Sunday School Reunion Party"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-01-08T00:00:00",
+    "endIso": "2027-01-09T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
+  },
+  {
+    "id": "serborth-231-78soll2do9h12bo3i2p80o7on8@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "Folklore & Cultural Classes Resume",
+      "en": "Folklore & Cultural Classes Resume"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-01-15T18:00:00",
+    "endIso": "2027-01-15T22:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
+  },
+  {
+    "id": "serborth-316-srpska-nova-godina-2027-01-16",
+    "parishId": "serborth-316",
+    "title": {
+      "sr": "Српска Нова Година — Proslava",
+      "en": "Srpska Nova Godina Celebration"
+    },
+    "description": {
+      "sr": "Дођите да заједно дочекамо Српску Нову Годину!\n\nЛокација: Dorothy Benson Hall, Sandy Springs\nМузика уживо: Sasa & Jasmina (Chicago)\nУлазница: $70 по одраслој особи (вечера и десерт укључени). Деца до 12 година бесплатно, 12–18 година 50% попуста.\nУживо музика, храна и пиће.",
+      "en": "Let's welcome the Serbian New Year together!\n\nVenue: Dorothy Benson Hall, Sandy Springs\nLive Entertainment: Sasa & Jasmina (Chicago)\nTickets: $70.00 per adult (dinner & desserts included). Kids up to 12 FREE, ages 12–18 50% off.\nLive music, food & drinks."
+    },
+    "startIso": "2027-01-16T18:00:00",
+    "sourceType": "facebook",
+    "sourceLabel": "facebook.com/Atlantaserbs",
+    "sourceUrl": "https://www.facebook.com/Atlantaserbs/"
+  },
+  {
+    "id": "serborth-231-0ofc0h2k1pfeu05i5eb9ps38ci@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "Church Annual Assembly",
+      "en": "Church Annual Assembly"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-01-17T18:00:00",
+    "endIso": "2027-01-17T21:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
+  },
+  {
     "id": "serborth-343-4jmkt2dee1kp3ukfhokffrfugh@g",
     "parishId": "serborth-343",
     "title": {
@@ -117,6 +218,40 @@
     "sourceType": "website",
     "sourceLabel": "stjohnthewonderworker.org",
     "sourceUrl": "http://stjohnthewonderworker.org/"
+  },
+  {
+    "id": "serborth-231-4t7hciesfpujg6tc8rpa9i1omf@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "St. Sava Celebration- School Slava - Banquet & Program",
+      "en": "St. Sava Celebration- School Slava - Banquet & Program"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-01-30T00:00:00",
+    "endIso": "2027-01-31T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
+  },
+  {
+    "id": "serborth-231-2bpklvcijreku3nae7ucncnka5@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "Divine Liturgy - Meeting of Our Lord",
+      "en": "Divine Liturgy - Meeting of Our Lord"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-02-15T16:00:00",
+    "endIso": "2027-02-15T17:30:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
   },
   {
     "id": "serborth-343-5gl7a2nrd7quo92usfqdt6uhrt@g",
