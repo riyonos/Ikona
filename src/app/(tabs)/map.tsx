@@ -79,6 +79,16 @@ const DirectionsIcon: React.FC<{ color: string; size?: number }> = ({ color, siz
   </Svg>
 );
 
+const ShareSmallIcon: React.FC<{ color: string; size?: number }> = ({ color, size = 14 }) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <Circle cx="18" cy="5.5" r="2.5" stroke={color} strokeWidth={1.8} />
+    <Circle cx="6" cy="12" r="2.5" stroke={color} strokeWidth={1.8} />
+    <Circle cx="18" cy="18.5" r="2.5" stroke={color} strokeWidth={1.8} />
+    <Line x1="8.2" y1="10.8" x2="15.8" y2="6.7" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
+    <Line x1="8.2" y1="13.2" x2="15.8" y2="17.3" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
+  </Svg>
+);
+
 const GlobeSmallIcon: React.FC<{ color: string; size?: number }> = ({ color, size = 14 }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="12" cy="12" r="9" stroke={color} strokeWidth={1.7} />
@@ -210,6 +220,58 @@ const DIOCESE_CHIPS: { key: DioceseId | 'all'; sr: string; en: string }[] = [
   { key: 'canada', sr: 'Канада', en: 'Canada' },
 ];
 
+type EventCategoryKey = 'all' | 'festivals' | 'holidays' | 'food' | 'music' | 'social';
+type DateRangePreset = 'any' | '7d' | '30d' | '90d' | 'custom';
+
+const EVENT_CATEGORY_CHIPS: { key: EventCategoryKey; sr: string; en: string; re?: RegExp }[] = [
+  { key: 'all', sr: 'Све', en: 'All' },
+  {
+    key: 'festivals',
+    sr: 'Фестивали',
+    en: 'Festivals',
+    re: /(fest|serbfest|srbfest|fair|vašar|vasar|bazaar|bazar|carnival|ethnic|heritage)/i,
+  },
+  {
+    key: 'holidays',
+    sr: 'Празници / Слава',
+    en: 'Holidays / Slava',
+    re: /(nova godina|new year|doček|docek|božić|bozic|badnj|sveti sava|savindan|st\.?\s*sava|slava|easter|vaskrs|vidovdan|christmas|vrbica|bogojavlj|đurđev|nikoljdan)/i,
+  },
+  {
+    key: 'food',
+    sr: 'Храна / Колачи',
+    en: 'Food & Bake Sales',
+    re: /(dinner|večera|vecera|fish\s*fry|pig\s*roast|lamb\s*roast|roast|pečenje|paprika|gula|sarma|ćevap|cevap|bake|cookie|pita|burek|štrudl|krofne|kolač|kolac|wheat\s*grass|breakfast|lunch|brunch|bbq|roštilj|sale|takeout|order|deadline)/i,
+  },
+  {
+    key: 'music',
+    sr: 'Музика / Фолклор',
+    en: 'Music & Folklore',
+    re: /(kolo|folklor|choir|hor|concert|koncert|music|muzika|band|tambur|gusl|carol|sing|dance|dj|žurka|zurka|harmonik)/i,
+  },
+  {
+    key: 'social',
+    sr: 'Забава / Хуманит.',
+    en: 'Parties & Social',
+    re: /(party|zabav|veselj|gala|banquet|bingo|raffle|trivia|movie|fundrais|humanitar|auction|mixer|youth|mladi|kids|dečij|camp|picnic|piknik|golf|bowling|tournament|turnir|lecture|predav|workshop)/i,
+  },
+];
+
+function toDateInputStr(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function matchesEventCategory(ev: ParishEvent, cat: EventCategoryKey): boolean {
+  if (cat === 'all') return true;
+  const def = EVENT_CATEGORY_CHIPS.find((c) => c.key === cat);
+  if (!def?.re) return true;
+  const text = `${ev.title.en} ${ev.title.sr} ${ev.description.en} ${ev.description.sr}`;
+  return def.re.test(text);
+}
+
 export default function MapScreen() {
   const { theme, script, t, savedEvents, toggleSavedEvent } = useApp();
   const liveEvents = useLiveParishEvents();
@@ -230,6 +292,56 @@ export default function MapScreen() {
   const [filterHasWebsite, setFilterHasWebsite] = useState(false);
   const [filterHasSocial, setFilterHasSocial] = useState(false);
   const [filterHasCalendar, setFilterHasCalendar] = useState(false);
+
+  // Events search & filters
+  const [eventQuery, setEventQuery] = useState('');
+  const [eventFilterOpen, setEventFilterOpen] = useState(false);
+  const [eventFilterDiocese, setEventFilterDiocese] = useState<DioceseId | 'all'>('all');
+  const [eventFilterCountry, setEventFilterCountry] = useState<'all' | 'US' | 'CA'>('all');
+  const [eventFilterCategory, setEventFilterCategory] = useState<EventCategoryKey[]>([]);
+  const [eventDatePreset, setEventDatePreset] = useState<DateRangePreset>('any');
+  const [eventDateFrom, setEventDateFrom] = useState('');
+  const [eventDateTo, setEventDateTo] = useState('');
+
+  const toggleEventCategory = (key: EventCategoryKey) => {
+    if (key === 'all') {
+      setEventFilterCategory([]);
+      return;
+    }
+    setEventFilterCategory((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
+    );
+  };
+
+  const activeEventFilterCount =
+    (eventFilterDiocese !== 'all' ? 1 : 0) +
+    (eventFilterCountry !== 'all' ? 1 : 0) +
+    eventFilterCategory.length +
+    (eventDatePreset !== 'any' || eventDateFrom.trim() || eventDateTo.trim() ? 1 : 0);
+
+  const resetEventFilters = () => {
+    setEventFilterDiocese('all');
+    setEventFilterCountry('all');
+    setEventFilterCategory([]);
+    setEventDatePreset('any');
+    setEventDateFrom('');
+    setEventDateTo('');
+  };
+
+  const applyDatePreset = (preset: DateRangePreset) => {
+    setEventDatePreset(preset);
+    if (preset === 'any') {
+      setEventDateFrom('');
+      setEventDateTo('');
+      return;
+    }
+    if (preset === 'custom') return;
+    const start = new Date();
+    const days = preset === '7d' ? 7 : preset === '30d' ? 30 : 90;
+    const end = new Date(start.getTime() + days * 24 * 60 * 60 * 1000);
+    setEventDateFrom(toDateInputStr(start));
+    setEventDateTo(toDateInputStr(end));
+  };
 
   const parishById = useMemo(() => {
     const map: Record<string, Parish> = {};
@@ -315,86 +427,140 @@ export default function MapScreen() {
 
   const filteredEvents = useMemo(() => {
     const savedSet = new Set(savedEvents ?? []);
+    const q = eventQuery.trim().toLowerCase();
+    const fromTime = /^\d{4}-\d{2}-\d{2}$/.test(eventDateFrom.trim())
+      ? new Date(`${eventDateFrom.trim()}T00:00:00`).getTime()
+      : null;
+    const toTime = /^\d{4}-\d{2}-\d{2}$/.test(eventDateTo.trim())
+      ? new Date(`${eventDateTo.trim()}T23:59:59`).getTime()
+      : null;
+
     return [...liveEvents]
       .filter((ev) => {
-        if (selectedParishId && ev.parishId !== selectedParishId) return false;
         if (viewFilter === 'saved' && !savedSet.has(ev.id)) return false;
-        return true;
+        const p = parishById[ev.parishId];
+        if (eventFilterDiocese !== 'all' && p?.diocese !== eventFilterDiocese) return false;
+        if (eventFilterCountry !== 'all' && p?.country !== eventFilterCountry) return false;
+        if (
+          eventFilterCategory.length > 0 &&
+          !eventFilterCategory.some((cat) => matchesEventCategory(ev, cat))
+        ) {
+          return false;
+        }
+        const evTime = new Date(ev.startIso).getTime();
+        if (fromTime !== null && evTime < fromTime) return false;
+        if (toTime !== null && evTime > toTime) return false;
+        if (!q) return true;
+        return (
+          ev.title.en.toLowerCase().includes(q) ||
+          ev.title.sr.toLowerCase().includes(q) ||
+          ev.description.en.toLowerCase().includes(q) ||
+          ev.description.sr.toLowerCase().includes(q) ||
+          ev.sourceLabel.toLowerCase().includes(q) ||
+          (p?.name.en.toLowerCase().includes(q) ?? false) ||
+          (p?.city.toLowerCase().includes(q) ?? false) ||
+          (p?.region.toLowerCase().includes(q) ?? false)
+        );
       })
       .sort((a, b) => {
+        const diff = new Date(a.startIso).getTime() - new Date(b.startIso).getTime();
+        if (diff !== 0) return diff;
         if (userCoords) {
           const da = distanceByParishId[a.parishId] ?? Number.POSITIVE_INFINITY;
           const db = distanceByParishId[b.parishId] ?? Number.POSITIVE_INFINITY;
-          if (da !== db) return da - db;
+          return da - db;
         }
-        return new Date(a.startIso).getTime() - new Date(b.startIso).getTime();
+        return 0;
       });
-  }, [liveEvents, selectedParishId, viewFilter, savedEvents, userCoords, distanceByParishId]);
+  }, [
+    liveEvents,
+    viewFilter,
+    savedEvents,
+    userCoords,
+    distanceByParishId,
+    parishById,
+    eventQuery,
+    eventFilterDiocese,
+    eventFilterCountry,
+    eventFilterCategory,
+    eventDateFrom,
+    eventDateTo,
+  ]);
 
   const savedCount = (savedEvents ?? []).length;
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.bg }]}>
       {/* Top Half (or Full Screen) Interactive Themed Map */}
-      <View style={isFullscreen ? styles.mapFullscreen : styles.mapHalf}>
+      <View
+        style={isFullscreen ? styles.mapFullscreen : styles.mapHalf}
+        pointerEvents={churchEventsSheetOpen || Boolean(activeEvent) ? 'none' : 'auto'}
+      >
         <ChurchMapView
           parishes={PARISHES}
           selectedParishId={selectedParishId}
-          onSelectParish={setSelectedParishId}
+          onSelectParish={(id) => {
+            if (id === null && (churchEventsSheetOpen || Boolean(activeEvent))) return;
+            setSelectedParishId(id);
+            if (!isFullscreen && id) {
+              setChurchEventsSheetOpen(true);
+            }
+          }}
           isFullscreen={isFullscreen}
           onToggleFullscreen={() => setIsFullscreen((v) => !v)}
         />
-
-        {/* Floating bottom parish pill when full-screen and a church is selected */}
-        {isFullscreen && selectedParish && (
-          <View
-            style={[
-              styles.fullscreenParishPill,
-              {
-                backgroundColor: theme.surface + 'F2',
-                borderColor: theme.goldBorder,
-              },
-              theme.cardShadow,
-            ]}
-          >
-            <View style={{ flex: 1, gap: 3 }}>
-              <Text style={[styles.fullscreenPillTitle, { color: theme.textPrimary }]} numberOfLines={2}>
-                {t(selectedParish.name)}
-              </Text>
-              <Text style={[styles.fullscreenPillSub, { color: theme.textSecondary }]} numberOfLines={1}>
-                {selectedParish.address}
-              </Text>
-              {(distanceByParishId[selectedParish.id] !== undefined ||
-                (eventCountByParish[selectedParish.id] ?? 0) > 0) && (
-                <Text style={[styles.fullscreenPillSub, { color: theme.gold }]} numberOfLines={1}>
-                  {[
-                    distanceByParishId[selectedParish.id] !== undefined
-                      ? formatDistance(distanceByParishId[selectedParish.id])
-                      : null,
-                    (eventCountByParish[selectedParish.id] ?? 0) > 0
-                      ? `${eventCountByParish[selectedParish.id]} ${t({
-                          sr: 'дог.',
-                          en: eventCountByParish[selectedParish.id] === 1 ? 'event' : 'events',
-                        })}`
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' • ')}
-                </Text>
-              )}
-            </View>
-            <Pressable
-              hitSlop={8}
-              onPress={() => setChurchEventsSheetOpen(true)}
-              style={[styles.fullscreenPillBtn, { backgroundColor: theme.gold }]}
-            >
-              <Text numberOfLines={1} style={styles.fullscreenPillBtnText}>
-                {t({ sr: 'Догађаји ›', en: 'See Events ›' })}
-              </Text>
-            </Pressable>
-          </View>
-        )}
       </View>
+
+      {/* Floating bottom parish pill as a sibling outside WebView so Android never delays touches */}
+      {isFullscreen && selectedParish && (
+        <View
+          collapsable={false}
+          style={[
+            styles.fullscreenParishPill,
+            {
+              backgroundColor: theme.surface + 'F2',
+              borderColor: theme.goldBorder,
+            },
+            theme.cardShadow,
+          ]}
+        >
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text style={[styles.fullscreenPillTitle, { color: theme.textPrimary }]} numberOfLines={2}>
+              {t(selectedParish.name)}
+            </Text>
+            <Text style={[styles.fullscreenPillSub, { color: theme.textSecondary }]} numberOfLines={1}>
+              {selectedParish.address}
+            </Text>
+            {(distanceByParishId[selectedParish.id] !== undefined ||
+              (eventCountByParish[selectedParish.id] ?? 0) > 0) && (
+              <Text style={[styles.fullscreenPillSub, { color: theme.gold }]} numberOfLines={1}>
+                {[
+                  distanceByParishId[selectedParish.id] !== undefined
+                    ? formatDistance(distanceByParishId[selectedParish.id])
+                    : null,
+                  (eventCountByParish[selectedParish.id] ?? 0) > 0
+                    ? `${eventCountByParish[selectedParish.id]} ${t({
+                        sr: 'дог.',
+                        en: eventCountByParish[selectedParish.id] === 1 ? 'event' : 'events',
+                      })}`
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(' • ')}
+              </Text>
+            )}
+          </View>
+          <Pressable
+            hitSlop={10}
+            onPress={() => setChurchEventsSheetOpen(true)}
+            style={[styles.fullscreenPillBtn, { backgroundColor: theme.gold }]}
+          >
+            <Text numberOfLines={1} style={styles.fullscreenPillBtnText}>
+              {t({ sr: 'Догађаји ›', en: 'See Events ›' })}
+            </Text>
+          </Pressable>
+        </View>
+      )}
 
       {/* Bottom Half: Filter Bar + Events List */}
       {!isFullscreen && (
@@ -560,36 +726,42 @@ export default function MapScreen() {
             </>
           ) : (
             <>
-
-          {/* Selected Church Banner */}
-          {selectedParish && (
-            <View style={[styles.churchCard, { backgroundColor: theme.surface, borderColor: theme.goldBorder }]}>
-              <View style={{ flex: 1, gap: 4 }}>
-                <View style={styles.churchTitleRow}>
-                  <Text style={[styles.churchName, { color: theme.textPrimary, flex: 1 }]} numberOfLines={2}>
-                    {t(selectedParish.name)}
-                  </Text>
-                  <Pressable
-                    onPress={() => setSelectedParishId(null)}
-                    hitSlop={8}
-                    style={styles.churchDismissBtn}
-                    accessibilityLabel="Clear selected parish"
-                  >
-                    <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
-                      <Path d="M18 6L6 18M6 6L18 18" stroke={theme.textSecondary} strokeWidth={2.1} strokeLinecap="round" />
-                    </Svg>
-                  </Pressable>
+              <View style={styles.parishSearchRow}>
+                <View style={[styles.parishSearchBox, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+                  <TextInput
+                    value={eventQuery}
+                    onChangeText={setEventQuery}
+                    placeholder={t({ sr: 'Претражи догађај, град...', en: 'Search events, keywords, city...' })}
+                    placeholderTextColor={theme.textMuted}
+                    style={[styles.parishSearchInput, { color: theme.textPrimary }]}
+                  />
+                  {eventQuery.length > 0 && (
+                    <Pressable onPress={() => setEventQuery('')} hitSlop={8}>
+                      <Text style={{ color: theme.textSecondary, fontSize: 16 }}>×</Text>
+                    </Pressable>
+                  )}
                 </View>
-                <Text style={[styles.churchMeta, { color: theme.textSecondary }]} numberOfLines={1}>
-                  {selectedParish.address}
-                  {distanceByParishId[selectedParish.id] !== undefined
-                    ? ` • ${formatDistance(distanceByParishId[selectedParish.id])}`
-                    : ''}
-                </Text>
-                <ParishLinksGrid parish={selectedParish} theme={theme} t={t} />
+
+                <Pressable
+                  onPress={() => setEventFilterOpen(true)}
+                  style={[
+                    styles.parishFilterBtn,
+                    {
+                      backgroundColor: activeEventFilterCount > 0 ? theme.goldSoft : theme.surface,
+                      borderColor: activeEventFilterCount > 0 ? theme.gold : theme.border,
+                    },
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel="Filter events"
+                >
+                  <FilterIcon color={activeEventFilterCount > 0 ? theme.gold : theme.textSecondary} size={18} />
+                  {activeEventFilterCount > 0 && (
+                    <View style={[styles.filterBadgeDot, { backgroundColor: theme.gold }]}>
+                      <Text style={styles.filterBadgeDotText}>{activeEventFilterCount}</Text>
+                    </View>
+                  )}
+                </Pressable>
               </View>
-            </View>
-          )}
 
           {/* Events List */}
           <FlatList
@@ -618,20 +790,9 @@ export default function MapScreen() {
                     <Text style={[styles.eventDate, { color: theme.gold }]} numberOfLines={1}>
                       {formatEventDate(ev.startIso)}
                     </Text>
-                    <View style={styles.cardBadgesRow}>
-                      {distanceByParishId[ev.parishId] !== undefined && (
-                        <View style={[styles.sourcePill, { backgroundColor: theme.goldSoft, borderColor: theme.goldBorder }]}>
-                          <Text numberOfLines={1} style={[styles.sourcePillText, { color: theme.gold }]}>
-                            {formatDistance(distanceByParishId[ev.parishId])}
-                          </Text>
-                        </View>
-                      )}
-                      <View style={[styles.sourcePill, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-                        <Text numberOfLines={1} style={[styles.sourcePillText, { color: theme.textSecondary }]}>
-                          {t(SOURCE_LABELS[ev.sourceType])}
-                        </Text>
-                      </View>
-                    </View>
+                    {isSaved && viewFilter !== 'saved' && (
+                      <BookmarkRibbonIcon color={theme.gold} filled size={15} />
+                    )}
                   </View>
 
                   <Text style={[styles.eventTitle, { color: theme.textPrimary }]} numberOfLines={2}>
@@ -644,11 +805,20 @@ export default function MapScreen() {
                     </Text>
                   )}
 
-                  {isSaved && (
-                    <Text style={[styles.savedBadge, { color: theme.gold }]}>
-                      ★ {t({ sr: 'У праћењу', en: 'Tracked' })}
-                    </Text>
-                  )}
+                  <View style={[styles.cardBadgesRow, { marginTop: 4 }]}>
+                    <View style={[styles.sourcePill, { backgroundColor: theme.bg, borderColor: theme.border }]}>
+                      <Text numberOfLines={1} style={[styles.sourcePillText, { color: theme.textSecondary }]}>
+                        {t(SOURCE_LABELS[ev.sourceType])}
+                      </Text>
+                    </View>
+                    {distanceByParishId[ev.parishId] !== undefined && (
+                      <View style={[styles.sourcePill, { backgroundColor: theme.goldSoft, borderColor: theme.goldBorder }]}>
+                        <Text numberOfLines={1} style={[styles.sourcePillText, { color: theme.gold }]}>
+                          {formatDistance(distanceByParishId[ev.parishId])}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
                 </Pressable>
               );
             }}
@@ -658,8 +828,9 @@ export default function MapScreen() {
         </View>
       )}
 
-      {/* In-Map Church Events Bottom Sheet (keeps user in full-screen map) */}
+      {/* In-Map Church Events Bottom Sheet (inline overlay avoids Android Modal/WebView stalls) */}
       <BottomSheet
+        inline
         visible={churchEventsSheetOpen && Boolean(selectedParish)}
         onClose={() => setChurchEventsSheetOpen(false)}
       >
@@ -728,23 +899,32 @@ export default function MapScreen() {
         )}
       </BottomSheet>
 
-      {/* Parish Directory Filter Sheet */}
-      <BottomSheet visible={parishFilterOpen} onClose={() => setParishFilterOpen(false)}>
+      {/* Events Filter Sheet */}
+      <BottomSheet visible={eventFilterOpen} onClose={() => setEventFilterOpen(false)}>
         <Text style={[styles.sheetTitle, { color: theme.textPrimary }]}>
-          {t({ sr: 'Филтери парохија', en: 'Filter Parishes' })}
+          {t({ sr: 'Филтери догађаја', en: 'Filter Events' })}
         </Text>
 
+        {/* 1. Date Range */}
         <View style={styles.filterSection}>
           <Text style={[styles.filterSectionLabel, { color: theme.textSecondary }]}>
-            {t({ sr: 'ЕПАРХИЈА', en: 'DIOCESE' })}
+            {t({ sr: 'ДАТУМ / ПЕРИОД', en: 'DATE RANGE' })}
           </Text>
           <View style={styles.filterChipWrap}>
-            {DIOCESE_CHIPS.map((opt) => {
-              const active = filterDiocese === opt.key;
+            {(
+              [
+                { key: 'any', sr: 'Било кад', en: 'Any' },
+                { key: '7d', sr: '7 дана', en: '7 Days' },
+                { key: '30d', sr: '30 дана', en: '30 Days' },
+                { key: '90d', sr: '90 дана', en: '90 Days' },
+                { key: 'custom', sr: 'Избор', en: 'Custom' },
+              ] as { key: DateRangePreset; sr: string; en: string }[]
+            ).map((opt) => {
+              const active = eventDatePreset === opt.key;
               return (
                 <Pressable
                   key={opt.key}
-                  onPress={() => setFilterDiocese(opt.key)}
+                  onPress={() => applyDatePreset(opt.key)}
                   style={[
                     styles.modalFilterChip,
                     {
@@ -753,7 +933,134 @@ export default function MapScreen() {
                     },
                   ]}
                 >
-                  <Text numberOfLines={1} style={[styles.modalFilterChipText, { color: active ? theme.gold : theme.textSecondary }]}>
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.modalFilterChipText, { color: active ? theme.gold : theme.textSecondary }]}
+                  >
+                    {t({ sr: opt.sr, en: opt.en })}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <View style={styles.dateRangeRow}>
+            <View style={[styles.dateInputBox, { backgroundColor: theme.bg, borderColor: theme.border }]}>
+              <Text style={[styles.dateInputLabel, { color: theme.textMuted }]}>
+                {t({ sr: 'Од', en: 'From' })}
+              </Text>
+              <TextInput
+                value={eventDateFrom}
+                onChangeText={(v) => {
+                  setEventDatePreset('custom');
+                  setEventDateFrom(v);
+                }}
+                placeholder="YYYY-MM-DD"
+                placeholderTextColor={theme.textMuted}
+                style={[styles.dateInput, { color: theme.textPrimary }]}
+              />
+            </View>
+            <View style={[styles.dateInputBox, { backgroundColor: theme.bg, borderColor: theme.border }]}>
+              <Text style={[styles.dateInputLabel, { color: theme.textMuted }]}>
+                {t({ sr: 'До', en: 'To' })}
+              </Text>
+              <TextInput
+                value={eventDateTo}
+                onChangeText={(v) => {
+                  setEventDatePreset('custom');
+                  setEventDateTo(v);
+                }}
+                placeholder="YYYY-MM-DD"
+                placeholderTextColor={theme.textMuted}
+                style={[styles.dateInput, { color: theme.textPrimary }]}
+              />
+            </View>
+          </View>
+        </View>
+
+        {/* 2. Country (auto-syncs Diocese) */}
+        <View style={styles.filterSection}>
+          <Text style={[styles.filterSectionLabel, { color: theme.textSecondary }]}>
+            {t({ sr: 'ДРЖАВА', en: 'COUNTRY' })}
+          </Text>
+          <View style={styles.filterChipWrap}>
+            {(
+              [
+                { key: 'all', label: t({ sr: 'Све', en: 'All' }) },
+                { key: 'US', label: 'USA' },
+                { key: 'CA', label: 'Canada' },
+              ] as const
+            ).map((opt) => {
+              const active = eventFilterCountry === opt.key;
+              return (
+                <Pressable
+                  key={opt.key}
+                  onPress={() => {
+                    setEventFilterCountry(opt.key);
+                    if (opt.key === 'CA') {
+                      setEventFilterDiocese('canada');
+                    } else {
+                      setEventFilterDiocese('all');
+                    }
+                  }}
+                  style={[
+                    styles.modalFilterChip,
+                    {
+                      backgroundColor: active ? theme.goldSoft : theme.bg,
+                      borderColor: active ? theme.gold : theme.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.modalFilterChipText, { color: active ? theme.gold : theme.textSecondary }]}
+                  >
+                    {opt.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+
+        {/* 3. Diocese */}
+        <View style={styles.filterSection}>
+          <Text style={[styles.filterSectionLabel, { color: theme.textSecondary }]}>
+            {t({ sr: 'ЕПАРХИЈА', en: 'DIOCESE' })}
+          </Text>
+          <View style={styles.filterChipWrap}>
+            {DIOCESE_CHIPS.map((opt) => {
+              const active =
+                opt.key === 'all'
+                  ? eventFilterDiocese === 'all' && eventFilterCountry === 'all'
+                  : eventFilterDiocese === opt.key ||
+                    (eventFilterCountry === 'US' &&
+                      eventFilterDiocese === 'all' &&
+                      (opt.key === 'east' || opt.key === 'midwest' || opt.key === 'west'));
+              return (
+                <Pressable
+                  key={opt.key}
+                  onPress={() => {
+                    setEventFilterDiocese(opt.key);
+                    if (opt.key === 'canada') {
+                      setEventFilterCountry('CA');
+                    } else if (opt.key === 'east' || opt.key === 'midwest' || opt.key === 'west') {
+                      setEventFilterCountry('US');
+                    } else {
+                      setEventFilterCountry('all');
+                    }
+                  }}
+                  style={[
+                    styles.modalFilterChip,
+                    {
+                      backgroundColor: active ? theme.goldSoft : theme.bg,
+                      borderColor: active ? theme.gold : theme.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.modalFilterChipText, { color: active ? theme.gold : theme.textSecondary }]}
+                  >
                     {t({ sr: opt.sr, en: opt.en })}
                   </Text>
                 </Pressable>
@@ -762,6 +1069,71 @@ export default function MapScreen() {
           </View>
         </View>
 
+        {/* 4. Category */}
+        <View style={styles.filterSection}>
+          <Text style={[styles.filterSectionLabel, { color: theme.textSecondary }]}>
+            {t({ sr: 'КАТЕГОРИЈА', en: 'CATEGORY' })}
+          </Text>
+          <View style={styles.filterChipWrap}>
+            {EVENT_CATEGORY_CHIPS.map((opt) => {
+              const active =
+                opt.key === 'all'
+                  ? eventFilterCategory.length === 0
+                  : eventFilterCategory.includes(opt.key);
+              return (
+                <Pressable
+                  key={opt.key}
+                  onPress={() => toggleEventCategory(opt.key)}
+                  style={[
+                    styles.modalFilterChip,
+                    {
+                      backgroundColor: active ? theme.goldSoft : theme.bg,
+                      borderColor: active ? theme.gold : theme.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.modalFilterChipText, { color: active ? theme.gold : theme.textSecondary }]}
+                  >
+                    {t({ sr: opt.sr, en: opt.en })}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+
+        <View style={styles.actionRow}>
+          <Pressable
+            onPress={resetEventFilters}
+            style={[styles.modalSecondaryBtn, { backgroundColor: theme.bg, borderColor: theme.border }]}
+          >
+            <Text numberOfLines={1} style={[styles.actionBtnText, { color: theme.textPrimary }]}>
+              {t({ sr: 'Поништи', en: 'Reset' })}
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setEventFilterOpen(false)}
+            style={[styles.modalApplyBtn, { backgroundColor: theme.gold }]}
+          >
+            <Text numberOfLines={1} style={styles.primaryBtnText}>
+              {t({
+                sr: `Прикажи (${filteredEvents.length})`,
+                en: `Show (${filteredEvents.length})`,
+              })}
+            </Text>
+          </Pressable>
+        </View>
+      </BottomSheet>
+
+      {/* Parish Directory Filter Sheet */}
+      <BottomSheet visible={parishFilterOpen} onClose={() => setParishFilterOpen(false)}>
+        <Text style={[styles.sheetTitle, { color: theme.textPrimary }]}>
+          {t({ sr: 'Филтери парохија', en: 'Filter Parishes' })}
+        </Text>
+
+        {/* 1. Country (auto-syncs Diocese) */}
         <View style={styles.filterSection}>
           <Text style={[styles.filterSectionLabel, { color: theme.textSecondary }]}>
             {t({ sr: 'ДРЖАВА', en: 'COUNTRY' })}
@@ -778,7 +1150,14 @@ export default function MapScreen() {
               return (
                 <Pressable
                   key={opt.key}
-                  onPress={() => setFilterCountry(opt.key)}
+                  onPress={() => {
+                    setFilterCountry(opt.key);
+                    if (opt.key === 'CA') {
+                      setFilterDiocese('canada');
+                    } else {
+                      setFilterDiocese('all');
+                    }
+                  }}
                   style={[
                     styles.modalFilterChip,
                     {
@@ -789,6 +1168,50 @@ export default function MapScreen() {
                 >
                   <Text numberOfLines={1} style={[styles.modalFilterChipText, { color: active ? theme.gold : theme.textSecondary }]}>
                     {opt.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+
+        {/* 2. Diocese */}
+        <View style={styles.filterSection}>
+          <Text style={[styles.filterSectionLabel, { color: theme.textSecondary }]}>
+            {t({ sr: 'ЕПАРХИЈА', en: 'DIOCESE' })}
+          </Text>
+          <View style={styles.filterChipWrap}>
+            {DIOCESE_CHIPS.map((opt) => {
+              const active =
+                opt.key === 'all'
+                  ? filterDiocese === 'all' && filterCountry === 'all'
+                  : filterDiocese === opt.key ||
+                    (filterCountry === 'US' &&
+                      filterDiocese === 'all' &&
+                      (opt.key === 'east' || opt.key === 'midwest' || opt.key === 'west'));
+              return (
+                <Pressable
+                  key={opt.key}
+                  onPress={() => {
+                    setFilterDiocese(opt.key);
+                    if (opt.key === 'canada') {
+                      setFilterCountry('CA');
+                    } else if (opt.key === 'east' || opt.key === 'midwest' || opt.key === 'west') {
+                      setFilterCountry('US');
+                    } else {
+                      setFilterCountry('all');
+                    }
+                  }}
+                  style={[
+                    styles.modalFilterChip,
+                    {
+                      backgroundColor: active ? theme.goldSoft : theme.bg,
+                      borderColor: active ? theme.gold : theme.border,
+                    },
+                  ]}
+                >
+                  <Text numberOfLines={1} style={[styles.modalFilterChipText, { color: active ? theme.gold : theme.textSecondary }]}>
+                    {t({ sr: opt.sr, en: opt.en })}
                   </Text>
                 </Pressable>
               );
@@ -850,7 +1273,11 @@ export default function MapScreen() {
       </BottomSheet>
 
       {/* Event Details Unified Bottom Sheet */}
-      <BottomSheet visible={Boolean(activeEvent && activeParish)} onClose={() => setActiveEvent(null)}>
+      <BottomSheet
+        inline
+        visible={Boolean(activeEvent && activeParish)}
+        onClose={() => setActiveEvent(null)}
+      >
         {activeEvent && activeParish && (
           <View style={styles.sheetBody}>
             <Text style={[styles.sheetEyebrow, { color: theme.gold }]}>
@@ -865,8 +1292,8 @@ export default function MapScreen() {
             <Pressable
               onPress={() => {
                 setSelectedParishId(activeParish.id);
-                setViewFilter('all');
                 setActiveEvent(null);
+                setChurchEventsSheetOpen(true);
               }}
               style={[styles.sheetChurchBtn, { backgroundColor: theme.bg, borderColor: theme.border }]}
             >
@@ -894,7 +1321,7 @@ export default function MapScreen() {
               </Text>
             </Pressable>
 
-            {/* Action Grid: Track | Directions | Share */}
+            {/* Action Grid: Save | Directions | Share */}
             <View style={styles.actionRow}>
               <Pressable
                 onPress={() => toggleSavedEvent(activeEvent.id)}
@@ -910,6 +1337,11 @@ export default function MapScreen() {
                   },
                 ]}
               >
+                <BookmarkRibbonIcon
+                  color={(savedEvents ?? []).includes(activeEvent.id) ? theme.gold : theme.textPrimary}
+                  filled={(savedEvents ?? []).includes(activeEvent.id)}
+                  size={15}
+                />
                 <Text
                   numberOfLines={1}
                   style={[
@@ -923,7 +1355,7 @@ export default function MapScreen() {
                 >
                   {(savedEvents ?? []).includes(activeEvent.id)
                     ? t({ sr: 'Сачувано', en: 'Saved' })
-                    : t({ sr: 'Прати', en: 'Track' })}
+                    : t({ sr: 'Сачувај', en: 'Save' })}
                 </Text>
               </Pressable>
 
@@ -931,6 +1363,7 @@ export default function MapScreen() {
                 onPress={() => openParishDirections(activeParish)}
                 style={[styles.actionBtn, { backgroundColor: theme.bg, borderColor: theme.border }]}
               >
+                <DirectionsIcon color={theme.textPrimary} size={15} />
                 <Text numberOfLines={1} style={[styles.actionBtnText, { color: theme.textPrimary }]}>
                   {t({ sr: 'Путања', en: 'Directions' })}
                 </Text>
@@ -948,6 +1381,7 @@ export default function MapScreen() {
                 }
                 style={[styles.actionBtn, { backgroundColor: theme.bg, borderColor: theme.border }]}
               >
+                <ShareSmallIcon color={theme.textPrimary} size={14} />
                 <Text numberOfLines={1} style={[styles.actionBtnText, { color: theme.textPrimary }]}>
                   {t({ sr: 'Подели', en: 'Share' })}
                 </Text>
@@ -1296,6 +1730,8 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 11,
     borderWidth: 1,
+    flexDirection: 'row',
+    gap: 5,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 8,
@@ -1408,5 +1844,32 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  dateRangeRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 2,
+  },
+  dateInputBox: {
+    flex: 1,
+    height: 40,
+    borderRadius: 10,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  dateInputLabel: {
+    fontFamily: FONTS.sansSemiBold,
+    fontSize: 11.5,
+    includeFontPadding: false,
+  },
+  dateInput: {
+    flex: 1,
+    fontFamily: FONTS.sansRegular,
+    fontSize: 12.5,
+    paddingVertical: 0,
+    includeFontPadding: false,
   },
 });

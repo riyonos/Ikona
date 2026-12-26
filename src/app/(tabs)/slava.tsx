@@ -7,7 +7,7 @@
  * - Friends & Family Slava Tracker with searchable guest saint picker.
  * - Serbian Orthodox Slava customs & traditions guide.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -18,7 +18,6 @@ import {
   View,
 } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
-import { AnimatedAccordion } from '../../components/AnimatedAccordion';
 import { useApp, type SlavaChecklistState } from '../../context/AppContext';
 import { HYMNS } from '../../data/hymns';
 import type { Bi } from '../../data/types';
@@ -50,6 +49,7 @@ export default function SlavaScreen() {
     openProfile,
     checklist,
     toggleChecklistItem,
+    syncChecklistCycle,
     taggedSlave,
     addTaggedSlava,
     removeTaggedSlava,
@@ -59,7 +59,6 @@ export default function SlavaScreen() {
   const [showSlavaHymnModal, setShowSlavaHymnModal] = useState(false);
   const [showFriendSlavaModal, setShowFriendSlavaModal] = useState(false);
   const [friendSlavaSearch, setFriendSlavaSearch] = useState('');
-  const [traditionsExpanded, setTraditionsExpanded] = useState(false);
 
   // Guest tagger inputs
   const [guestName, setGuestName] = useState('');
@@ -95,6 +94,13 @@ export default function SlavaScreen() {
   }, [today, curYear, mySlavaSaint]);
 
   const daysUntilSlava = nextSlavaJdn !== null ? nextSlavaJdn - today : null;
+
+  // Reset the Slava prep checklist automatically once this year's Slava passes
+  useEffect(() => {
+    if (nextSlavaJdn !== null) {
+      syncChecklistCycle(nextSlavaJdn);
+    }
+  }, [nextSlavaJdn, syncChecklistCycle]);
 
   const slavaHymns = useMemo(
     () => (mySlavaSaint ? HYMNS.filter((h) => h.refId === mySlavaSaint.id) : []),
@@ -344,84 +350,6 @@ export default function SlavaScreen() {
             </Text>
           </Pressable>
         </View>
-      </View>
-
-      {/* 3. Slava Customs & Liturgical Guide (Accordion) */}
-      <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border, ...theme.cardShadow }]}>
-        <Pressable
-          onPress={() => setTraditionsExpanded((v) => !v)}
-          style={styles.traditionsHeaderRow}
-        >
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>
-              {t({ sr: 'ОБИЧАЈИ И ПОРЕДАК', en: 'TRADITIONS & LITURGICAL ORDER' })}
-            </Text>
-            <Text style={[styles.traditionsTitle, { color: theme.textPrimary }]}>
-              {t({ sr: 'Четири славска знамења', en: 'The Four Sacred Slava Symbols' })}
-            </Text>
-          </View>
-          <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
-            <Path
-              d={traditionsExpanded ? 'M6 15L12 9L18 15' : 'M6 9L12 15L18 9'}
-              stroke={theme.gold}
-              strokeWidth={1.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </Svg>
-        </Pressable>
-
-        <AnimatedAccordion expanded={traditionsExpanded}>
-          <View style={styles.traditionsBody}>
-            <View style={[styles.traditionItem, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-              <Text style={[styles.traditionName, { color: theme.gold }]}>
-                {t({ sr: '1. Славски колач', en: '1. Festive Slava Bread (Kolač)' })}
-              </Text>
-              <Text style={[styles.traditionDesc, { color: theme.textSecondary }]}>
-                {t({
-                  sr: 'Представља Хлеб Живота – самога Господа Исуса Христа. Меси се од чистог пшеничног брашна и освештане водице, украшен знаком крста и словима ИС ХС НИ КА.',
-                  en: 'Represents the Bread of Life — our Lord Jesus Christ. Kneaded from pure wheat flour and blessed water, adorned with the Cross and the seal IS XS NI KA.',
-                })}
-              </Text>
-            </View>
-
-            <View style={[styles.traditionItem, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-              <Text style={[styles.traditionName, { color: theme.gold }]}>
-                {t({ sr: '2. Славско жито (кољиво)', en: '2. Slava Wheat (Koljivo)' })}
-              </Text>
-              <Text style={[styles.traditionDesc, { color: theme.textSecondary }]}>
-                {t({
-                  sr: 'Симбол васкрсења и вечног живота. Спрема се за све светитеље, укључујући и Светог Архангела Михаила и Светог Илију, јер су пред Богом сви живи.',
-                  en: 'Symbol of resurrection and eternal life. Prepared for all saints, including Saint Archangel Michael and Saint Elijah, because before God all are alive.',
-                })}
-              </Text>
-            </View>
-
-            <View style={[styles.traditionItem, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-              <Text style={[styles.traditionName, { color: theme.gold }]}>
-                {t({ sr: '3. Воштана славска свећа', en: '3. Beeswax Slava Candle' })}
-              </Text>
-              <Text style={[styles.traditionDesc, { color: theme.textSecondary }]}>
-                {t({
-                  sr: 'Симболише светлост Христову која обасјава свакога човека и чистоту приноса од чистог пчелињег воска.',
-                  en: 'Symbolizes the Light of Christ illuminating every human being, offered from pure beeswax.',
-                })}
-              </Text>
-            </View>
-
-            <View style={[styles.traditionItem, { backgroundColor: theme.bg, borderColor: theme.border }]}>
-              <Text style={[styles.traditionName, { color: theme.gold }]}>
-                {t({ sr: '4. Црвено вино', en: '4. Red Wine' })}
-              </Text>
-              <Text style={[styles.traditionDesc, { color: theme.textSecondary }]}>
-                {t({
-                  sr: 'Симболише Крв Христову која се излила за спасење света. Вином се прелива славски колач и жито приликом свештеничког резања колача.',
-                  en: 'Symbolizes the Precious Blood of Christ poured out for the salvation of the world. Used to cross the bread and wheat during the priestly rite.',
-                })}
-              </Text>
-            </View>
-          </View>
-        </AnimatedAccordion>
       </View>
 
       {/* Slava Troparion & Kontakion Modal */}

@@ -48,6 +48,7 @@ interface PersistedState {
   mySlavaId: string;
   myNameDayId: string;
   checklist: SlavaChecklistState;
+  checklistCycleJdn?: number;
   taggedSlave: TaggedSlavaGuest[];
   bookmarkedPrayers: string[];
   savedEvents: string[];
@@ -113,6 +114,7 @@ interface AppContextValue extends PersistedState {
   setMySlavaId: (saintId: string) => void;
   setMyNameDayId: (saintId: string) => void;
   toggleChecklistItem: (key: keyof SlavaChecklistState) => void;
+  syncChecklistCycle: (nextSlavaJdn: number) => void;
   addTaggedSlava: (contactName: string, saintId: string, note?: string) => void;
   removeTaggedSlava: (id: string) => void;
   toggleBookmarkPrayer: (prayerId: string) => void;
@@ -251,6 +253,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const toggleChecklistItem = useCallback(
     (key: keyof SlavaChecklistState) =>
       persist((p) => ({ ...p, checklist: { ...p.checklist, [key]: !p.checklist[key] } })),
+    [persist],
+  );
+
+  // Automatically resets the Slava prep checklist once the tracked Slava date has passed
+  const syncChecklistCycle = useCallback(
+    (nextSlavaJdn: number) =>
+      persist((p) => {
+        if (p.checklistCycleJdn === nextSlavaJdn) return p;
+        const shouldReset =
+          typeof p.checklistCycleJdn === 'number' && p.checklistCycleJdn < nextSlavaJdn;
+        return {
+          ...p,
+          checklistCycleJdn: nextSlavaJdn,
+          checklist: shouldReset
+            ? {
+                zito: false,
+                kolac: false,
+                sveca: false,
+                tamjan: false,
+                vino: false,
+                spisak: false,
+              }
+            : p.checklist,
+        };
+      }),
     [persist],
   );
 
@@ -393,6 +420,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setMySlavaId,
       setMyNameDayId,
       toggleChecklistItem,
+      syncChecklistCycle,
       addTaggedSlava,
       removeTaggedSlava,
       toggleBookmarkPrayer,
@@ -438,6 +466,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setMySlavaId,
       setMyNameDayId,
       toggleChecklistItem,
+      syncChecklistCycle,
       addTaggedSlava,
       removeTaggedSlava,
       toggleBookmarkPrayer,

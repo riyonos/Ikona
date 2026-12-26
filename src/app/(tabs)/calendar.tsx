@@ -623,6 +623,7 @@ export default function CalendarScreen() {
         <DaySaintHeroCard
           info={selectedInfo}
           showReadingsAction
+          showFastBadge
           onOpenReadings={() => openDayDetail(calSelectedJdn)}
         />
       )}

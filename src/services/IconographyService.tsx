@@ -77,6 +77,7 @@ export const SaintIconFrame: React.FC<SaintIconFrameProps> = ({
   const { theme } = useApp();
   const [resolvedMap, setResolvedMap] = useState<{ id: string; url: string } | null>(null);
   const [failedId, setFailedId] = useState<string | null>(null);
+  const [retryState, setRetryState] = useState<{ id: string; attempt: number } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -98,6 +99,7 @@ export const SaintIconFrame: React.FC<SaintIconFrameProps> = ({
   const uri =
     resolvedMap?.id === saint.id ? resolvedMap.url : (saint.icon ?? null);
   const failed = failedId === saint.id;
+  const retryAttempt = retryState?.id === saint.id ? retryState.attempt : 0;
 
   const [fadeAnim] = useState(() => new Animated.Value(uri && loadedUriCache.has(uri) ? 1 : 0));
   const [loadedUri, setLoadedUri] = useState<string | null>(null);
@@ -144,7 +146,7 @@ export const SaintIconFrame: React.FC<SaintIconFrameProps> = ({
       {uri && !failed && (
         <Animated.View style={[styles.imageLayer, { opacity: fadeAnim }]}>
           <Image
-            key={uri}
+            key={`${uri}-${retryAttempt}`}
             source={{
               uri,
               headers: IMAGE_HEADERS,
@@ -154,6 +156,14 @@ export const SaintIconFrame: React.FC<SaintIconFrameProps> = ({
             fadeDuration={0}
             onLoad={handleLoad}
             onError={() => {
+              // On first launch, Wikimedia can transiently fail/rate-limit once.
+              // Retry the actual saint icon once before falling back to a generic category icon.
+              if (retryAttempt < 1) {
+                setTimeout(() => {
+                  setRetryState({ id: saint.id, attempt: 1 });
+                }, 800);
+                return;
+              }
               const catFallback = CATEGORY_DEFAULT_ICON[saint.category];
               if (catFallback && uri !== catFallback) {
                 setResolvedMap({ id: saint.id, url: catFallback });

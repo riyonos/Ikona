@@ -4,9 +4,9 @@
  * Full-text searchable index of all Saints throughout the liturgical year
  * with portrait icons, date header (Gregorian red/primary + Julian muted, no weekday),
  * Saint title, Feast/Slava rank subtitle, fasting rule icon on the right,
- * and butter-smooth AnimatedAccordion expandable biographies with 1-tap Day Detail.
+ * and instant navigation to the full SaintDetailModal page (zero list jump).
  */
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   FlatList,
   Pressable,
@@ -16,7 +16,6 @@ import {
   View,
 } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
-import { AnimatedAccordion } from '../../components/AnimatedAccordion';
 import { BottomSheet } from '../../components/BottomSheet';
 import { FastingGlyph } from '../../components/FastingIcons';
 import { useApp } from '../../context/AppContext';
@@ -27,19 +26,6 @@ import { ALL_SAINTS } from '../../engine/liturgicalDay';
 import { MONTHS_SHORT, UI_STRINGS } from '../../i18n/strings';
 import { SaintIconFrame } from '../../services/IconographyService';
 import { FONTS } from '../../theme/theme';
-
-const BookLineIcon: React.FC<{ color: string; size?: number }> = ({ color, size = 15 }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M12 6C10.2 4.6 7.5 4.2 4.5 5V18.5C7.5 17.7 10.2 18.1 12 19.5C13.8 18.1 16.5 17.7 19.5 18.5V5C16.5 4.2 13.8 4.6 12 6Z"
-      stroke={color}
-      strokeWidth={1.7}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <Line x1="12" y1="6" x2="12" y2="19.5" stroke={color} strokeWidth={1.6} />
-  </Svg>
-);
 
 const FilterIcon: React.FC<{ color: string; size?: number }> = ({ color, size = 18 }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
@@ -75,17 +61,13 @@ const CATEGORY_FILTERS: { key: SaintCategory | 'all'; label: Bi }[] = [
 ];
 
 export default function SaintsScreen() {
-  const { theme, t, openDayDetail, openFastingSheet } = useApp();
+  const { theme, t, openSaintDetail, openFastingSheet } = useApp();
 
   const [query, setQuery] = useState('');
   const [onlySlave, setOnlySlave] = useState(false);
   const [selectedRank, setSelectedRank] = useState<FeastRank | 'all'>('all');
   const [selectedCategory, setSelectedCategory] = useState<SaintCategory | 'all'>('all');
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
-  const [expandedSaintId, setExpandedSaintId] = useState<string | null>(null);
-  const listRef = useRef<FlatList<SaintEntry>>(null);
-  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const collapsedHeightsRef = useRef<Record<string, number>>({});
 
   const activeFilterCount =
     (onlySlave ? 1 : 0) +
@@ -133,58 +115,27 @@ export default function SaintsScreen() {
     });
   }, [sortedSaints, query, onlySlave, selectedRank, selectedCategory, curYear, t]);
 
-  const handleToggleSaint = (id: string, index: number) => {
-    const isOpening = expandedSaintId !== id;
-    setExpandedSaintId(isOpening ? id : null);
-    if (scrollTimerRef.current) {
-      clearTimeout(scrollTimerRef.current);
-      scrollTimerRef.current = null;
-    }
-    if (isOpening) {
-      scrollTimerRef.current = setTimeout(() => {
-        // Compute exact pixel offset from measured collapsed row heights above this card
-        // so FlatList never mis-estimates with an expanded card's height and jumps.
-        let offset = 0;
-        for (let i = 0; i < index; i++) {
-          const item = filteredSaints[i];
-          offset += (collapsedHeightsRef.current[item.id] ?? 92) + 10;
-        }
-        listRef.current?.scrollToOffset({
-          offset,
-          animated: true,
-        });
-      }, 240);
-    }
-  };
-
-  const renderSaintItem = ({ item: saint, index }: { item: SaintEntry; index: number }) => {
+  const renderSaintItem = ({ item: saint }: { item: SaintEntry }) => {
     const jdn = julianToJdn(curYear, saint.jm, saint.jd);
     const greg = jdnToGregorian(jdn);
     const fast = resolveFast(jdn, { rank: saint.rank });
-    const isExpanded = expandedSaintId === saint.id;
     const isCrveno = saint.rank === 'red' || saint.rank === 'great';
 
     return (
       <View
-        onLayout={(e) => {
-          if (!isExpanded) {
-            collapsedHeightsRef.current[saint.id] = e.nativeEvent.layout.height;
-          }
-        }}
         style={[
           styles.saintRowCard,
           {
-            backgroundColor: isExpanded ? theme.surfaceElevated : theme.surface,
-            borderColor: isExpanded
-              ? theme.gold
-              : isCrveno
-                ? theme.crimson + '40'
-                : theme.border,
+            backgroundColor: theme.surface,
+            borderColor: isCrveno ? theme.crimson + '40' : theme.border,
           },
           theme.cardShadow,
         ]}
       >
-        <Pressable onPress={() => handleToggleSaint(saint.id, index)} style={styles.saintTopRow}>
+        <Pressable
+          onPress={() => openSaintDetail(saint, jdn)}
+          style={styles.saintTopRow}
+        >
           {/* Left: Portrait Saint Icon Frame */}
           <SaintIconFrame saint={saint} size={50} />
 
@@ -213,7 +164,7 @@ export default function SaintsScreen() {
                 styles.saintName,
                 { color: isCrveno ? theme.crimson : theme.textPrimary },
               ]}
-              numberOfLines={isExpanded ? undefined : 2}
+              numberOfLines={2}
             >
               {t(saint.name)}
             </Text>
@@ -249,31 +200,6 @@ export default function SaintsScreen() {
             </Pressable>
           </View>
         </Pressable>
-
-        {/* Butter-smooth AnimatedAccordion Body */}
-        <AnimatedAccordion expanded={isExpanded}>
-          <View style={[styles.expandedBioWrap, { borderTopColor: theme.border }]}>
-            <Text style={[styles.expandedBioText, { color: saint.life ? theme.textPrimary : theme.textMuted }]}>
-              {saint.life
-                ? t(saint.life)
-                : t({
-                    sr: 'Детаљно житије овог светитеља тренутно није доступно.',
-                    en: 'A detailed biography for this saint is not available yet.',
-                  })}
-            </Text>
-            <View style={styles.expandedActionRow}>
-              <Pressable
-                onPress={() => openDayDetail(jdn)}
-                style={[styles.openDayBtn, { backgroundColor: theme.goldSoft, borderColor: theme.goldBorder }]}
-              >
-                <BookLineIcon color={theme.gold} size={15} />
-                <Text numberOfLines={1} style={[styles.openDayBtnText, { color: theme.gold }]}>
-                  {t({ sr: 'Читања и Пролог дана', en: 'Full Day Readings' })}
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-        </AnimatedAccordion>
       </View>
     );
   };
@@ -457,7 +383,6 @@ export default function SaintsScreen() {
       </BottomSheet>
 
       <FlatList
-        ref={listRef}
         data={filteredSaints}
         keyExtractor={(item) => item.id}
         renderItem={renderSaintItem}
@@ -473,12 +398,6 @@ export default function SaintsScreen() {
             </Text>
           </View>
         }
-        onScrollToIndexFailed={(info) => {
-          listRef.current?.scrollToOffset({
-            offset: info.averageItemLength * info.index,
-            animated: true,
-          });
-        }}
       />
     </View>
   );

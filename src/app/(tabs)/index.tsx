@@ -14,6 +14,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
+  PixelRatio,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -267,10 +268,12 @@ export default function TodayScreen() {
   const flatListRef = useRef<FlatList<number>>(null);
   const lastSwipeJdnRef = useRef<number>(selectedJdn);
 
-  const CARD_WIDTH = Math.min(SCREEN_WIDTH - 64, 340);
-  const CARD_GAP = 12;
-  const ITEM_SPAN = CARD_WIDTH + CARD_GAP;
-  const SIDE_PADDING = (SCREEN_WIDTH - ITEM_SPAN) / 2;
+  // Snap every dimension to an exact physical pixel so 180-item snapToInterval
+  // never accumulates subpixel rounding drift on high-DPI Android phones.
+  const CARD_GAP = PixelRatio.roundToNearestPixel(12);
+  const CARD_WIDTH = PixelRatio.roundToNearestPixel(Math.min(SCREEN_WIDTH - 64, 340));
+  const ITEM_SPAN = PixelRatio.roundToNearestPixel(CARD_WIDTH + CARD_GAP);
+  const SIDE_PADDING = PixelRatio.roundToNearestPixel((SCREEN_WIDTH - ITEM_SPAN) / 2);
 
   const RADIUS = 180;
   const days = useMemo(() => {
@@ -280,6 +283,13 @@ export default function TodayScreen() {
     }
     return arr;
   }, [today]);
+
+  // Exact pixel snap positions: guarantees item `i` lands at x = SIDE_PADDING (dead-center)
+  // on Android & iOS with zero snapToInterval/snapToAlignment offset bugs.
+  const snapOffsets = useMemo(
+    () => days.map((_, i) => i * ITEM_SPAN),
+    [days, ITEM_SPAN],
+  );
 
   const handleResetToToday = () => {
     lastSwipeJdnRef.current = today;
@@ -347,7 +357,7 @@ export default function TodayScreen() {
           keyExtractor={(item) => String(item)}
           horizontal
           showsHorizontalScrollIndicator={false}
-          snapToInterval={ITEM_SPAN}
+          snapToOffsets={snapOffsets}
           snapToAlignment="start"
           decelerationRate="fast"
           disableIntervalMomentum

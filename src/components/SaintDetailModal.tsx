@@ -23,7 +23,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Line, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useApp } from '../context/AppContext';
 import { COMMON_READINGS_BY_CATEGORY, PASSAGE_BY_ID } from '../data/passages';
 import type { Bi, SaintCategory } from '../data/types';
@@ -51,6 +51,29 @@ const CATEGORY_LABELS: Record<SaintCategory, Bi> = {
   equal: { sr: 'РАВНОАПОСТОЛНИ', en: 'EQUAL-TO-THE-APOSTLES' },
   righteous: { sr: 'ПРАВЕДНИ', en: 'RIGHTEOUS' },
 };
+
+const COMMON_TROP_PREFIXES = [
+  'Thy holy martyr, O Lord',
+  'Thy great-martyr, O Lord',
+  'In truth you were revealed to your flock',
+  'By a flood of tears you made the desert fertile',
+  'O Holy Apostle, intercede with the merciful God',
+  'As we celebrate the memory of Thy prophet',
+  'The image of God was truly preserved in you',
+  'Your lamb, O Jesus, cries out to You',
+  'Holy Unmercenaries and Wonderworkers, visit our infirmities',
+  'The righteous one shall flourish like a palm tree',
+  'As one equal in honor to the apostles and teacher',
+  'Commanders of the Heavenly Hosts, we who are unworthy',
+  'The memory of the righteous is celebrated with hymns',
+  'Rejoice, O Virgin Theotokos, Mary full of grace',
+  'O Lord, save Thy people and bless Thine inheritance',
+];
+
+function isCommonHymn(enText?: string): boolean {
+  if (!enText) return false;
+  return COMMON_TROP_PREFIXES.some((p) => enText.startsWith(p));
+}
 
 export interface SaintDetailModalProps {
   bottomOffset?: number;
@@ -101,10 +124,25 @@ export const SaintDetailModal: React.FC<SaintDetailModalProps> = ({ bottomOffset
     <View style={[styles.screen, { backgroundColor: theme.bg, paddingTop: insets.top, bottom: bottomOffset }]}>
           {/* Navigation Bar */}
           <View style={[styles.navBar, { backgroundColor: theme.surface, borderBottomColor: theme.border }]}>
+            <View pointerEvents="none" style={styles.navTitleWrap}>
+              <Text style={[styles.navTitle, { color: theme.textPrimary }]} numberOfLines={1}>
+                {t({ sr: 'Спомен светитеља', en: 'Commemoration' })}
+              </Text>
+            </View>
+
             <Pressable
               onPress={closeSaintDetail}
-              style={[styles.backBtn, { backgroundColor: theme.bg, borderColor: theme.border }]}
-              hitSlop={8}
+              style={({ pressed }) => [
+                styles.backBtn,
+                {
+                  backgroundColor: theme.bg,
+                  borderColor: theme.border,
+                  opacity: pressed ? 0.65 : 1,
+                },
+              ]}
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel="Back"
             >
               <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
                 <Path
@@ -118,17 +156,6 @@ export const SaintDetailModal: React.FC<SaintDetailModalProps> = ({ bottomOffset
               <Text style={[styles.backBtnText, { color: theme.textPrimary }]}>
                 {t({ sr: 'Назад', en: 'Back' })}
               </Text>
-            </Pressable>
-
-            <Text style={[styles.navTitle, { color: theme.textPrimary }]} numberOfLines={1}>
-              {t({ sr: 'Спомен светитеља', en: 'Commemoration' })}
-            </Text>
-
-            <Pressable onPress={closeSaintDetail} style={styles.closeBtn} hitSlop={8}>
-              <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-                <Line x1="18" y1="6" x2="6" y2="18" stroke={theme.textSecondary} strokeWidth={2} strokeLinecap="round" />
-                <Line x1="6" y1="6" x2="18" y2="18" stroke={theme.textSecondary} strokeWidth={2} strokeLinecap="round" />
-              </Svg>
             </Pressable>
           </View>
 
@@ -227,6 +254,13 @@ export const SaintDetailModal: React.FC<SaintDetailModalProps> = ({ bottomOffset
                   <Text style={[styles.cardTitle, { color: theme.textPrimary }]}>
                     {t({ sr: 'Тропар и кондак', en: 'Troparion & Kontakion' })}
                   </Text>
+                  {isCommonHymn(saint.troparion?.en) && (
+                    <View style={[styles.commonTag, { backgroundColor: theme.bg, borderColor: theme.border }]}>
+                      <Text style={[styles.commonTagText, { color: theme.textMuted }]}>
+                        {t({ sr: 'Општи', en: 'Common' })}
+                      </Text>
+                    </View>
+                  )}
                   {saint.tone && (
                     <View style={[styles.toneTag, { backgroundColor: 'rgba(212, 175, 55, 0.12)', borderColor: theme.gold }]}>
                       <Text style={[styles.toneTagText, { color: theme.gold }]}>
@@ -365,6 +399,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   backBtn: {
+    zIndex: 10,
+    elevation: 10,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
@@ -377,6 +413,15 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sansMedium,
     fontSize: 13,
     includeFontPadding: false,
+  },
+  navTitleWrap: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   navTitle: {
     fontFamily: FONTS.sansSemiBold,
@@ -517,6 +562,18 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sansBold,
     fontSize: 10,
     letterSpacing: 0.6,
+  },
+  commonTag: {
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 5,
+    borderWidth: 1,
+    marginRight: 6,
+  },
+  commonTagText: {
+    fontFamily: FONTS.sansMedium,
+    fontSize: 10,
+    includeFontPadding: false,
   },
   bodyText: {
     fontFamily: FONTS.serifRegular,

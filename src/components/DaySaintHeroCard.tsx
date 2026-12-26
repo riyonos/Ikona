@@ -23,6 +23,7 @@ import { UI_STRINGS } from '../i18n/strings';
 import { SaintIconFrame } from '../services/IconographyService';
 import { FONTS } from '../theme/theme';
 import { ExpandableSaintBio } from './ExpandableSaintBio';
+import { FastingGlyph } from './FastingIcons';
 
 const BookLineIcon: React.FC<{ color: string; size?: number }> = ({ color, size = 16 }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
@@ -40,15 +41,17 @@ const BookLineIcon: React.FC<{ color: string; size?: number }> = ({ color, size 
 export interface DaySaintHeroCardProps {
   info: DayLiturgicalInfo;
   showReadingsAction?: boolean;
+  showFastBadge?: boolean;
   onOpenReadings?: () => void;
 }
 
 export const DaySaintHeroCard: React.FC<DaySaintHeroCardProps> = ({
   info,
   showReadingsAction = false,
+  showFastBadge = false,
   onOpenReadings,
 }) => {
-  const { theme, t, mySlavaId, myNameDayId, openSaintDetail } = useApp();
+  const { theme, t, mySlavaId, myNameDayId, openSaintDetail, openFastingSheet } = useApp();
 
   const isMySlava = info.saints.some((s: SaintEntry) => s.id === mySlavaId);
   const isMyNameDay = info.saints.some((s: SaintEntry) => s.id === myNameDayId);
@@ -169,10 +172,25 @@ export const DaySaintHeroCard: React.FC<DaySaintHeroCardProps> = ({
             ))}
           </View>
 
-          <Text style={[styles.primarySaintName, { color: theme.textPrimary }]} numberOfLines={4}>
+          <Text style={[styles.primarySaintName, { color: theme.textPrimary }]} numberOfLines={3}>
             {t(info.primarySaint.name)}
           </Text>
         </View>
+
+        {showFastBadge && (
+          <Pressable
+            onPress={() => openFastingSheet({ jdn: info.jdn, fast: info.fast })}
+            hitSlop={8}
+            style={[
+              styles.fastIconBtn,
+              { backgroundColor: theme.surfaceElevated, borderColor: theme.border },
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={t(info.fast.reason)}
+          >
+            <FastingGlyph type={info.fast.type} size={20} />
+          </Pressable>
+        )}
       </View>
 
       {/* Description of the Day / Biography of the Saint (Uniform size, expandable) */}
@@ -246,17 +264,20 @@ const styles = StyleSheet.create({
   },
   saintTopRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 12,
   },
   saintTitleCol: {
     flex: 1,
-    justifyContent: 'center',
-    gap: 6,
+    justifyContent: 'flex-start',
+    paddingTop: 6,
+    gap: 8,
   },
   rankBadgeRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexWrap: 'nowrap',
+    alignItems: 'center',
+    minHeight: 22,
     gap: 6,
   },
   identifierBadge: {
@@ -284,7 +305,17 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sansBold,
     fontSize: 16,
     lineHeight: 21,
+    minHeight: 63,
     includeFontPadding: false,
+  },
+  fastIconBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
   },
   secondaryBox: {
     padding: 10,

@@ -117,6 +117,7 @@ export const ChurchMapView: React.FC<ChurchMapViewProps> = ({
   <script>
     const map = L.map('map', {
       zoomControl: false,
+      attributionControl: false,
       worldCopyJump: true,
       minZoom: 2,
       maxZoom: 18,
@@ -212,7 +213,7 @@ export const ChurchMapView: React.FC<ChurchMapViewProps> = ({
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0D0E12' : '#EFECE4', borderColor: theme.border }]}>
       <TypedWebView
-        key={`${isDark ? 'gray-dark-v2' : 'gray-light-v2'}-${parishes.length}`}
+        key={`${isDark ? 'gray-dark-v3' : 'gray-light-v3'}-${parishes.length}`}
         ref={webViewRef}
         source={{ html }}
         originWhitelist={['*']}
@@ -222,6 +223,10 @@ export const ChurchMapView: React.FC<ChurchMapViewProps> = ({
         scrollEnabled={false}
         bounces={false}
         overScrollMode="never"
+        onShouldStartLoadWithRequest={(req: { url?: string }) => {
+          const u = req?.url ?? '';
+          return u === '' || u.startsWith('about:') || u.startsWith('data:');
+        }}
         style={styles.webview}
       />
 
