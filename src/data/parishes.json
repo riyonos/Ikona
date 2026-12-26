@@ -1,0 +1,2445 @@
+[
+  {
+    "id": "serborth-258",
+    "name": {
+      "sr": "All Saints Serbian Orthodox Mission",
+      "en": "All Saints Serbian Orthodox Mission"
+    },
+    "diocese": "west",
+    "city": "Lennox",
+    "region": "SD",
+    "country": "US",
+    "address": "47094-277th Street, Lennox, SD 57039",
+    "lat": 43.374155,
+    "lng": -96.788245
+  },
+  {
+    "id": "serborth-369",
+    "name": {
+      "sr": "Assumption of the Blessed Virgin Mary Serbian Orthodox Church",
+      "en": "Assumption of the Blessed Virgin Mary Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Fair Oaks",
+    "region": "CA",
+    "country": "US",
+    "address": "7777 Sunset Avenue, Fair Oaks, CA 95628",
+    "lat": 38.6536148,
+    "lng": -121.2795828,
+    "website": "http://sacserbchurch.org/sac/"
+  },
+  {
+    "id": "serborth-368",
+    "name": {
+      "sr": "Christ the Savior Serbian Orthodox Church",
+      "en": "Christ the Savior Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Arcadia",
+    "region": "CA",
+    "country": "US",
+    "address": "1424 S Baldwin Avenue, Arcadia, CA 91007",
+    "lat": 34.1232071,
+    "lng": -118.0546099,
+    "website": "https://www.christthesaviorarcadia.org"
+  },
+  {
+    "id": "serborth-218",
+    "name": {
+      "sr": "Diocesan Center",
+      "en": "Diocesan Center"
+    },
+    "diocese": "west",
+    "city": "Grayslake",
+    "region": "IL",
+    "country": "US",
+    "address": "P.O.Box 371, Grayslake, IL 60030",
+    "lat": 42.3444664,
+    "lng": -88.041746,
+    "website": "http://www.novagracanica.org"
+  },
+  {
+    "id": "serborth-308",
+    "name": {
+      "sr": "Diocesan Center",
+      "en": "Diocesan Center"
+    },
+    "diocese": "east",
+    "city": "New Rochelle",
+    "region": "NY",
+    "country": "US",
+    "address": "65 Overlook Circle, New Rochelle, NY 10804",
+    "lat": 40.644587,
+    "lng": -74.550335,
+    "website": "http://www.easterndiocese.org/",
+    "facebook": "https://www.facebook.com/EasternAmericaSOC/",
+    "instagram": "https://www.instagram.com/easterndiocesesoc/"
+  },
+  {
+    "id": "serborth-361",
+    "name": {
+      "sr": "Diocesan Center",
+      "en": "Diocesan Center"
+    },
+    "diocese": "west",
+    "city": "Alhambra",
+    "region": "CA",
+    "country": "US",
+    "address": "1621 West Garvey Avenue, Alhambra, CA 91803",
+    "lat": 34.0628787,
+    "lng": -118.1484696,
+    "website": "http://www.westsrbdio.org",
+    "facebook": "https://www.facebook.com/americanwesterndiocese",
+    "instagram": "https://www.instagram.com/westsrbdio/",
+    "eventsUrl": "https://westsrbdio.org/calendar/"
+  },
+  {
+    "id": "serborth-232",
+    "name": {
+      "sr": "Holy Ascension Serbian Orthodox Church",
+      "en": "Holy Ascension Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Rockford",
+    "region": "IL",
+    "country": "US",
+    "address": "4301 W Riverside Blvd, Rockford, IL 61101",
+    "lat": 42.3200189,
+    "lng": -89.0581621
+  },
+  {
+    "id": "serborth-244",
+    "name": {
+      "sr": "Holy Ascension Serbian Orthodox Church",
+      "en": "Holy Ascension Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Ecorse",
+    "region": "MI",
+    "country": "US",
+    "address": "4337 W Jefferson Avenue, Ecorse, MI 48229",
+    "lat": 42.2443478,
+    "lng": -83.1431809
+  },
+  {
+    "id": "serborth-319",
+    "name": {
+      "sr": "Holy Ascension Serbian Orthodox Church",
+      "en": "Holy Ascension Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Elizabeth",
+    "region": "NJ",
+    "country": "US",
+    "address": "117 Liberty Street, Elizabeth, NJ 07202",
+    "lat": 40.6589795,
+    "lng": -74.2163579
+  },
+  {
+    "id": "serborth-359",
+    "name": {
+      "sr": "Holy Ascension Serbian Orthodox Monastery",
+      "en": "Holy Ascension Serbian Orthodox Monastery"
+    },
+    "diocese": "east",
+    "city": "Youngwood",
+    "region": "PA",
+    "country": "US",
+    "address": "24 North Third Street, Youngwood, PA 15697",
+    "lat": 40.2413621,
+    "lng": -79.576736
+  },
+  {
+    "id": "serborth-409",
+    "name": {
+      "sr": "Holy Protection of the Theotokos Orthodox Church",
+      "en": "Holy Protection of the Theotokos Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Seattle",
+    "region": "WA",
+    "country": "US",
+    "address": "564 Ravenna Blvd., Seattle, WA 98115",
+    "lat": 47.6761101,
+    "lng": -122.3216551
+  },
+  {
+    "id": "serborth-210",
+    "name": {
+      "sr": "Holy Resurrection Serbian Orthodox Cathedral",
+      "en": "Holy Resurrection Serbian Orthodox Cathedral"
+    },
+    "diocese": "west",
+    "city": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "address": "5701 N. Redwood Drive, Chicago, IL 60607",
+    "lat": 41.982932,
+    "lng": -87.827371,
+    "website": "http://www.serbiancathedral.org"
+  },
+  {
+    "id": "serborth-226",
+    "name": {
+      "sr": "Holy Resurrection Serbian Orthodox Church",
+      "en": "Holy Resurrection Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "address": "3062 Palmer Sq, Chicago, IL 60647",
+    "lat": 41.9217966,
+    "lng": -87.7047478,
+    "website": "http://www.serbianohr.org/",
+    "facebook": "https://www.facebook.com/pages/Old-Holy-Resurrection-Serbian-Orthodox-Church/110807762307016",
+    "instagram": "https://www.instagram.com/serbianorthodoxohr/",
+    "eventsUrl": "https://ohrserbian.org/calendar/"
+  },
+  {
+    "id": "serborth-339",
+    "name": {
+      "sr": "Holy Resurrection Serbian Orthodox Church",
+      "en": "Holy Resurrection Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Steubenville",
+    "region": "OH",
+    "country": "US",
+    "address": "528 North 4th Street, Steubenville, OH 43952",
+    "lat": 40.3661889,
+    "lng": -80.611448,
+    "website": "http://www.hrsoc-steuben.org"
+  },
+  {
+    "id": "serborth-349",
+    "name": {
+      "sr": "Holy Resurrection Serbian Orthodox Church",
+      "en": "Holy Resurrection Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Lebanon",
+    "region": "PA",
+    "country": "US",
+    "address": "120 East Weidman St, Lebanon, PA 17046",
+    "lat": 40.3453896,
+    "lng": -76.4092372,
+    "website": "https://holyresurrectionlebanonpa.org/"
+  },
+  {
+    "id": "serborth-260",
+    "name": {
+      "sr": "Holy Three Hierarchs Serbian Orthodox Church",
+      "en": "Holy Three Hierarchs Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Irving",
+    "region": "TX",
+    "country": "US",
+    "address": "1810 South Story Rd, Irving, TX 75061",
+    "lat": 32.7944068,
+    "lng": -96.9767362,
+    "website": "http://www.holythreehierarchs.org"
+  },
+  {
+    "id": "serborth-255",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "St. Louis",
+    "region": "MO",
+    "country": "US",
+    "address": "1910 Serbian Dr (McNair Avenue), St. Louis, MO 63104",
+    "lat": 38.6042227,
+    "lng": -90.2186873
+  },
+  {
+    "id": "serborth-341",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Youngstown",
+    "region": "OH",
+    "country": "US",
+    "address": "39 Laird Street, Youngstown, OH 44509",
+    "lat": 41.1030478,
+    "lng": -80.6794444
+  },
+  {
+    "id": "serborth-342",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Youngstown",
+    "region": "OH",
+    "country": "US",
+    "address": "420 N Racoon Road, Youngstown, OH 44515",
+    "lat": 41.1126999,
+    "lng": -80.735947
+  },
+  {
+    "id": "serborth-355",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Pittsburgh",
+    "region": "PA",
+    "country": "US",
+    "address": "450 Maxwell Drive, Pittsburgh, PA 15236",
+    "lat": 40.3488592,
+    "lng": -79.976554
+  },
+  {
+    "id": "serborth-377",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Moraga",
+    "region": "CA",
+    "country": "US",
+    "address": "1700 School Street, Moraga, CA 94556",
+    "lat": 37.8327034,
+    "lng": -122.133396
+  },
+  {
+    "id": "serborth-390",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Butte",
+    "region": "MT",
+    "country": "US",
+    "address": "2100 Continental Drive, Butte, MT 59701",
+    "lat": 45.9912258,
+    "lng": -112.486381,
+    "website": "http://www.holytrinitybutte.org",
+    "facebook": "https://www.facebook.com/holytrinitybuttemt/",
+    "instagram": "https://www.instagram.com/holy_trinity_butte/"
+  },
+  {
+    "id": "serborth-360",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Mission",
+      "en": "Holy Trinity Serbian Orthodox Mission"
+    },
+    "diocese": "east",
+    "city": "Fairmont",
+    "region": "WV",
+    "country": "US",
+    "address": "408 Morgantown Street, Fairmont, WV 26544",
+    "lat": 39.4809321,
+    "lng": -80.1334356
+  },
+  {
+    "id": "serborth-406",
+    "name": {
+      "sr": "Monastery of the Meeting of the Lord",
+      "en": "Monastery of the Meeting of the Lord"
+    },
+    "diocese": "west",
+    "city": "Escondido",
+    "region": "CA",
+    "country": "US",
+    "address": "Escondido, CA",
+    "lat": 33.1192068,
+    "lng": -117.086421
+  },
+  {
+    "id": "serborth-358",
+    "name": {
+      "sr": "Most Holy Mother of God Serbian Orthodox Monastery",
+      "en": "Most Holy Mother of God Serbian Orthodox Monastery"
+    },
+    "diocese": "east",
+    "city": "Springboro",
+    "region": "PA",
+    "country": "US",
+    "address": "25072 State Highway 18 P.O. Box 247, Springboro, PA 16435",
+    "lat": 41.8193894,
+    "lng": -80.3783646
+  },
+  {
+    "id": "serborth-379",
+    "name": {
+      "sr": "Nativity of the Most Holy Theotokos Serbian Orthodox Church",
+      "en": "Nativity of the Most Holy Theotokos Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Irvine",
+    "region": "CA",
+    "country": "US",
+    "address": "2148 Michelson Drive, Irvine, CA 92612",
+    "lat": 33.6764986,
+    "lng": -117.8574572
+  },
+  {
+    "id": "serborth-268",
+    "name": {
+      "sr": "Protection of the Most Holy Theotokos Monastery",
+      "en": "Protection of the Most Holy Theotokos Monastery"
+    },
+    "diocese": "west",
+    "city": "Grayslake",
+    "region": "IL",
+    "country": "US",
+    "address": "P.O.Box 371, Grayslake, IL 60030",
+    "lat": 42.3444664,
+    "lng": -88.041746
+  },
+  {
+    "id": "serborth-380",
+    "name": {
+      "sr": "St Andrew Fool-For-Christ Serbian Orthodox Parish",
+      "en": "St Andrew Fool-For-Christ Serbian Orthodox Parish"
+    },
+    "diocese": "west",
+    "city": "Anderson",
+    "region": "CA",
+    "country": "US",
+    "address": "1865 Diamond Street, Anderson, CA 96007",
+    "lat": 40.5854413,
+    "lng": -122.3917387,
+    "website": "http://www.standrewfoolforchrist.org/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?src=standrewanderson%40gmail.com&ctz=America%2FLos_Angeles"
+  },
+  {
+    "id": "serborth-219",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Church",
+      "en": "St Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Huntsville",
+    "region": "AL",
+    "country": "US",
+    "address": "4319 Spartacus Dr, Huntsville, AL 35805",
+    "lat": 34.6924426,
+    "lng": -86.5999154,
+    "website": "http://www.stmichaelshsv.org/",
+    "facebook": "https://www.facebook.com/St-Michael-the-Archangel-Eastern-Orthodox-Church-135781983138969/",
+    "instagram": "https://www.instagram.com/stmichaelshuntsvilleal/"
+  },
+  {
+    "id": "serborth-230",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Church",
+      "en": "St Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Lansing",
+    "region": "IL",
+    "country": "US",
+    "address": "18550 Stoney Island Avenue, Lansing, IL 60438",
+    "lat": 41.5583115,
+    "lng": -87.5794912
+  },
+  {
+    "id": "serborth-240",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Church",
+      "en": "St Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Kansas City",
+    "region": "KS",
+    "country": "US",
+    "address": "310 N 72nd Street, Kansas City, KS 66112",
+    "lat": 39.104348,
+    "lng": -94.746994
+  },
+  {
+    "id": "serborth-251",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Church",
+      "en": "St Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Hibbing",
+    "region": "MN",
+    "country": "US",
+    "address": "701 East 40th St, Hibbing, MN 55746",
+    "lat": 47.4016811,
+    "lng": -92.9309951,
+    "website": "http://saintarchangelmichael.org/",
+    "facebook": "https://www.facebook.com/StMichaelsOC"
+  },
+  {
+    "id": "serborth-328",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Church",
+      "en": "St Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Akron",
+    "region": "OH",
+    "country": "US",
+    "address": "2552 Pickle Road, Akron, OH 44312",
+    "lat": 40.9941092,
+    "lng": -81.4736861,
+    "website": "http://www.starchangelmichaelakron.org",
+    "facebook": "https://www.facebook.com/St-Archangel-Michael-Serbian-Orthodox-Church-of-Akron-Ohio-158851529543",
+    "instagram": "https://www.instagram.com/starchangelmichaelakron",
+    "calendarUrl": "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.starchangelmichaelakron.org%2Fcalendar%2Fsync.ics"
+  },
+  {
+    "id": "serborth-385",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Church",
+      "en": "St Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Saratoga",
+    "region": "CA",
+    "country": "US",
+    "address": "18870 Allendale Avenue, Saratoga, CA 95070",
+    "lat": 37.2666403,
+    "lng": -122.0018633,
+    "website": "http://saratoga.serbian-church.net/"
+  },
+  {
+    "id": "serborth-400",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Parish",
+      "en": "St Archangel Michael Serbian Orthodox Parish"
+    },
+    "diocese": "west",
+    "city": "Salt Lake City",
+    "region": "UT",
+    "country": "US",
+    "address": "1606 South 1000 West, Salt Lake City, UT 84104",
+    "lat": 40.7346805,
+    "lng": -111.9192234
+  },
+  {
+    "id": "serborth-402",
+    "name": {
+      "sr": "St Archangel Michael Serbian Orthodox Skete",
+      "en": "St Archangel Michael Serbian Orthodox Skete"
+    },
+    "diocese": "west",
+    "city": "Ouzinkie",
+    "region": "AK",
+    "country": "US",
+    "address": "P.O. Box 90, Ouzinkie, AK 99644",
+    "lat": 57.9236111,
+    "lng": -152.5022222
+  },
+  {
+    "id": "serborth-231",
+    "name": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church",
+      "en": "St Basil of Ostrog Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Mettawa/Lake Forest",
+    "region": "IL",
+    "country": "US",
+    "address": "27450 N. Bradley Road, Mettawa/Lake Forest, IL 60045",
+    "lat": 42.2612739,
+    "lng": -87.9065374,
+    "website": "http://www.stbasilchurch.org",
+    "facebook": "https://www.facebook.com/StBasilOfOstrog/",
+    "eventsUrl": "https://stbasilchurch.org/calendar/"
+  },
+  {
+    "id": "serborth-248",
+    "name": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church",
+      "en": "St Basil of Ostrog Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Chisholm",
+    "region": "MN",
+    "country": "US",
+    "address": "543 Sixth St SW, Chisholm, MN 55719",
+    "lat": 47.482351,
+    "lng": -92.8910889
+  },
+  {
+    "id": "serborth-326",
+    "name": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church",
+      "en": "St Basil of Ostrog Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Kernersville",
+    "region": "NC",
+    "country": "US",
+    "address": "270 Ogden School Rd, Kernersville, NC 27284",
+    "lat": 36.061315,
+    "lng": -80.078534,
+    "website": "http://ncsaintbasilofostrog.com"
+  },
+  {
+    "id": "serborth-367",
+    "name": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Mission",
+      "en": "St Basil of Ostrog Serbian Orthodox Mission"
+    },
+    "diocese": "west",
+    "city": "Altaville",
+    "region": "CA",
+    "country": "US",
+    "address": "P.O. Box 673, Altaville, CA 95222",
+    "lat": 38.0843035,
+    "lng": -120.5616644
+  },
+  {
+    "id": "serborth-329",
+    "name": {
+      "sr": "St Demetrius Serbian Orhodox Church",
+      "en": "St Demetrius Serbian Orhodox Church"
+    },
+    "diocese": "east",
+    "city": "Akron",
+    "region": "OH",
+    "country": "US",
+    "address": "3106 Ridgewood Road, Akron, OH 44313",
+    "lat": 41.108863,
+    "lng": -81.624984
+  },
+  {
+    "id": "serborth-233",
+    "name": {
+      "sr": "St Demetrius Serbian Orthodox Church",
+      "en": "St Demetrius Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Urbandale",
+    "region": "IA",
+    "country": "US",
+    "address": "P.O.Box 3633, Urbandale, IA 50323",
+    "lat": 41.6266555,
+    "lng": -93.7121656
+  },
+  {
+    "id": "serborth-235",
+    "name": {
+      "sr": "St Elijah Serbian Orthodox Cathedral",
+      "en": "St Elijah Serbian Orthodox Cathedral"
+    },
+    "diocese": "west",
+    "city": "Merrillville",
+    "region": "IN",
+    "country": "US",
+    "address": "8700 Taft Street, Merrillville, IN 46410",
+    "lat": 41.4592787,
+    "lng": -87.3668824,
+    "website": "http://www.stelijah.org"
+  },
+  {
+    "id": "serborth-340",
+    "name": {
+      "sr": "St Elijah Serbian Orthodox Church",
+      "en": "St Elijah Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Warren",
+    "region": "OH",
+    "country": "US",
+    "address": "P.O. Box 2304, Warren, OH 44484",
+    "lat": 41.2375569,
+    "lng": -80.8184166
+  },
+  {
+    "id": "serborth-343",
+    "name": {
+      "sr": "St Elijah Serbian Orthodox Church",
+      "en": "St Elijah Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Aliquippa",
+    "region": "PA",
+    "country": "US",
+    "address": "2200 Irwin Street, Aliquippa, PA 15001",
+    "lat": 40.603519,
+    "lng": -80.278388,
+    "website": "https://www.stelijahaliquippa.com",
+    "facebook": "https://www.facebook.com/St.ElijahSerbianOrthodoxChurchAliquippaPAUSA/",
+    "instagram": "https://www.instagram.com/stelijahsoc/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?height=600&#038;wkst=1&#038;ctz=America%2FNew_York&#038;showPrint=0&#038;mode=AGENDA&#038;src=c3RlbGlqYWhhbGlxdWlwcGFAZ21haWwuY29t&#038;src=c3I3cTFoNXJuMDk1am8xaThucW05cThmNjEzaGc1NjFAaW1wb3J0LmNhbGVuZGFyLmdvb2dsZS5jb20&#038;color=%23039be5&#038;color=%239e69af"
+  },
+  {
+    "id": "serborth-220",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Hot Springs",
+    "region": "AR",
+    "country": "US",
+    "address": "108 Donnie Dr, Hot Springs, AR 71913",
+    "lat": 34.4848295,
+    "lng": -93.1024421
+  },
+  {
+    "id": "serborth-228",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Joliet",
+    "region": "IL",
+    "country": "US",
+    "address": "305 South Midland Avenue, Joliet, IL 60436",
+    "lat": 41.5172031,
+    "lng": -88.1148949,
+    "website": "http://www.stgeorgejoliet.org",
+    "facebook": "https://www.facebook.com/stgeorgejoliet/",
+    "calendarUrl": "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.stgeorgejoliet.org%2Fcalendar%2Fsync.ics"
+  },
+  {
+    "id": "serborth-234",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "East Chicago",
+    "region": "IN",
+    "country": "US",
+    "address": "4021 Elm Street, East Chicago, IN 46312",
+    "lat": 41.6396725,
+    "lng": -87.4469595
+  },
+  {
+    "id": "serborth-238",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Schererville",
+    "region": "IN",
+    "country": "US",
+    "address": "905 East Joliet Street, Schererville, IN 46375",
+    "lat": 41.4909367,
+    "lng": -87.4239168,
+    "website": "https://stgeorgesoc.org/",
+    "eventsUrl": "https://stgeorgesoc.org/calendar/"
+  },
+  {
+    "id": "serborth-241",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Lenexa",
+    "region": "KS",
+    "country": "US",
+    "address": "11001 Greenwood Dr, Lenexa, KS 66215",
+    "lat": 38.92889,
+    "lng": -94.749161,
+    "website": "http://www.st-george-church.org",
+    "facebook": "https://www.facebook.com/St-George-Serbian-Orthodox-Church-Lenexa-Kansas-867692783297667/"
+  },
+  {
+    "id": "serborth-246",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Monroe",
+    "region": "MI",
+    "country": "US",
+    "address": "2330 North Monroe Street, Monroe, MI 48161",
+    "lat": 41.9423343,
+    "lng": -83.3861723,
+    "website": "http://stgeorgemonroe.org/church/"
+  },
+  {
+    "id": "serborth-250",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Duluth",
+    "region": "MN",
+    "country": "US",
+    "address": "1216 104th Ave W, Duluth, MN 55808",
+    "lat": 46.6692841,
+    "lng": -92.2309396,
+    "website": "http://stgeorgeduluthchurch.com/",
+    "facebook": "https://www.facebook.com/p/Saint-George-Serbian-Orthodox-Church-100064473618814/",
+    "calendarUrl": "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fstgeorgeduluthchurch.com%2Fcalendar%2Fsync.ics"
+  },
+  {
+    "id": "serborth-266",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Racine",
+    "region": "WI",
+    "country": "US",
+    "address": "6108 Braun Road, Racine, WI 53403",
+    "lat": 42.68433,
+    "lng": -87.8547339
+  },
+  {
+    "id": "serborth-310",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Clearwater",
+    "region": "FL",
+    "country": "US",
+    "address": "15250 58th St N, Clearwater, FL 33760",
+    "lat": 27.9116492,
+    "lng": -82.7134238,
+    "website": "http://www.stgeorgefl.org/",
+    "facebook": "https://www.facebook.com/stgecle",
+    "instagram": "https://www.instagram.com/saintgeorgeflorida/"
+  },
+  {
+    "id": "serborth-320",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Elizabeth",
+    "region": "NJ",
+    "country": "US",
+    "address": "654 South Broad Street, Elizabeth, NJ 07202",
+    "lat": 40.6484271,
+    "lng": -74.2159412
+  },
+  {
+    "id": "serborth-330",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Cincinnati",
+    "region": "OH",
+    "country": "US",
+    "address": "5830 Glenview Avenue, Cincinnati, OH 45224",
+    "lat": 39.1977614,
+    "lng": -84.5554529
+  },
+  {
+    "id": "serborth-332",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "North Canton",
+    "region": "OH",
+    "country": "US",
+    "address": "4669 Applegrove St. NW, North Canton, OH 44720",
+    "lat": 40.889117,
+    "lng": -81.434504
+  },
+  {
+    "id": "serborth-336",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Lorain",
+    "region": "OH",
+    "country": "US",
+    "address": "3335 Grove Avenue, Lorain, OH 44055",
+    "lat": 41.4401038,
+    "lng": -82.1195701,
+    "website": "https://stgeorgelorain.com/",
+    "facebook": "https://www.facebook.com/StGeorgeSerbianOrthodoxChurch"
+  },
+  {
+    "id": "serborth-344",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Carmichaels",
+    "region": "PA",
+    "country": "US",
+    "address": "296 Old Route 21 Rd, Carmichaels, PA 15320",
+    "lat": 39.8562176,
+    "lng": -79.9328814,
+    "website": "https://www.stgeorgeserbian.us"
+  },
+  {
+    "id": "serborth-347",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Hermitage",
+    "region": "PA",
+    "country": "US",
+    "address": "65 S Keel Ridge Road, Hermitage, PA 16148",
+    "lat": 41.2334228,
+    "lng": -80.4320958,
+    "website": "http://www.stgeorgehermitage.org"
+  },
+  {
+    "id": "serborth-351",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Midland",
+    "region": "PA",
+    "country": "US",
+    "address": "30 Tenth Street, Midland, PA 15059",
+    "lat": 40.6350379,
+    "lng": -80.4489799,
+    "website": "https://www.stgeorgemidland.org"
+  },
+  {
+    "id": "serborth-378",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Oakland",
+    "region": "CA",
+    "country": "US",
+    "address": "94-9th Street, Oakland, CA 94607",
+    "lat": 37.7976727,
+    "lng": -122.2646602
+  },
+  {
+    "id": "serborth-382",
+    "name": {
+      "sr": "St George Serbian Orthodox Church",
+      "en": "St George Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "San Diego",
+    "region": "CA",
+    "country": "US",
+    "address": "3025 Denver Street, San Diego, CA 92117",
+    "lat": 32.794573,
+    "lng": -117.2019523,
+    "website": "http://www.stgeorgeinsd.org/",
+    "facebook": "https://www.facebook.com/stgeorgesd/",
+    "instagram": "https://www.instagram.com/stgeorgeserbsd/"
+  },
+  {
+    "id": "serborth-404",
+    "name": {
+      "sr": "St Herman of Alaska Serbian Orthodox Monastery (Men'S)",
+      "en": "St Herman of Alaska Serbian Orthodox Monastery (Men'S)"
+    },
+    "diocese": "west",
+    "city": "Platina",
+    "region": "CA",
+    "country": "US",
+    "address": "10 Beegum Gorge Road - P.O. Box 70, Platina, CA 96076",
+    "lat": 40.3425598,
+    "lng": -122.9062953,
+    "website": "http://www.stherman.com"
+  },
+  {
+    "id": "serborth-384",
+    "name": {
+      "sr": "St John the Baptist Serbian Orthodox Cathedral",
+      "en": "St John the Baptist Serbian Orthodox Cathedral"
+    },
+    "diocese": "west",
+    "city": "San Francisco",
+    "region": "CA",
+    "country": "US",
+    "address": "900 Baker Sreet, San Francisco, CA 94115",
+    "lat": 37.7796816,
+    "lng": -122.4415239,
+    "website": "http://www.sjsoc.org/"
+  },
+  {
+    "id": "serborth-222",
+    "name": {
+      "sr": "St John the Baptist Serbian Orthodox Church",
+      "en": "St John the Baptist Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Bellwood",
+    "region": "IL",
+    "country": "US",
+    "address": "405 Englewood Street, Bellwood, IL 60104",
+    "lat": 41.8849967,
+    "lng": -87.8841714
+  },
+  {
+    "id": "serborth-321",
+    "name": {
+      "sr": "St John the Baptist Serbian Orthodox Church",
+      "en": "St John the Baptist Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Paterson",
+    "region": "NJ",
+    "country": "US",
+    "address": "119 Carlisle Avenue, Paterson, NJ 07501",
+    "lat": 40.9082262,
+    "lng": -74.1898172
+  },
+  {
+    "id": "serborth-394",
+    "name": {
+      "sr": "St John the Baptist Serbian Orthodox Church",
+      "en": "St John the Baptist Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Reno",
+    "region": "NV",
+    "country": "US",
+    "address": "106 C Hubbard Way, Reno, NV 89502",
+    "lat": 39.4989973,
+    "lng": -119.7985939,
+    "website": "https://www.theorthodoxmissionreno.com"
+  },
+  {
+    "id": "serborth-388",
+    "name": {
+      "sr": "St John the Baptist Serbian Orthodox Parish",
+      "en": "St John the Baptist Serbian Orthodox Parish"
+    },
+    "diocese": "west",
+    "city": "Denver",
+    "region": "CO",
+    "country": "US",
+    "address": "P.O. Box 24899, Denver, CO 80224",
+    "lat": 39.7392358,
+    "lng": -104.990251,
+    "website": "https://www.stjohncolorado.org/",
+    "facebook": "https://www.facebook.com/groups/503366686354499"
+  },
+  {
+    "id": "serborth-396",
+    "name": {
+      "sr": "St John the Wonderworker Serbian Orthodox Church",
+      "en": "St John the Wonderworker Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Eugene",
+    "region": "OR",
+    "country": "US",
+    "address": "304 Blair Blvd, Eugene, OR 97402",
+    "lat": 44.0564256,
+    "lng": -123.1104724,
+    "website": "http://stjohnthewonderworker.org/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?height=400&wkst=1&bgcolor=%23f5f5f5&ctz=America%2FLos_Angeles&src=MWc0OWprZmk0dnVkMTNkN20zM3N1Mjg0OGtAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&color=%23F4511E&mode=AGENDA&showTitle=0&showDate=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&showNav=1"
+  },
+  {
+    "id": "serborth-311",
+    "name": {
+      "sr": "St King Milutin Serbian Orthodox Parish",
+      "en": "St King Milutin Serbian Orthodox Parish"
+    },
+    "diocese": "east",
+    "city": "Jacksonville",
+    "region": "FL",
+    "country": "US",
+    "address": "3818 Union Pacific Drive E, Jacksonville, FL 32246",
+    "lat": 30.276671,
+    "lng": -81.5327662,
+    "website": "http://www.stkingmilutin.com/"
+  },
+  {
+    "id": "serborth-389",
+    "name": {
+      "sr": "St Lazar Serbian Orthodox Church",
+      "en": "St Lazar Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Honolulu",
+    "region": "HI",
+    "country": "US",
+    "address": "P.O. Box 23173, Honolulu, HI 96823",
+    "lat": 21.3069444,
+    "lng": -157.8583333
+  },
+  {
+    "id": "serborth-242",
+    "name": {
+      "sr": "St Lazarus Serbian Orthodox Cathedral \"Ravanica\"",
+      "en": "St Lazarus Serbian Orthodox Cathedral \"Ravanica\""
+    },
+    "diocese": "west",
+    "city": "Detroit",
+    "region": "MI",
+    "country": "US",
+    "address": "4575 Easter Outer Drive, Detroit, MI 48234",
+    "lat": 42.4418208,
+    "lng": -83.0226032,
+    "website": "http://www.ravanica.com",
+    "facebook": "https://www.facebook.com/ravanica/live/",
+    "instagram": "https://www.instagram.com/ravanicadetroit/"
+  },
+  {
+    "id": "serborth-309",
+    "name": {
+      "sr": "St Luke Serbian Orthodox Church",
+      "en": "St Luke Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Potomac",
+    "region": "MD",
+    "country": "US",
+    "address": "10660 River Road, Potomac, MD 20854",
+    "lat": 39.0250267,
+    "lng": -77.2194664,
+    "website": "http://www.svluka.org",
+    "facebook": "https://www.facebook.com/svluka.srpskapravoslavnacrkva",
+    "eventsUrl": "https://serbianchurchdc.org/calendar/"
+  },
+  {
+    "id": "serborth-337",
+    "name": {
+      "sr": "St Mark Serbian Orthodox Monastery",
+      "en": "St Mark Serbian Orthodox Monastery"
+    },
+    "diocese": "west",
+    "city": "Sheffield Lake",
+    "region": "OH",
+    "country": "US",
+    "address": "P.O. Box 2093, Sheffield Lake, OH 44054",
+    "lat": 41.48754,
+    "lng": -82.1015369
+  },
+  {
+    "id": "serborth-254",
+    "name": {
+      "sr": "St Mary of Egypt Serbian Orthodox Church",
+      "en": "St Mary of Egypt Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Kansas City",
+    "region": "MO",
+    "country": "US",
+    "address": "3745 Chestnut, Kansas City, MO 64128",
+    "lat": 39.0703387,
+    "lng": -94.5710328,
+    "website": "http://www.stmaryofegypt.net/",
+    "facebook": "https://www.facebook.com/smoekc"
+  },
+  {
+    "id": "serborth-237",
+    "name": {
+      "sr": "St Nicholas Serbian Orthodox Church",
+      "en": "St Nicholas Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Indianapolis",
+    "region": "IN",
+    "country": "US",
+    "address": "7855 Marsh Road, Indianapolis, IN 46278",
+    "lat": 39.8949211,
+    "lng": -86.2726205,
+    "website": "http://www.st-nicholas-indy.com"
+  },
+  {
+    "id": "serborth-348",
+    "name": {
+      "sr": "St Nicholas Serbian Orthodox Church",
+      "en": "St Nicholas Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Johnstown",
+    "region": "PA",
+    "country": "US",
+    "address": "971-1001 St. Clair Rd, Johnstown, PA 15905",
+    "lat": 40.3194305,
+    "lng": -78.973988
+  },
+  {
+    "id": "serborth-353",
+    "name": {
+      "sr": "St Nicholas Serbian Orthodox Church",
+      "en": "St Nicholas Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Monroeville",
+    "region": "PA",
+    "country": "US",
+    "address": "2110 Haymaker Road, Monroeville, PA 15146",
+    "lat": 40.4049331,
+    "lng": -79.7564555
+  },
+  {
+    "id": "serborth-354",
+    "name": {
+      "sr": "St Nicholas Serbian Orthodox Church",
+      "en": "St Nicholas Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Elkins Park",
+    "region": "PA",
+    "country": "US",
+    "address": "506 Stahr Road, Elkins Park, PA 19027",
+    "lat": 40.0755498,
+    "lng": -75.1263923,
+    "website": "http://www.stnicholasphilly.com/"
+  },
+  {
+    "id": "serborth-357",
+    "name": {
+      "sr": "St Nicholas Serbian Orthodox Church",
+      "en": "St Nicholas Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Oberlin",
+    "region": "PA",
+    "country": "US",
+    "address": "601 South Harrisburg Street, Oberlin, PA 17113",
+    "lat": 40.231757,
+    "lng": -76.804649,
+    "website": "http://stnicholassteelton.org/"
+  },
+  {
+    "id": "serborth-224",
+    "name": {
+      "sr": "St Nikola Serbian Orthodox Church",
+      "en": "St Nikola Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Brookfield",
+    "region": "IL",
+    "country": "US",
+    "address": "4301 S. Prairie Ave, Brookfield, IL 60513",
+    "lat": 41.8127116,
+    "lng": -87.8436101,
+    "website": "http://www.stnikolasoc.org/home.html"
+  },
+  {
+    "id": "serborth-264",
+    "name": {
+      "sr": "St Nikola Serbian Orthodox Church",
+      "en": "St Nikola Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Cuday",
+    "region": "WI",
+    "country": "US",
+    "address": "3802 E Squire Avenue, Cuday, WI 53110",
+    "lat": 42.958517,
+    "lng": -87.8548409
+  },
+  {
+    "id": "serborth-371",
+    "name": {
+      "sr": "St Peter the Apostle Serbian Orthodox Church",
+      "en": "St Peter the Apostle Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Fresno",
+    "region": "CA",
+    "country": "US",
+    "address": "3502 North First Street, Fresno, CA 93720",
+    "lat": 36.7824834,
+    "lng": -119.7710373
+  },
+  {
+    "id": "serborth-245",
+    "name": {
+      "sr": "St Petka Serbian Orthodox Church",
+      "en": "St Petka Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Troy",
+    "region": "MI",
+    "country": "US",
+    "address": "1755 E Wattles Rd, Troy, MI 48085",
+    "lat": 42.579813,
+    "lng": -83.112304,
+    "website": "http://www.saintpetka.org/"
+  },
+  {
+    "id": "serborth-259",
+    "name": {
+      "sr": "St Petka Serbian Orthodox Church",
+      "en": "St Petka Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Nashville",
+    "region": "TN",
+    "country": "US",
+    "address": "1712 5th Ave. N., Nashville, TN 37208",
+    "lat": 36.1829862,
+    "lng": -86.7929039,
+    "website": "http://www.stpetkanashville.org/"
+  },
+  {
+    "id": "serborth-314",
+    "name": {
+      "sr": "St Petka Serbian Orthodox Church",
+      "en": "St Petka Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Longwood",
+    "region": "FL",
+    "country": "US",
+    "address": "1990 Lake Emma Road, Longwood, FL 32750",
+    "lat": 28.725978,
+    "lng": -81.360596,
+    "website": "http://www.svetapetka.org",
+    "facebook": "https://www.facebook.com/StPetka"
+  },
+  {
+    "id": "serborth-387",
+    "name": {
+      "sr": "St Petka Serbian Orthodox Church",
+      "en": "St Petka Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "San Marcos",
+    "region": "CA",
+    "country": "US",
+    "address": "1854 Knob Hill Road, San Marcos, CA 92069",
+    "lat": 33.1398436,
+    "lng": -117.1184835
+  },
+  {
+    "id": "serborth-215",
+    "name": {
+      "sr": "St Sava Cemetery",
+      "en": "St Sava Cemetery"
+    },
+    "diocese": "west",
+    "city": "Libertyville",
+    "region": "IL",
+    "country": "US",
+    "address": "32377 N Milwaukee Ave PO Box 519, Libertyville, IL 60048",
+    "lat": 42.333409,
+    "lng": -87.9473553,
+    "website": "http://www.stsavamonastery.org/",
+    "eventsUrl": "https://stsavamonastery.org/calendar/"
+  },
+  {
+    "id": "serborth-263",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Cathedral",
+      "en": "St Sava Serbian Orthodox Cathedral"
+    },
+    "diocese": "west",
+    "city": "Milwaukee",
+    "region": "WI",
+    "country": "US",
+    "address": "3201 S 51 Street, Milwaukee, WI 53219",
+    "lat": 42.9866086,
+    "lng": -87.9786787,
+    "website": "http://www.stsava-milw.org",
+    "facebook": "https://www.facebook.com/pages/category/Eastern-Orthodox-Church/St-Sava-Serbian-Orthodox-Cathedral-Milwaukee-WI-160827704021471/",
+    "eventsUrl": "https://www.stsava-milw.org/calendar"
+  },
+  {
+    "id": "serborth-324",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Cathedral",
+      "en": "St Sava Serbian Orthodox Cathedral"
+    },
+    "diocese": "east",
+    "city": "New York",
+    "region": "NY",
+    "country": "US",
+    "address": "20 West 26th Street, New York, NY 10010",
+    "lat": 40.7437732,
+    "lng": -73.9898904,
+    "website": "http://www.stsavanyc.org",
+    "facebook": "https://www.facebook.com/StSavaNYC/",
+    "instagram": "https://www.instagram.com/stsavanyc",
+    "eventsUrl": "https://stsavanyc.org/events/"
+  },
+  {
+    "id": "serborth-334",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Cathedral",
+      "en": "St Sava Serbian Orthodox Cathedral"
+    },
+    "diocese": "east",
+    "city": "Parma",
+    "region": "OH",
+    "country": "US",
+    "address": "6306 Broadview Road, Parma, OH 44134",
+    "lat": 41.3922534,
+    "lng": -81.6873844,
+    "website": "http://www.saintsavacathedral.org/",
+    "facebook": "https://www.facebook.com/OfficialSaintSavaParma",
+    "eventsUrl": "http://www.saintsavacathedral.org/events"
+  },
+  {
+    "id": "serborth-236",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Merrillville",
+    "region": "IN",
+    "country": "US",
+    "address": "9191 Mississippi Street, Merrillville, IN 46410",
+    "lat": 41.4519576,
+    "lng": -87.3146705
+  },
+  {
+    "id": "serborth-252",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "S St Paul",
+    "region": "MN",
+    "country": "US",
+    "address": "357 2nd Avenue, S St Paul, MN 55075",
+    "lat": 44.8855067,
+    "lng": -93.0357852,
+    "website": "http://stsavamn.org/",
+    "eventsUrl": "https://www.stsavamn.org/events"
+  },
+  {
+    "id": "serborth-262",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Cypress",
+    "region": "TX",
+    "country": "US",
+    "address": "16900 Cypress Rose-Hill Rd, Cypress, TX 77429",
+    "lat": 30.0117912,
+    "lng": -95.6972161,
+    "website": "http://www.stsavahouston.org",
+    "facebook": "https://www.facebook.com/dejan.tios?__cft__[0]=AZaTleBY_yr33DWkVk-AVKvCk1htFKrakkzRBucLetyaEWZa6_9wYxVfY7v8rVZ9vSOY8TXS4O2XrkrbAgf3QiLpA5zdVe8pVPhr0keItzMBQgKRaK8p4nwrDaQpNiFgKVM&__tn__=-]K-R"
+  },
+  {
+    "id": "serborth-313",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "North Port",
+    "region": "FL",
+    "country": "US",
+    "address": "P.O. Box 7956, North Port, FL 34286",
+    "lat": 27.044224,
+    "lng": -82.2359254
+  },
+  {
+    "id": "serborth-315",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "St. Petersburg",
+    "region": "FL",
+    "country": "US",
+    "address": "530 77th Avenue North, St. Petersburg, FL 33702",
+    "lat": 27.8422946,
+    "lng": -82.641439,
+    "website": "http://www.stsavafl.org",
+    "facebook": "https://www.facebook.com/srpskibiser/",
+    "instagram": "https://www.instagram.com/srpskibiser/",
+    "eventsUrl": "http://www.stsavafl.org/calendar/"
+  },
+  {
+    "id": "serborth-318",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Cambridge",
+    "region": "MA",
+    "country": "US",
+    "address": "41 Alewife Brook Parkway, Cambridge, MA 02140",
+    "lat": 42.4033517,
+    "lng": -71.133981,
+    "website": "http://www.stsavaboston.org"
+  },
+  {
+    "id": "serborth-350",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Mckeesport",
+    "region": "PA",
+    "country": "US",
+    "address": "901 Hartman Street, McKeesport, PA 15132",
+    "lat": 40.3505295,
+    "lng": -79.8340185,
+    "website": "http://www.stsavapa.org",
+    "facebook": "https://www.facebook.com/StSavaSerbianOrthodox/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?mode=AGENDA&height=400&wkst=1&bgcolor=%23FFFFFF&src=stsavapa%40gmail.com&color=%231B887A&ctz=America%2FNew_York"
+  },
+  {
+    "id": "serborth-364",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Phoenix",
+    "region": "AZ",
+    "country": "US",
+    "address": "4436 East McKinley Street, Phoenix, AZ 85008",
+    "lat": 33.45581,
+    "lng": -111.984758,
+    "website": "http://www.stsava.com",
+    "facebook": "https://www.facebook.com/profile.php?id=61564274806857&sk=about_details",
+    "eventsUrl": "https://www.stsava.com/calendar"
+  },
+  {
+    "id": "serborth-374",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Jackson",
+    "region": "CA",
+    "country": "US",
+    "address": "724 North Main Street, Jackson, CA 95642",
+    "lat": 38.3561074,
+    "lng": -120.7763236,
+    "website": "https://www.facebook.com/StSavaJackson/",
+    "facebook": "https://www.facebook.com/StSavaJackson/"
+  },
+  {
+    "id": "serborth-399",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Issaquah",
+    "region": "WA",
+    "country": "US",
+    "address": "14916 239th Pl S East, Issaquah, WA 98027",
+    "lat": 47.4685852,
+    "lng": -122.0223299,
+    "website": "http://www.stsavachurch-nw.org"
+  },
+  {
+    "id": "serborth-214",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Monastery",
+      "en": "St Sava Serbian Orthodox Monastery"
+    },
+    "diocese": "west",
+    "city": "Libertyville",
+    "region": "IL",
+    "country": "US",
+    "address": "32377 N Milwaukee Ave PO Box 519, Libertyville, IL 60048",
+    "lat": 42.333409,
+    "lng": -87.9473553,
+    "website": "http://www.stsavamonastery.org/",
+    "eventsUrl": "https://stsavamonastery.org/calendar/"
+  },
+  {
+    "id": "serborth-217",
+    "name": {
+      "sr": "St Sava Summer Camp",
+      "en": "St Sava Summer Camp"
+    },
+    "diocese": "west",
+    "city": "Libertyville",
+    "region": "IL",
+    "country": "US",
+    "address": "32377 N Milwaukee Ave PO Box 519, Libertyville, IL 60048",
+    "lat": 42.333409,
+    "lng": -87.9473553
+  },
+  {
+    "id": "serborth-225",
+    "name": {
+      "sr": "St Simeon Mirotocivi Serbian Orthodox Church",
+      "en": "St Simeon Mirotocivi Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "address": "3737 E 114th Street, Chicago, IL 60617",
+    "lat": 41.6876076,
+    "lng": -87.5323364
+  },
+  {
+    "id": "serborth-312",
+    "name": {
+      "sr": "St Simeon Mirotocivi Serbian Orthodox Church",
+      "en": "St Simeon Mirotocivi Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "North Miami",
+    "region": "FL",
+    "country": "US",
+    "address": "175 NW 15th Street, North Miami, FL 33169",
+    "lat": 25.7894425,
+    "lng": -80.198233,
+    "website": "http://www.stsimeonmiami.com/"
+  },
+  {
+    "id": "serborth-392",
+    "name": {
+      "sr": "St Simeon Mirotocivi Serbian Orthodox Church",
+      "en": "St Simeon Mirotocivi Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Las Vegas",
+    "region": "NV",
+    "country": "US",
+    "address": "3950 S Jones Blvd, Las Vegas, NV 89103",
+    "lat": 36.1170087,
+    "lng": -115.2243458
+  },
+  {
+    "id": "serborth-327",
+    "name": {
+      "sr": "St Simeon the Myrrhbearing Serbian Orthodox Church",
+      "en": "St Simeon the Myrrhbearing Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Charlotte",
+    "region": "NC",
+    "country": "US",
+    "address": "7609 Mallard Creed Rd, Charlotte, NC 28262",
+    "lat": 35.313727,
+    "lng": -80.786375
+  },
+  {
+    "id": "serborth-247",
+    "name": {
+      "sr": "St Stefan of Decani Serbian Orthodox Church",
+      "en": "St Stefan of Decani Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Warren",
+    "region": "MI",
+    "country": "US",
+    "address": "14235 E 11 Mile Rd, Warren, MI 48088",
+    "lat": 42.4942492,
+    "lng": -82.9780736
+  },
+  {
+    "id": "serborth-395",
+    "name": {
+      "sr": "St Stephen Archdeacon and Protomartyr Serbian Orthodox Church",
+      "en": "St Stephen Archdeacon and Protomartyr Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Milwaukee",
+    "region": "OR",
+    "country": "US",
+    "address": "11447 SE 27 Ave, Milwaukee, OR 97222",
+    "lat": 43.5603188,
+    "lng": -119.0789531
+  },
+  {
+    "id": "serborth-363",
+    "name": {
+      "sr": "St Stephen Nemanja Serbian Orthodox Church",
+      "en": "St Stephen Nemanja Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Bisbee",
+    "region": "AZ",
+    "country": "US",
+    "address": "216 Park Avenue, Bisbee, AZ 85603",
+    "lat": 31.4231387,
+    "lng": -109.8862333,
+    "website": "https://www.ststephennemanja.org"
+  },
+  {
+    "id": "serborth-223",
+    "name": {
+      "sr": "St Stephen of Dechani Serbian Orthodox Church",
+      "en": "St Stephen of Dechani Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Chicago",
+    "region": "IL",
+    "country": "US",
+    "address": "3543 W. Leland Avenue, Chicago, IL 60625",
+    "lat": 41.9663212,
+    "lng": -87.7173363,
+    "website": "http://www.ststevenofdecani.org/",
+    "facebook": "https://www.facebook.com/svstefancikago/",
+    "instagram": "https://www.instagram.com/ststevenofdecani/",
+    "calendarUrl": "https://calendar.google.com/calendar/embed?src=ststevenofdecani%40gmail.com&ctz=America%2FChicago"
+  },
+  {
+    "id": "serborth-322",
+    "name": {
+      "sr": "St Stephen Serbian Orthodox Church",
+      "en": "St Stephen Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Lackawanna",
+    "region": "NY",
+    "country": "US",
+    "address": "177 Weber Road, Lackawanna, NY 14218",
+    "lat": 42.8192013,
+    "lng": -78.8025248,
+    "website": "http://www.saintstephenlackawanna.org"
+  },
+  {
+    "id": "serborth-365",
+    "name": {
+      "sr": "St Steven'S Serbian Orthodox Cathedral",
+      "en": "St Steven'S Serbian Orthodox Cathedral"
+    },
+    "diocese": "west",
+    "city": "Alhambra",
+    "region": "CA",
+    "country": "US",
+    "address": "1621 West Garvey Avenue, Alhambra, CA 91803",
+    "lat": 34.0628787,
+    "lng": -118.1484696,
+    "website": "http://www.saintstevens.org/",
+    "facebook": "https://www.facebook.com/Saint-Stevens-Serbian-Orthodox-Cathedral-160982557310170/",
+    "instagram": "https://www.instagram.com/saint_steven_cathedral/"
+  },
+  {
+    "id": "serborth-271",
+    "name": {
+      "sr": "St Xenia Sisterhood",
+      "en": "St Xenia Sisterhood"
+    },
+    "diocese": "west",
+    "city": "Greenfield",
+    "region": "MO",
+    "country": "US",
+    "address": "P.O. Box 246, Greenfield, MO 65661",
+    "lat": 37.4153244,
+    "lng": -93.8410449
+  },
+  {
+    "id": "serborth-413",
+    "name": {
+      "sr": "St. Herman of Alaska Orthodox Mission Parish",
+      "en": "St. Herman of Alaska Orthodox Mission Parish"
+    },
+    "diocese": "west",
+    "city": "Kalispell",
+    "region": "MT",
+    "country": "US",
+    "address": "544 5th Ave West, Kalispell, MT 59901",
+    "lat": 48.1917952,
+    "lng": -114.319479
+  },
+  {
+    "id": "serborth-415",
+    "name": {
+      "sr": "St. Luke Serbian Orthodox Church",
+      "en": "St. Luke Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Leander",
+    "region": "TX",
+    "country": "US",
+    "address": "214 Amandas Way, Leander, TX 78641",
+    "lat": 30.6091416,
+    "lng": -97.8713737
+  },
+  {
+    "id": "serborth-408",
+    "name": {
+      "sr": "St. Nikola Serbian Orthodox Church",
+      "en": "St. Nikola Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Phoenix",
+    "region": "AZ",
+    "country": "US",
+    "address": "11640 N 16th Place, Phoenix, AZ 85020",
+    "lat": 33.5921773,
+    "lng": -112.0463523,
+    "website": "http://www.stnikola.com/",
+    "facebook": "https://www.facebook.com/418335601555902",
+    "instagram": "https://www.instagram.com/svetinikolaphoenix"
+  },
+  {
+    "id": "serborth-401",
+    "name": {
+      "sr": "St. Nilus Serbian Orthodox Skete",
+      "en": "St. Nilus Serbian Orthodox Skete"
+    },
+    "diocese": "west",
+    "city": "Ouzinkie",
+    "region": "AK",
+    "country": "US",
+    "address": "P.O. Box 18, Ouzinkie, AK 99644",
+    "lat": 57.9236111,
+    "lng": -152.5022222
+  },
+  {
+    "id": "serborth-417",
+    "name": {
+      "sr": "St. Prokopije",
+      "en": "St. Prokopije"
+    },
+    "diocese": "west",
+    "city": "China",
+    "region": "MI",
+    "country": "US",
+    "address": "6905 Springborn Ave, China, MI 48054",
+    "lat": 42.737334,
+    "lng": -82.5863959
+  },
+  {
+    "id": "serborth-414",
+    "name": {
+      "sr": "St. Sava Serbian Orthodox Church",
+      "en": "St. Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "San Gabriel",
+    "region": "CA",
+    "country": "US",
+    "address": "1640 South San Gabriel Blvd, San Gabriel, CA 91776",
+    "lat": 34.0788226,
+    "lng": -118.0903137,
+    "website": "http://saintsavachurchla.org/",
+    "facebook": "https://www.facebook.com/stsavasangabriel/",
+    "instagram": "https://www.instagram.com/stsavala/",
+    "eventsUrl": "https://saintsavachurchla.org/calendar/"
+  },
+  {
+    "id": "serborth-416",
+    "name": {
+      "sr": "St. Sebastian of Jackson",
+      "en": "St. Sebastian of Jackson"
+    },
+    "diocese": "west",
+    "city": "Charlevoix",
+    "region": "MI",
+    "country": "US",
+    "address": "Charlevoix, MI",
+    "lat": 45.3180632,
+    "lng": -85.2584004
+  },
+  {
+    "id": "serborth-261",
+    "name": {
+      "sr": "Sts Constantine and Helen Serbian Orthodox Church",
+      "en": "Sts Constantine and Helen Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Galveston",
+    "region": "TX",
+    "country": "US",
+    "address": "4109 Avenue L~ P.O. Box 3280, Galveston, TX 77550",
+    "lat": 29.2924114,
+    "lng": -94.8124823,
+    "website": "http://galvestonorthodox.blogspot.com/"
+  },
+  {
+    "id": "serborth-239",
+    "name": {
+      "sr": "Sts Peter and Paul Serbian Orthodox Church",
+      "en": "Sts Peter and Paul Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "South Bend",
+    "region": "IN",
+    "country": "US",
+    "address": "59250 Keria Trail, South Bend, IN 46614",
+    "lat": 41.6337031,
+    "lng": -86.2663636,
+    "website": "http://sppsoc.freeshell.org/",
+    "facebook": "https://www.facebook.com/StsPeterPaulChurch"
+  },
+  {
+    "id": "serborth-316",
+    "name": {
+      "sr": "Sts Peter and Paul Serbian Orthodox Church",
+      "en": "Sts Peter and Paul Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Lilburn",
+    "region": "GA",
+    "country": "US",
+    "address": "1558 Hewatt Rd SW, Lilburn, GA 30044",
+    "lat": 33.8659085,
+    "lng": -84.0553347,
+    "website": "http://www.atlantaserbs.com",
+    "facebook": "https://www.facebook.com/Atlantaserbs/",
+    "instagram": "https://www.instagram.com/atlantaserbs/"
+  },
+  {
+    "id": "serborth-317",
+    "name": {
+      "sr": "Synaxis of Serbian Saints Serbian Orthodox Parish",
+      "en": "Synaxis of Serbian Saints Serbian Orthodox Parish"
+    },
+    "diocese": "east",
+    "city": "Biddeford",
+    "region": "ME",
+    "country": "US",
+    "address": "Adams Street #35, Biddeford, ME 04005",
+    "lat": 43.4923965,
+    "lng": -70.4566121
+  },
+  {
+    "id": "serborth-338",
+    "name": {
+      "sr": "Synaxis of St Archangel Gabriel Serbian Orthodox Monastery (Women'S)",
+      "en": "Synaxis of St Archangel Gabriel Serbian Orthodox Monastery (Women'S)"
+    },
+    "diocese": "east",
+    "city": "Richfield",
+    "region": "OH",
+    "country": "US",
+    "address": "5095 Broadview Road, Richfield, OH 44286",
+    "lat": 41.2661732,
+    "lng": -81.6741468
+  },
+  {
+    "id": "serborth-407",
+    "name": {
+      "sr": "the Nativity of the Mother of God Serbian Orthodox Monastery",
+      "en": "the Nativity of the Mother of God Serbian Orthodox Monastery"
+    },
+    "diocese": "west",
+    "city": "New Carlisle",
+    "region": "IN",
+    "country": "US",
+    "address": "32787 Early Road, New Carlisle, IN 46552",
+    "lat": 41.6896237,
+    "lng": -86.5019535,
+    "website": "http://motherofgodmonastery.com/"
+  },
+  {
+    "id": "serborth-229",
+    "name": {
+      "sr": "St Lazarus Parish At the Protection of the Most Holy Theotokos Monastery",
+      "en": "St Lazarus Parish At the Protection of the Most Holy Theotokos Monastery"
+    },
+    "diocese": "west",
+    "city": "Grayslake",
+    "region": "IL",
+    "country": "US",
+    "address": "P.O. Box 371, Grayslake, IL 60030",
+    "lat": 42.3433518,
+    "lng": -88.0412192
+  },
+  {
+    "id": "serborth-257",
+    "name": {
+      "sr": "St Nicholas Serbian Orthodox Church",
+      "en": "St Nicholas Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Omaha",
+    "region": "NE",
+    "country": "US",
+    "address": "5050 Harrison Street, Omaha, NE 68157",
+    "lat": 41.1913995,
+    "lng": -95.992578,
+    "website": "https://saintnicholaschurch@msn.com"
+  },
+  {
+    "id": "serborth-403",
+    "name": {
+      "sr": "St Paisius Serbian Orthodox Monastery (Women'S)",
+      "en": "St Paisius Serbian Orthodox Monastery (Women'S)"
+    },
+    "diocese": "west",
+    "city": "Safford",
+    "region": "AZ",
+    "country": "US",
+    "address": "P.O. Box 1075, Safford, AZ 85548",
+    "lat": 32.8332254,
+    "lng": -109.7131818,
+    "website": "http://www.stpaisiusmonastery.org/index.htm"
+  },
+  {
+    "id": "serborth-227",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "west",
+    "city": "Joliet",
+    "region": "IL",
+    "country": "US",
+    "address": "3457 Black Rd, Joliet, IL 60431",
+    "lat": 41.5348942,
+    "lng": -88.2825493
+  },
+  {
+    "id": "serborth-331",
+    "name": {
+      "sr": "St Sava Serbian Orthodox Church",
+      "en": "St Sava Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Broadview Heights",
+    "region": "OH",
+    "country": "US",
+    "address": "2151 W Wallings Road, Broadview Heights, OH 44147",
+    "lat": 41.3406936,
+    "lng": -81.6965158
+  },
+  {
+    "id": "serborth-335",
+    "name": {
+      "sr": "St Stephen of Dechani Serbian Orthodox Church",
+      "en": "St Stephen of Dechani Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Columbus",
+    "region": "OH",
+    "country": "US",
+    "address": "1840 N. Cassady Avenue, Columbus, OH 43219",
+    "lat": 40.0081615,
+    "lng": -82.9290295,
+    "website": "http://www.ststevanofdechani.org"
+  },
+  {
+    "id": "serborth-405",
+    "name": {
+      "sr": "St Xenia Serbian Orthodox Skete",
+      "en": "St Xenia Serbian Orthodox Skete"
+    },
+    "diocese": "west",
+    "city": "Wildwood",
+    "region": "CA",
+    "country": "US",
+    "address": "P.O. Box 260, Wildwood, CA 96076",
+    "lat": 34.082933,
+    "lng": -118.6000885
+  },
+  {
+    "id": "serborth-333",
+    "name": {
+      "sr": "Sts Peter and Paul Serbian Orthodox Church",
+      "en": "Sts Peter and Paul Serbian Orthodox Church"
+    },
+    "diocese": "east",
+    "city": "Norton",
+    "region": "OH",
+    "country": "US",
+    "address": "2532 Clark Mill Road, Norton, OH 44203",
+    "lat": 41.0464011,
+    "lng": -81.6134684
+  },
+  {
+    "id": "ca-holy-transfiguration-milton",
+    "name": {
+      "sr": "Holy Transfiguration Serbian Orthodox Monastery",
+      "en": "Holy Transfiguration Serbian Orthodox Monastery"
+    },
+    "diocese": "canada",
+    "city": "Campbellville",
+    "region": "ON",
+    "country": "CA",
+    "address": "7470 McNiven Rd, Campbellville, ON L0P 1B0",
+    "lat": 43.4871704,
+    "lng": -79.9821917,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-nicholas-cathedral-hamilton",
+    "name": {
+      "sr": "St. Nicholas Serbian Orthodox Cathedral",
+      "en": "St. Nicholas Serbian Orthodox Cathedral"
+    },
+    "diocese": "canada",
+    "city": "Hamilton",
+    "region": "ON",
+    "country": "CA",
+    "address": "149 Nash Rd S, Hamilton, ON L8K 4J9",
+    "lat": 43.2241276,
+    "lng": -79.7761717,
+    "website": "https://www.stnicholascathedral.ca"
+  },
+  {
+    "id": "ca-st-nicholas-barton-hamilton",
+    "name": {
+      "sr": "St. Nicholas Serbian Orthodox Church",
+      "en": "St. Nicholas Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Hamilton",
+    "region": "ON",
+    "country": "CA",
+    "address": "1401 Barton St E, Hamilton, ON L8H 2W6",
+    "lat": 43.2485871,
+    "lng": -79.8028329,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-all-serbian-saints-mississauga",
+    "name": {
+      "sr": "All Serbian Saints Serbian Orthodox Church",
+      "en": "All Serbian Saints Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Mississauga",
+    "region": "ON",
+    "country": "CA",
+    "address": "2520 Dixie Rd, Mississauga, ON L4Y 2A5",
+    "lat": 43.6084343,
+    "lng": -79.5828939,
+    "website": "https://www.allserbiansaints.com"
+  },
+  {
+    "id": "ca-st-sava-toronto",
+    "name": {
+      "sr": "St. Sava Serbian Orthodox Church",
+      "en": "St. Sava Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Toronto",
+    "region": "ON",
+    "country": "CA",
+    "address": "203 River St, Toronto, ON M5A 3P9",
+    "lat": 43.6639428,
+    "lng": -79.3590832,
+    "website": "https://www.stsava.ca"
+  },
+  {
+    "id": "ca-st-archangel-michael-toronto",
+    "name": {
+      "sr": "St. Archangel Michael Serbian Orthodox Church",
+      "en": "St. Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Toronto",
+    "region": "ON",
+    "country": "CA",
+    "address": "212 Delaware Ave, Toronto, ON M6H 2T5",
+    "lat": 43.661786,
+    "lng": -79.4284865,
+    "website": "https://www.svetiarhangelmihailo.ca"
+  },
+  {
+    "id": "ca-st-petka-oakville",
+    "name": {
+      "sr": "St. Petka Serbian Orthodox Church",
+      "en": "St. Petka Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Oakville",
+    "region": "ON",
+    "country": "CA",
+    "address": "1539 Sixth Line, Oakville, ON L6H 1X9",
+    "lat": 43.4673039,
+    "lng": -79.7132232,
+    "website": "https://www.svetapetka.ca"
+  },
+  {
+    "id": "ca-st-stefan-ottawa",
+    "name": {
+      "sr": "St. Stefan Serbian Orthodox Church",
+      "en": "St. Stefan Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Ottawa",
+    "region": "ON",
+    "country": "CA",
+    "address": "1989 Prince of Wales Dr, Nepean, ON K2E 7L7",
+    "lat": 45.3467447,
+    "lng": -75.7006384,
+    "website": "https://www.svetistefanottawa.ca"
+  },
+  {
+    "id": "ca-holy-trinity-montreal",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Westmount",
+    "region": "QC",
+    "country": "CA",
+    "address": "349 Melville Ave, Westmount, QC H3Z 2J7",
+    "lat": 45.4826195,
+    "lng": -73.5962125,
+    "website": "https://www.holytrinitymontreal.org"
+  },
+  {
+    "id": "ca-holy-trinity-kitchener",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Kitchener",
+    "region": "ON",
+    "country": "CA",
+    "address": "700 Fischer-Hallman Rd, Kitchener, ON N2E 3Z6",
+    "lat": 43.4161463,
+    "lng": -80.5095771,
+    "website": "https://www.svetatrojicakitchener.ca"
+  },
+  {
+    "id": "ca-st-sava-london",
+    "name": {
+      "sr": "St. Sava Serbian Orthodox Church",
+      "en": "St. Sava Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "London",
+    "region": "ON",
+    "country": "CA",
+    "address": "5567 Wonderland Rd S, London, ON N6P 1P1",
+    "lat": 42.8820948,
+    "lng": -81.2625655,
+    "website": "https://www.stsavalondon.ca"
+  },
+  {
+    "id": "ca-st-demetrius-windsor",
+    "name": {
+      "sr": "St. Dimitrija Serbian Orthodox Church",
+      "en": "St. Dimitrija Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Windsor",
+    "region": "ON",
+    "country": "CA",
+    "address": "2690 Seminole St, Windsor, ON N8Y 1X7",
+    "lat": 42.3121012,
+    "lng": -82.9953165,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-george-niagara",
+    "name": {
+      "sr": "St. George Serbian Orthodox Church",
+      "en": "St. George Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Niagara Falls",
+    "region": "ON",
+    "country": "CA",
+    "address": "6085 Montrose Rd, Niagara Falls, ON L2H 1L5",
+    "lat": 43.0857257,
+    "lng": -79.1244786,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-george-waterloo",
+    "name": {
+      "sr": "St. George Serbian Orthodox Church",
+      "en": "St. George Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Waterloo",
+    "region": "ON",
+    "country": "CA",
+    "address": "665 King St N, Waterloo, ON N2J 4G8",
+    "lat": 43.509342,
+    "lng": -80.5423623,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-sts-peter-paul-oakville",
+    "name": {
+      "sr": "Sts. Peter and Paul Serbian Orthodox Church",
+      "en": "Sts. Peter and Paul Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Oakville",
+    "region": "ON",
+    "country": "CA",
+    "address": "1039 Dundas St W, Oakville, ON L6M 4M2",
+    "lat": 43.4639724,
+    "lng": -79.7483846,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-peter-paul-sudbury",
+    "name": {
+      "sr": "Sts. Peter and Paul Serbian Orthodox Church",
+      "en": "Sts. Peter and Paul Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Sudbury",
+    "region": "ON",
+    "country": "CA",
+    "address": "515 Antwerp Ave, Sudbury, ON P3C 4M9",
+    "lat": 46.5026691,
+    "lng": -81.0019492,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-sava-winnipeg",
+    "name": {
+      "sr": "St. Sava Serbian Orthodox Church",
+      "en": "St. Sava Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Winnipeg",
+    "region": "MB",
+    "country": "CA",
+    "address": "580 Talbot Ave, Winnipeg, MB R2L 0R5",
+    "lat": 49.9055222,
+    "lng": -97.0989164,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-holy-trinity-regina",
+    "name": {
+      "sr": "Holy Trinity Serbian Orthodox Church",
+      "en": "Holy Trinity Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Regina",
+    "region": "SK",
+    "country": "CA",
+    "address": "1932 Edgar St, Regina, SK S4N 3K3",
+    "lat": 50.4481763,
+    "lng": -104.5882484,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-simeon-calgary",
+    "name": {
+      "sr": "St. Simeon the Myrrh-Bearer Serbian Orthodox Church",
+      "en": "St. Simeon the Myrrh-Bearer Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Calgary",
+    "region": "AB",
+    "country": "CA",
+    "address": "16025 243 Ave E, De Winton, AB T0L 0X0",
+    "lat": 51.0456064,
+    "lng": -114.057541,
+    "website": "https://www.stsimeoncalgary.ca"
+  },
+  {
+    "id": "ca-st-sava-edmonton",
+    "name": {
+      "sr": "St. Sava Serbian Orthodox Church",
+      "en": "St. Sava Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Edmonton",
+    "region": "AB",
+    "country": "CA",
+    "address": "12904 112 St NW, Edmonton, AB T5E 6J1",
+    "lat": 53.587642,
+    "lng": -113.5140194,
+    "website": "https://www.stsavaedmonton.ca"
+  },
+  {
+    "id": "ca-st-sava-vancouver",
+    "name": {
+      "sr": "St. Sava Serbian Orthodox Church",
+      "en": "St. Sava Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Vancouver",
+    "region": "BC",
+    "country": "CA",
+    "address": "505 E 63rd Ave, Vancouver, BC V5X 2K3",
+    "lat": 49.2135176,
+    "lng": -123.0939664,
+    "website": "https://www.stsava.org",
+    "facebook": "https://www.facebook.com/stsavalibertyville",
+    "instagram": "https://www.instagram.com/stsavalibertyville"
+  },
+  {
+    "id": "ca-st-archangel-michael-burnaby",
+    "name": {
+      "sr": "St. Archangel Michael Serbian Orthodox Church",
+      "en": "St. Archangel Michael Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Burnaby",
+    "region": "BC",
+    "country": "CA",
+    "address": "7837 Canada Way, Burnaby, BC V3N 3K8",
+    "lat": 49.2177262,
+    "lng": -122.9331564,
+    "website": "https://www.svetiarhangelmihailoburnaby.com"
+  },
+  {
+    "id": "ca-st-ilija-kelowna",
+    "name": {
+      "sr": "St. Ilija Serbian Orthodox Church",
+      "en": "St. Ilija Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Kelowna",
+    "region": "BC",
+    "country": "CA",
+    "address": "1290 Rutland Rd N, Kelowna, BC V1X 7T1",
+    "lat": 49.9162422,
+    "lng": -119.3849371,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-george-guelph",
+    "name": {
+      "sr": "St. George Serbian Orthodox Church",
+      "en": "St. George Serbian Orthodox Church"
+    },
+    "diocese": "canada",
+    "city": "Guelph",
+    "region": "ON",
+    "country": "CA",
+    "address": "7190 Wellington Rd 36, Guelph, ON N1H 6H9",
+    "lat": 43.5460516,
+    "lng": -80.2493276,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-nicholas-halifax",
+    "name": {
+      "sr": "St. Nicholas Serbian Orthodox Mission",
+      "en": "St. Nicholas Serbian Orthodox Mission"
+    },
+    "diocese": "canada",
+    "city": "Halifax",
+    "region": "NS",
+    "country": "CA",
+    "address": "Halifax, NS, Canada",
+    "lat": 44.648618,
+    "lng": -63.5859487,
+    "website": "https://www.istocnik.ca"
+  },
+  {
+    "id": "ca-st-sava-lethbridge",
+    "name": {
+      "sr": "St. Sava Serbian Orthodox Mission",
+      "en": "St. Sava Serbian Orthodox Mission"
+    },
+    "diocese": "canada",
+    "city": "Lethbridge",
+    "region": "AB",
+    "country": "CA",
+    "address": "Lethbridge, AB, Canada",
+    "lat": 49.6945782,
+    "lng": -112.8331033,
+    "website": "https://www.istocnik.ca"
+  }
+]
