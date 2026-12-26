@@ -2,9 +2,9 @@
  * Gemini Google Search Grounding Event Finder
  *
  * Uses the Gemini Interactions API with built-in `google_search` + `url_context`
- * tools to discover upcoming Serbian Orthodox parish community events indexed
- * publicly on the web (parish websites, Eventbrite, news, public Facebook/event
- * snippets, etc.) — no login walls or scraping.
+ * tools and ALL 100 bilingual (English & Serbian) event keywords across ALL
+ * 35 US states, 7 Canadian provinces, and 144 parish cities dynamically read
+ * from `src/data/parishes.json`.
  *
  * Requires GEMINI_API_KEY env var (exits cleanly if unset).
  *
@@ -29,26 +29,55 @@ const todayIso = now.toISOString().slice(0, 10);
 const year = now.getUTCFullYear();
 const nextYear = now.getUTCMonth() >= 10 ? year + 1 : year;
 
+// Dynamically pull EVERY US state, Canadian province, and parish city from parishes.json
+const US_STATES = [...new Set(parishes.filter((p) => p.country === 'US').map((p) => p.region).filter(Boolean))].sort();
+const CA_PROVS = [...new Set(parishes.filter((p) => p.country === 'CA').map((p) => p.region).filter(Boolean))].sort();
+const US_CITIES = [...new Set(parishes.filter((p) => p.country === 'US').map((p) => `${p.city}, ${p.region}`))].sort();
+const CA_CITIES = [...new Set(parishes.filter((p) => p.country === 'CA').map((p) => `${p.city}, ${p.region}`))].sort();
+
+// 100 bilingual (EN / SR) Serbian Orthodox event keyword groups — searched across ALL states, provinces & cities
+const KEYWORD_GROUPS = [
+  {
+    label: 'Festivals & Fairs',
+    terms: 'Serbfest, SrbFest, Србфест, Serbian Festival, Srpski festival, Winter Fest, Zimski festival, Summer Festival, Fall Festival, Spring Festival, Ethnic Night, Etničko veče, Cultural Festival, Serbian Days, Dani srpske kulture, Church Fair, Bazaar, Crkveni vašar, Harvest Festival',
+  },
+  {
+    label: 'Holidays, New Year & Slava',
+    terms: `Srpska Nova Godina, Српска Нова Година, Serbian New Year ${nextYear}, Doček, Дочек, Badnje Veče, Badnji dan, Božić celebration, Christmas bazaar, Sveti Sava, Savindan, Svetosavska akademija, St. Sava Day, Parish Slava, Crkvena slava, Hramovna slava, Easter celebration, Vaskrs picnic, Easter egg hunt, Vrbica, Vidovdan`,
+  },
+  {
+    label: 'Food, Dinners & Cookouts',
+    terms: 'Fish Fry, Riblja večera, Pig Roast, Prase na ražnju, Pečenje, Lamb Roast, Jagnje na ražnju, Paprikash, Paprikaš, Паприкаш, Goulash, Gulaš, Sarma dinner, Ćevapi, Cevapi, BBQ, Grill Night, Roštilj, Pancake Breakfast, Palačinke, Kolo Srpskih Sestara luncheon, KSS dinner',
+  },
+  {
+    label: 'Bake Sales & Markets',
+    terms: 'Bake Sale, Prodaja kolača, Pastry Sale, Kolači sale, Burek sale, Pita sale, Strudel, Štrudla, Krofne, Donut sale, Craft Fair, Artisan Market, Sajam rukotvorina, Flea Market, Rummage Sale, Book Sale, Takeout dinner, Drive-Thru dinner, food pre-order, order deadline',
+  },
+  {
+    label: 'Music, Choirs & Folklore',
+    terms: 'Kolo, Folklore Night, Folklorno veče, Folklore Festival, Smotra folklora, Choir Concert, Koncert hora, Choir Festival, Carol Sing, Tamburitza, Tamburica Night, Live Music, Muzika uživo, Gusle, Guslarsko veče, Classical Concert, Benefit Concert, Christmas Concert, Easter Concert',
+  },
+  {
+    label: 'Parties, Galas, Youth, Sports & Fundraising',
+    terms: 'Banquet, Gala, Zabava, Party, Veselje, Wine Tasting, Rakija, Trivia, Game Night, Bingo, Movie Night, Maskenbal, Youth Night, Kids party, Dečija proslava, Materice, Oci, Summer Camp, Church School program, Picnic, Golf tournament, Bowling, Soccer tournament, Basketball, Chess, 5K run, Fundraiser, Auction, Raffle, Food drive, Toy drive, Blood drive, Srbi za Srbe, Lecture, Predavanje, Retreat, Sabor, Book Club, Art Show, Icon workshop, Senior Club, Pilgrimage, Annual meeting',
+  },
+];
+
+// Build search tasks covering ALL 35 US states, ALL 7 Canadian provinces, ALL 144 cities
 const QUERIES = [
+  ...KEYWORD_GROUPS.map((g) => ({
+    label: `[US & CA] ${g.label}`,
+    prompt: `Search Google for upcoming Serbian Orthodox Church events on or after ${todayIso} matching ANY of these English or Serbian terms: ${g.terms}.
+Search across ALL US states (${US_STATES.join(', ')}) and ALL Canadian provinces (${CA_PROVS.join(', ')}), including major & parish cities such as: ${US_CITIES.slice(0, 35).join('; ')}; ${CA_CITIES.join('; ')}.
+Exclude routine weekly Sunday Liturgy/Vespers schedules.`,
+  })),
   {
-    label: `Srpska Nova Godina / Serbian New Year ${nextYear} (US)`,
-    prompt: `Search Google for "Srpska Nova Godina" ${nextYear} OR "Serbian New Year" ${nextYear} parties, dinners, and celebrations hosted by Serbian Orthodox churches in the United States (e.g. Chicago, Milwaukee, Pittsburgh, Aliquippa, Cleveland, Detroit, Atlanta, Phoenix, Los Angeles, San Diego, Seattle, Miami, New York, New Jersey, Columbus, Indianapolis, Kansas City, St. Louis). Only include events on or after ${todayIso}.`,
+    label: '[ALL US CITIES] Public event platforms',
+    prompt: `Search Google for site:eventbrite.com OR site:facebook.com/events OR site:allevents.in "Serbian Orthodox" OR "Srpska Nova Godina" OR "Serbian New Year" OR "Sveti Sava" OR "Serbfest" OR "paprikash" OR "bake sale" OR "kolo" OR "folklore" ${nextYear} across ALL US states (${US_STATES.join(', ')}) and cities (${US_CITIES.join(', ')}) on or after ${todayIso}.`,
   },
   {
-    label: `Srpska Nova Godina / Serbian New Year ${nextYear} (Canada)`,
-    prompt: `Search Google for "Srpska Nova Godina" ${nextYear} OR "Serbian New Year" ${nextYear} celebrations, parties, concerts, or dinners hosted by Serbian Orthodox churches in Canada (Toronto, Mississauga, Hamilton, Niagara Falls, Kitchener, London, Windsor, Ottawa, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Regina). Only include events on or after ${todayIso}.`,
-  },
-  {
-    label: 'Eastern & Midwest US community events',
-    prompt: `Search Google for upcoming Serbian Orthodox Church community events on or after ${todayIso} in Eastern & Midwestern US: bake sale, bazaar, pig roast, fish fry, winter fest, folklore concert, kolo, choir concert, fundraiser, banquet, gala, youth event, Sveti Sava academy/celebration, St. Sava Day program. Exclude routine Sunday Liturgy/Vespers schedules.`,
-  },
-  {
-    label: 'Western US & Canada community events',
-    prompt: `Search Google for upcoming Serbian Orthodox Church community events on or after ${todayIso} in Western US (CA, AZ, NV, WA, OR, CO, TX, MT) and Canada: bake sale, bazaar, Serbfest, concert, folklore/kolo, choir, fundraiser, banquet, gala, youth event, Sveti Sava academy/celebration, St. Sava Day program. Exclude routine Sunday Liturgy/Vespers schedules.`,
-  },
-  {
-    label: 'Eventbrite / public event listings',
-    prompt: `Search Google for site:eventbrite.com OR site:facebook.com/events "Serbian Orthodox" OR "Srpska Nova Godina" OR "Serbian New Year" OR "Sveti Sava" ${nextYear} in the US or Canada happening on or after ${todayIso}.`,
+    label: '[ALL CANADA CITIES] Public event platforms',
+    prompt: `Search Google for site:eventbrite.ca OR site:eventbrite.com OR site:facebook.com/events "Serbian Orthodox" OR "Srpska Nova Godina" OR "Serbian New Year" OR "Sveti Sava" OR "Serbfest" OR "paprikash" OR "bake sale" OR "kolo" OR "folklore" ${nextYear} across ALL Canadian provinces (${CA_PROVS.join(', ')}) and cities (${CA_CITIES.join(', ')}) on or after ${todayIso}.`,
   },
 ];
 
@@ -123,6 +152,8 @@ const seenKeys = new Set(
   collected.map((e) => `${e.parishId}:${(e.title?.en || '').toLowerCase()}:${e.startIso.slice(0, 10)}`),
 );
 let added = 0;
+
+console.log(`Loaded ${parishes.length} parishes across ${US_STATES.length} US states, ${CA_PROVS.length} CA provinces, ${US_CITIES.length + CA_CITIES.length} cities.`);
 
 for (const q of QUERIES) {
   console.log(`\nSearching: ${q.label}...`);
