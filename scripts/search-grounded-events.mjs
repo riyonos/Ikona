@@ -202,7 +202,7 @@ const seenKeys = new Set(
 );
 let added = 0;
 
-const MODEL_CANDIDATES = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
+const MODEL_CANDIDATES = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-4-hydrogen'];
 let activeModel = MODEL_CANDIDATES[0];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -246,7 +246,7 @@ let quotaExhausted = false;
 for (let qi = 0; qi < QUERIES.length; qi++) {
   const q = QUERIES[qi];
   if (quotaExhausted) break;
-  if (qi > 0) await sleep(13000); // Stay under 5 RPM free-tier limit
+  if (qi > 0) await sleep(4500); // Stay under 15 RPM free-tier limit for Flash-Lite
   console.log(`\nSearching: ${q.label}...`);
   const prompt = `${q.prompt}
 

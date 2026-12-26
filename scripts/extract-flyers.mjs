@@ -65,7 +65,7 @@ If this image is an event flyer/poster for a community event (party, festival, d
 If it is NOT an event flyer, is a past event before ${new Date().toISOString().slice(0, 10)}, or has no clear date, return ONLY:
 {"isEvent":false}`;
 
-    const MODEL_CANDIDATES = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
+    const MODEL_CANDIDATES = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-4-hydrogen'];
     let apiRes = null;
     for (const model of MODEL_CANDIDATES) {
       const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
@@ -108,7 +108,7 @@ const collected = existing.filter((e) => new Date(e.startIso) >= now);
 const targets = parishes.filter((p) => p.eventsUrl || p.website).slice(0, 120);
 let found = 0;
 
-const MAX_FLYER_CALLS_PER_RUN = 6; // Keep daily free-tier RPD quota safe
+const MAX_FLYER_CALLS_PER_RUN = 40; // Plenty of headroom on 500 RPD Flash-Lite free tier
 let apiCalls = 0;
 
 for (const parish of targets) {
