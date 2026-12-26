@@ -65,23 +65,32 @@ If this image is an event flyer/poster for a community event (party, festival, d
 If it is NOT an event flyer, is a past event before ${new Date().toISOString().slice(0, 10)}, or has no clear date, return ONLY:
 {"isEvent":false}`;
 
-    const apiRes = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
-      method: 'POST',
-      headers: {
-        'x-goog-api-key': API_KEY,
-        'Content-Type': 'application/json',
-        'Api-Revision': '2026-05-20',
-      },
-      body: JSON.stringify({
-        model: 'gemini-4-hydrogen',
-        input: [
-          { type: 'text', text: prompt },
-          { type: 'image', data: buf.toString('base64'), mime_type: ct },
-        ],
-      }),
-      signal: AbortSignal.timeout(25000),
-    });
-    if (!apiRes.ok) return null;
+    const MODEL_CANDIDATES = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
+    let apiRes = null;
+    for (const model of MODEL_CANDIDATES) {
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+        method: 'POST',
+        headers: {
+          'x-goog-api-key': API_KEY,
+          'Content-Type': 'application/json',
+          'Api-Revision': '2026-05-20',
+        },
+        body: JSON.stringify({
+          model,
+          input: [
+            { type: 'text', text: prompt },
+            { type: 'image', data: buf.toString('base64'), mime_type: ct },
+          ],
+        }),
+        signal: AbortSignal.timeout(25000),
+      });
+      if (res.ok) {
+        apiRes = res;
+        break;
+      }
+      if (res.status !== 429 && res.status !== 404) return null;
+    }
+    if (!apiRes) return null;
     const data = await apiRes.json();
     const rawText = (data?.output_text || data?.outputs?.[0]?.text || '').trim();
     const jsonMatch = rawText.match(/\{[\s\S]*\}/);

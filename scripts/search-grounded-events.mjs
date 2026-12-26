@@ -202,17 +202,14 @@ const seenKeys = new Set(
 );
 let added = 0;
 
-console.log(`Loaded ${parishes.length} parishes across ${US_STATES.length} US states, ${CA_PROVS.length} CA provinces, ${US_CITIES.length + CA_CITIES.length} cities.`);
+const MODEL_CANDIDATES = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
+let activeModel = MODEL_CANDIDATES[0];
 
-for (const q of QUERIES) {
-  console.log(`\nSearching: ${q.label}...`);
-  const prompt = `${q.prompt}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-Return ONLY a JSON array (no markdown fences, no commentary before/after). Each item must have:
-{"title":"...","parishName":"...","city":"...","region":"2-letter state/province code","startIso":"YYYY-MM-DDTHH:MM:00","description":"concise details including venue/time/price if mentioned","sourceUrl":"https://..."}
-STRICT RULE: Every event MUST be explicitly hosted by, co-hosted by, held at, or directly affiliated with a Serbian Orthodox parish/church/monastery (or its KSS, choir, folklore, youth, or men's club). NEVER return generic unrelated city events (e.g. random DJ nights, fishing tournaments, or festivals not tied to a Serbian Orthodox parish). Only include events with a real sourceUrl and a date on or after ${todayIso}. If truly none are found, return [].`;
-
-  try {
+async function callGemini(prompt) {
+  let lastErr = '';
+  for (const model of [activeModel, ...MODEL_CANDIDATES.filter((m) => m !== activeModel)]) {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
       method: 'POST',
       headers: {
@@ -221,18 +218,44 @@ STRICT RULE: Every event MUST be explicitly hosted by, co-hosted by, held at, or
         'Api-Revision': '2026-05-20',
       },
       body: JSON.stringify({
-        model: 'gemini-4-hydrogen',
+        model,
         input: prompt,
         tools: [{ type: 'google_search' }, { type: 'url_context' }],
       }),
       signal: AbortSignal.timeout(60000),
     });
-    if (!res.ok) {
-      const errBody = await res.text().catch(() => '');
-      console.log(`  ! HTTP ${res.status} for ${q.label}: ${errBody.slice(0, 400)}`);
-      continue;
+    if (res.ok) {
+      if (model !== activeModel) {
+        console.log(`  ↳ Switched to working model: ${model}`);
+        activeModel = model;
+      }
+      return await res.json();
     }
-    const data = await res.json();
+    const errBody = await res.text().catch(() => '');
+    lastErr = `HTTP ${res.status} (${model}): ${errBody.slice(0, 260)}`;
+    if (res.status === 429 || res.status === 404) continue;
+    throw new Error(lastErr);
+  }
+  throw new Error(lastErr);
+}
+
+console.log(`Loaded ${parishes.length} parishes across ${US_STATES.length} US states, ${CA_PROVS.length} CA provinces, ${US_CITIES.length + CA_CITIES.length} cities.`);
+console.log(`Model candidates: ${MODEL_CANDIDATES.join(' -> ')}`);
+
+let quotaExhausted = false;
+for (let qi = 0; qi < QUERIES.length; qi++) {
+  const q = QUERIES[qi];
+  if (quotaExhausted) break;
+  if (qi > 0) await sleep(1500);
+  console.log(`\nSearching: ${q.label}...`);
+  const prompt = `${q.prompt}
+
+Return ONLY a JSON array (no markdown fences, no commentary before/after). Each item must have:
+{"title":"...","parishName":"...","city":"...","region":"2-letter state/province code","startIso":"YYYY-MM-DDTHH:MM:00","description":"concise details including venue/time/price if mentioned","sourceUrl":"https://..."}
+STRICT RULE: Every event MUST be explicitly hosted by, co-hosted by, held at, or directly affiliated with a Serbian Orthodox parish/church/monastery (or its KSS, choir, folklore, youth, or men's club). NEVER return generic unrelated city events (e.g. random DJ nights, fishing tournaments, or festivals not tied to a Serbian Orthodox parish). Only include events with a real sourceUrl and a date on or after ${todayIso}. If truly none are found, return [].`;
+
+  try {
+    const data = await callGemini(prompt);
     const raw = extractResponseText(data);
     console.log(`  raw response length: ${raw.length}`);
     const arrMatch = raw.match(/\[[\s\S]*\]/);
@@ -306,6 +329,10 @@ STRICT RULE: Every event MUST be explicitly hosted by, co-hosted by, held at, or
     }
   } catch (err) {
     console.log(`  ! Error for ${q.label}: ${err.message}`);
+    if (/HTTP 429/.test(err.message)) {
+      console.log('  ! All candidate models returned HTTP 429 (quota exhausted). Check https://aistudio.google.com/rate-limit');
+      quotaExhausted = true;
+    }
   }
 }
 
