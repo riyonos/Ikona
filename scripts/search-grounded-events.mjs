@@ -209,7 +209,7 @@ const seenKeys = new Set(
 );
 let added = 0;
 
-const MODEL_CANDIDATES = ['gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-001'];
+const MODEL_CANDIDATES = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
 let activeModel = MODEL_CANDIDATES[0];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -217,21 +217,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function callGemini(prompt) {
   let lastErr = '';
   for (const model of [activeModel, ...MODEL_CANDIDATES.filter((m) => m !== activeModel)]) {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'x-goog-api-key': API_KEY,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          tools: [{ google_search: {} }],
-        }),
-        signal: AbortSignal.timeout(60000),
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': API_KEY,
+        'Content-Type': 'application/json',
+        'Api-Revision': '2026-05-20',
       },
-    );
+      body: JSON.stringify({
+        model,
+        input: prompt,
+        tools: [{ type: 'google_search' }],
+      }),
+      signal: AbortSignal.timeout(60000),
+    });
     if (res.ok) {
       if (model !== activeModel) {
         console.log(`  ↳ Switched to working model: ${model}`);
