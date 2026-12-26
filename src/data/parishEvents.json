@@ -102,11 +102,11 @@
     "sourceUrl": "https://www.stelijahaliquippa.com"
   },
   {
-    "id": "serborth-231-78soll2do9h12bo3i2p80o7on8@g",
+    "id": "serborth-231-10i705blfd5qqd2jrdjs8pl9bt@g",
     "parishId": "serborth-231",
     "title": {
-      "sr": "No Folklore or Cultural Classes",
-      "en": "No Folklore or Cultural Classes"
+      "sr": "Sunday School Reunion Party",
+      "en": "Sunday School Reunion Party"
     },
     "description": {
       "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
@@ -119,11 +119,11 @@
     "sourceUrl": "https://stbasilchurch.org/calendar/"
   },
   {
-    "id": "serborth-231-10i705blfd5qqd2jrdjs8pl9bt@g",
+    "id": "serborth-231-78soll2do9h12bo3i2p80o7on8@g",
     "parishId": "serborth-231",
     "title": {
-      "sr": "Sunday School Reunion Party",
-      "en": "Sunday School Reunion Party"
+      "sr": "No Folklore or Cultural Classes",
+      "en": "No Folklore or Cultural Classes"
     },
     "description": {
       "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
@@ -186,6 +186,23 @@
     "sourceUrl": "https://stbasilchurch.org/calendar/"
   },
   {
+    "id": "serborth-343-5fiklh3jttoqlr88spesues08h_R",
+    "parishId": "serborth-343",
+    "title": {
+      "sr": "Liturgy & Cutting of the Slavski Kolach",
+      "en": "Liturgy & Cutting of the Slavski Kolach"
+    },
+    "description": {
+      "sr": "If you can’t join us in person, join our livestream at: <a href=\"https://www.facebook.com/St.ElijahSerbianOrthodoxChurchAliquippaPAUSA/\">https://www.facebook.com/St.ElijahSerbianOrthodoxChurchAliquippaPAUSA/</a>",
+      "en": "If you can’t join us in person, join our livestream at: <a href=\"https://www.facebook.com/St.ElijahSerbianOrthodoxChurchAliquippaPAUSA/\">https://www.facebook.com/St.ElijahSerbianOrthodoxChurchAliquippaPAUSA/</a>"
+    },
+    "startIso": "2027-01-24T10:00:00",
+    "endIso": "2027-01-24T11:30:00",
+    "sourceType": "website",
+    "sourceLabel": "stelijahaliquippa.com",
+    "sourceUrl": "https://www.stelijahaliquippa.com"
+  },
+  {
     "id": "serborth-343-4jmkt2dee1kp3ukfhokffrfugh@g",
     "parishId": "serborth-343",
     "title": {
@@ -203,6 +220,71 @@
     "sourceUrl": "https://www.stelijahaliquippa.com"
   },
   {
+    "id": "serborth-328-20270125-day-2bdf010b3e76@st",
+    "parishId": "serborth-328",
+    "title": {
+      "sr": "St. Sava of Serbia",
+      "en": "St. Sava of Serbia"
+    },
+    "description": {
+      "sr": "St Archangel Michael Serbian Orthodox Church — Akron, OH",
+      "en": "St Archangel Michael Serbian Orthodox Church — Akron, OH"
+    },
+    "startIso": "2027-01-25T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "starchangelmichaelakron.org",
+    "sourceUrl": "http://www.starchangelmichaelakron.org"
+  },
+  {
+    "id": "serborth-343-1799751600@easterndiocese.or",
+    "parishId": "serborth-343",
+    "title": {
+      "sr": "St. Sava of Serbia",
+      "en": "St. Sava of Serbia"
+    },
+    "description": {
+      "sr": "St Elijah Serbian Orthodox Church — Aliquippa, PA",
+      "en": "St Elijah Serbian Orthodox Church — Aliquippa, PA"
+    },
+    "startIso": "2027-01-25T00:00:00",
+    "endIso": "2027-01-26T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stelijahaliquippa.com",
+    "sourceUrl": "https://www.stelijahaliquippa.com"
+  },
+  {
+    "id": "serborth-228-20270125-day-2bdf010b3e76@st",
+    "parishId": "serborth-228",
+    "title": {
+      "sr": "St. Sava of Serbia",
+      "en": "St. Sava of Serbia"
+    },
+    "description": {
+      "sr": "St George Serbian Orthodox Church — Joliet, IL",
+      "en": "St George Serbian Orthodox Church — Joliet, IL"
+    },
+    "startIso": "2027-01-25T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stgeorgejoliet.org",
+    "sourceUrl": "http://www.stgeorgejoliet.org"
+  },
+  {
+    "id": "serborth-250-20270125-day-2bdf010b3e76@st",
+    "parishId": "serborth-250",
+    "title": {
+      "sr": "St. Sava of Serbia",
+      "en": "St. Sava of Serbia"
+    },
+    "description": {
+      "sr": "St George Serbian Orthodox Church — Duluth, MN",
+      "en": "St George Serbian Orthodox Church — Duluth, MN"
+    },
+    "startIso": "2027-01-25T00:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stgeorgeduluthchurch.com",
+    "sourceUrl": "http://stgeorgeduluthchurch.com/"
+  },
+  {
     "id": "serborth-396-759fkm8lt00tj4is4h92of92sq@g",
     "parishId": "serborth-396",
     "title": {
@@ -218,6 +300,40 @@
     "sourceType": "website",
     "sourceLabel": "stjohnthewonderworker.org",
     "sourceUrl": "http://stjohnthewonderworker.org/"
+  },
+  {
+    "id": "serborth-343-3aap8bbtv3kqno6qh4df77l8v9@g",
+    "parishId": "serborth-343",
+    "title": {
+      "sr": "Liturgy: St. Sava",
+      "en": "Liturgy: St. Sava"
+    },
+    "description": {
+      "sr": "St Elijah Serbian Orthodox Church — Aliquippa, PA",
+      "en": "St Elijah Serbian Orthodox Church — Aliquippa, PA"
+    },
+    "startIso": "2027-01-27T14:30:00",
+    "endIso": "2027-01-27T16:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stelijahaliquippa.com",
+    "sourceUrl": "https://www.stelijahaliquippa.com"
+  },
+  {
+    "id": "serborth-231-795r3cg8ehk6b6brcc1of549ir@g",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "Divine Liturgy - St. Sava",
+      "en": "Divine Liturgy - St. Sava"
+    },
+    "description": {
+      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
+      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
+    },
+    "startIso": "2027-01-27T16:00:00",
+    "endIso": "2027-01-27T17:30:00",
+    "sourceType": "website",
+    "sourceLabel": "stbasilchurch.org",
+    "sourceUrl": "https://stbasilchurch.org/calendar/"
   },
   {
     "id": "serborth-231-4t7hciesfpujg6tc8rpa9i1omf@g",
