@@ -26,23 +26,29 @@ const existing = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'u
 
 const now = new Date();
 const todayIso = now.toISOString().slice(0, 10);
+const year = now.getUTCFullYear();
+const nextYear = now.getUTCMonth() >= 10 ? year + 1 : year;
 
 const QUERIES = [
   {
-    region: 'Eastern US',
-    prompt: `Find upcoming Serbian Orthodox Church community events in the Eastern United States (PA, OH, NY, NJ, FL, GA, MA, NC, VA, WV, MD) happening on or after ${todayIso} (next 120 days). Focus ONLY on social/community events: Srpska Nova Godina / Serbian New Year parties, Christmas celebrations/dinners, bake sales, bazaars, Serbfest, picnics, pig roasts, fish fries, concerts, choir/folklore/kolo festivals, fundraisers, kids/youth events. Skip routine Liturgy/Vespers schedules.`,
+    label: `Srpska Nova Godina / Serbian New Year ${nextYear} (US)`,
+    prompt: `Search Google for "Srpska Nova Godina" ${nextYear} OR "Serbian New Year" ${nextYear} parties, dinners, and celebrations hosted by Serbian Orthodox churches in the United States (e.g. Chicago, Milwaukee, Pittsburgh, Aliquippa, Cleveland, Detroit, Atlanta, Phoenix, Los Angeles, San Diego, Seattle, Miami, New York, New Jersey, Columbus, Indianapolis, Kansas City, St. Louis). Only include events on or after ${todayIso}.`,
   },
   {
-    region: 'Midwestern US',
-    prompt: `Find upcoming Serbian Orthodox Church community events in the Midwestern United States (IL, IN, WI, MI, MN, MO, NE, IA, KS) happening on or after ${todayIso} (next 120 days). Focus ONLY on social/community events: Srpska Nova Godina / Serbian New Year parties, Christmas celebrations/dinners, bake sales, bazaars, Serbfest, picnics, pig roasts, fish fries, concerts, choir/folklore/kolo festivals, fundraisers, kids/youth events. Skip routine Liturgy/Vespers schedules.`,
+    label: `Srpska Nova Godina / Serbian New Year ${nextYear} (Canada)`,
+    prompt: `Search Google for "Srpska Nova Godina" ${nextYear} OR "Serbian New Year" ${nextYear} celebrations, parties, concerts, or dinners hosted by Serbian Orthodox churches in Canada (Toronto, Mississauga, Hamilton, Niagara Falls, Kitchener, London, Windsor, Ottawa, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Regina). Only include events on or after ${todayIso}.`,
   },
   {
-    region: 'Western US',
-    prompt: `Find upcoming Serbian Orthodox Church community events in the Western United States (CA, AZ, NV, WA, OR, CO, MT, UT, NM, TX) happening on or after ${todayIso} (next 120 days). Focus ONLY on social/community events: Srpska Nova Godina / Serbian New Year parties, Christmas celebrations/dinners, bake sales, bazaars, Serbfest, picnics, concerts, choir/folklore/kolo festivals, fundraisers, kids/youth events. Skip routine Liturgy/Vespers schedules.`,
+    label: 'Eastern & Midwest US community events',
+    prompt: `Search Google for upcoming Serbian Orthodox Church community events on or after ${todayIso} in Eastern & Midwestern US: bake sale, bazaar, pig roast, fish fry, winter fest, folklore concert, kolo, choir concert, fundraiser, banquet, gala, youth event, Sveti Sava academy/celebration, St. Sava Day program. Exclude routine Sunday Liturgy/Vespers schedules.`,
   },
   {
-    region: 'Canada',
-    prompt: `Find upcoming Serbian Orthodox Church community events in Canada (Ontario, Toronto, Mississauga, Hamilton, Niagara, Ottawa, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Regina) happening on or after ${todayIso} (next 120 days). Focus ONLY on social/community events: Srpska Nova Godina / Serbian New Year parties, Christmas celebrations/dinners, bake sales, bazaars, Serbfest, picnics, concerts, choir/folklore/kolo festivals, fundraisers, kids/youth events. Skip routine Liturgy/Vespers schedules.`,
+    label: 'Western US & Canada community events',
+    prompt: `Search Google for upcoming Serbian Orthodox Church community events on or after ${todayIso} in Western US (CA, AZ, NV, WA, OR, CO, TX, MT) and Canada: bake sale, bazaar, Serbfest, concert, folklore/kolo, choir, fundraiser, banquet, gala, youth event, Sveti Sava academy/celebration, St. Sava Day program. Exclude routine Sunday Liturgy/Vespers schedules.`,
+  },
+  {
+    label: 'Eventbrite / public event listings',
+    prompt: `Search Google for site:eventbrite.com OR site:facebook.com/events "Serbian Orthodox" OR "Srpska Nova Godina" OR "Serbian New Year" OR "Sveti Sava" ${nextYear} in the US or Canada happening on or after ${todayIso}.`,
   },
 ];
 
@@ -75,14 +81,14 @@ function matchParish(parishName = '', city = '', state = '') {
     const pReg = p.region.toLowerCase();
     const pName = p.name.en.toLowerCase();
 
-    if (cityLow && pCity.includes(cityLow)) score += 5;
+    if (cityLow && (pCity.includes(cityLow) || cityLow.includes(pCity))) score += 5;
     if (stateLow && (pReg === stateLow || pReg.includes(stateLow))) score += 3;
 
     const words = parishName
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, ' ')
       .split(/\s+/)
-      .filter((w) => w.length >= 4 && !['saint', 'church', 'serbian', 'orthodox', 'parish', 'cathedral'].includes(w));
+      .filter((w) => w.length >= 4 && !['saint', 'church', 'serbian', 'orthodox', 'parish', 'cathedral', 'sts'].includes(w));
 
     for (const w of words) {
       if (pName.includes(w)) score += 3;
@@ -94,13 +100,22 @@ function matchParish(parishName = '', city = '', state = '') {
       best = p;
     }
   }
-  return bestScore >= 6 ? best : null;
+  return bestScore >= 4 ? best : null;
 }
 
 function detectSourceType(url = '') {
   if (/facebook\.com|fb\.com/i.test(url)) return 'facebook';
   if (/instagram\.com/i.test(url)) return 'instagram';
   return 'website';
+}
+
+function normalizeStartIso(raw = '') {
+  const s = String(raw).trim();
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return s.slice(0, 19).padEnd(19, ':00');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return `${s}T18:00:00`;
+  const parsed = new Date(s);
+  if (!Number.isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 19);
+  return null;
 }
 
 const collected = existing.filter((e) => new Date(e.startIso) >= now);
@@ -110,12 +125,12 @@ const seenKeys = new Set(
 let added = 0;
 
 for (const q of QUERIES) {
-  console.log(`Searching (${q.region})...`);
+  console.log(`\nSearching: ${q.label}...`);
   const prompt = `${q.prompt}
 
-Return ONLY a JSON array (no markdown fences) of verified events found in search results. Each item must have:
+Return ONLY a JSON array (no markdown fences, no commentary before/after). Each item must have:
 {"title":"...","parishName":"...","city":"...","region":"2-letter state/province code","startIso":"YYYY-MM-DDTHH:MM:00","description":"concise details including venue/time/price if mentioned","sourceUrl":"https://..."}
-Only include events with a real sourceUrl and a specific upcoming date on or after ${todayIso}. If none found, return [].`;
+Only include events with a real sourceUrl and a date on or after ${todayIso}. If truly none are found, return [].`;
 
   try {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
@@ -130,33 +145,52 @@ Only include events with a real sourceUrl and a specific upcoming date on or aft
         input: prompt,
         tools: [{ type: 'google_search' }, { type: 'url_context' }],
       }),
-      signal: AbortSignal.timeout(45000),
+      signal: AbortSignal.timeout(60000),
     });
     if (!res.ok) {
-      console.log(`  ! HTTP ${res.status} for ${q.region}`);
+      const errBody = await res.text().catch(() => '');
+      console.log(`  ! HTTP ${res.status} for ${q.label}: ${errBody.slice(0, 400)}`);
       continue;
     }
     const data = await res.json();
     const raw = extractResponseText(data);
+    console.log(`  raw response length: ${raw.length}`);
     const arrMatch = raw.match(/\[[\s\S]*\]/);
-    if (!arrMatch) continue;
+    if (!arrMatch) {
+      console.log(`  ! No JSON array found in response: ${raw.slice(0, 300)}`);
+      continue;
+    }
 
-    const list = JSON.parse(arrMatch[0]);
+    let list = [];
+    try {
+      list = JSON.parse(arrMatch[0]);
+    } catch (e) {
+      console.log(`  ! JSON parse failed: ${e.message} | snippet: ${arrMatch[0].slice(0, 250)}`);
+      continue;
+    }
     if (!Array.isArray(list)) continue;
+    console.log(`  candidates returned: ${list.length}`);
 
     for (const item of list) {
-      if (!item?.title || !item?.startIso || !item?.sourceUrl) continue;
+      const startIso = normalizeStartIso(item?.startIso);
+      if (!item?.title || !startIso || !item?.sourceUrl) {
+        console.log(`  - Skipped incomplete item: ${JSON.stringify(item).slice(0, 160)}`);
+        continue;
+      }
       if (!/^https?:\/\//i.test(item.sourceUrl)) continue;
-      const startDate = new Date(item.startIso);
-      if (Number.isNaN(startDate.getTime()) || startDate < now) continue;
-
-      const parish = matchParish(item.parishName, item.city, item.region);
-      if (!parish) {
-        console.log(`  - Unmatched parish: ${item.parishName} (${item.city}, ${item.region})`);
+      const startDate = new Date(startIso);
+      if (Number.isNaN(startDate.getTime()) || startDate < now) {
+        console.log(`  - Skipped past/invalid date: ${item.title} (${startIso})`);
         continue;
       }
 
-      const dedupeKey = `${parish.id}:${item.title.toLowerCase()}:${item.startIso.slice(0, 10)}`;
+      const parish = matchParish(item.parishName, item.city, item.region);
+      if (!parish) {
+        console.log(`  - Unmatched parish: ${item.parishName} (${item.city}, ${item.region}) | ${item.title}`);
+        continue;
+      }
+
+      const dedupeKey = `${parish.id}:${item.title.toLowerCase()}:${startIso.slice(0, 10)}`;
       if (seenKeys.has(dedupeKey)) continue;
       seenKeys.add(dedupeKey);
 
@@ -168,25 +202,25 @@ Only include events with a real sourceUrl and a specific upcoming date on or aft
       }
 
       collected.push({
-        id: `${parish.id}-search-${item.startIso.slice(0, 10)}-${added}`,
+        id: `${parish.id}-search-${startIso.slice(0, 10)}-${added}`,
         parishId: parish.id,
         title: { sr: item.title, en: item.title },
         description: {
           sr: item.description || `${parish.name.en} — ${parish.city}, ${parish.region}`,
           en: item.description || `${parish.name.en} — ${parish.city}, ${parish.region}`,
         },
-        startIso: item.startIso,
+        startIso,
         sourceType: detectSourceType(item.sourceUrl),
         sourceLabel,
         sourceUrl: item.sourceUrl,
       });
       added++;
-      console.log(`  ✓ [${parish.city}, ${parish.region}] ${item.title} (${item.startIso})`);
+      console.log(`  ✓ [${parish.city}, ${parish.region}] ${item.title} (${startIso}) -> ${item.sourceUrl}`);
     }
   } catch (err) {
-    console.log(`  ! Error for ${q.region}: ${err.message}`);
+    console.log(`  ! Error for ${q.label}: ${err.message}`);
   }
 }
 
 fs.writeFileSync(outPath, JSON.stringify(collected, null, 2), 'utf8');
-console.log(`Google Search grounding complete. New: ${added}, Total active grounded events: ${collected.length}`);
+console.log(`\nGoogle Search grounding complete. New: ${added}, Total active grounded events: ${collected.length}`);
