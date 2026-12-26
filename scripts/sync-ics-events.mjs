@@ -141,8 +141,12 @@ for (const parish of parishes) {
   }
 }
 
-// Merge curated flyer/manual events & extracted public-website flyer events
-for (const extraFile of ['src/data/manualEvents.json', 'src/data/flyerEvents.json']) {
+// Merge curated flyer/manual events, public-website flyer extractions, and Google Search grounded events
+for (const extraFile of [
+  'src/data/manualEvents.json',
+  'src/data/flyerEvents.json',
+  'src/data/groundedEvents.json',
+]) {
   const extraPath = path.resolve(extraFile);
   if (!fs.existsSync(extraPath)) continue;
   const extras = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
