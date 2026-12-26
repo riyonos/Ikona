@@ -35,31 +35,47 @@ const CA_PROVS = [...new Set(parishes.filter((p) => p.country === 'CA').map((p) 
 const US_CITIES = [...new Set(parishes.filter((p) => p.country === 'US').map((p) => `${p.city}, ${p.region}`))].sort();
 const CA_CITIES = [...new Set(parishes.filter((p) => p.country === 'CA').map((p) => `${p.city}, ${p.region}`))].sort();
 
-// 100 bilingual (EN / SR) Serbian Orthodox event keyword groups — searched across ALL states, provinces & cities
+// 200 bilingual (EN / SR) Serbian Orthodox event keywords across 10 categories — searched across ALL states, provinces & cities
 const KEYWORD_GROUPS = [
   {
     label: 'Festivals & Fairs',
-    terms: 'Serbfest, SrbFest, Србфест, Serbian Festival, Srpski festival, Winter Fest, Zimski festival, Summer Festival, Fall Festival, Spring Festival, Ethnic Night, Etničko veče, Cultural Festival, Serbian Days, Dani srpske kulture, Church Fair, Bazaar, Crkveni vašar, Harvest Festival',
+    terms: 'Serbfest, SrbFest, Србфест, Serbian Festival, Srpski festival, Winter Fest, Zimski festival, Summer Festival, Fall Festival, Spring Festival, Ethnic Night, Etničko veče, Cultural Festival, Serbian Days, Dani srpske kulture, Church Fair, Bazaar, Crkveni vašar, Harvest Festival, Taste of Serbia, Ukus Srbije, Serbian Food Festival, Orthodox Heritage Day, Street Festival, Block Party, Community Carnival, Family Fest',
   },
   {
     label: 'Holidays, New Year & Slava',
-    terms: `Srpska Nova Godina, Српска Нова Година, Serbian New Year ${nextYear}, Doček, Дочек, Badnje Veče, Badnji dan, Božić celebration, Christmas bazaar, Sveti Sava, Savindan, Svetosavska akademija, St. Sava Day, Parish Slava, Crkvena slava, Hramovna slava, Easter celebration, Vaskrs picnic, Easter egg hunt, Vrbica, Vidovdan`,
+    terms: `Srpska Nova Godina, Српска Нова Година, Serbian New Year ${nextYear}, Doček, Дочек, Mali Božić, Badnje Veče, Badnji dan, Božić celebration, Christmas bazaar, Sveti Sava, Savindan, Svetosavska akademija, St. Sava Day, Parish Slava, Crkvena slava, Hramovna slava, Easter celebration, Vaskrs picnic, Tucanje jajima, Vrbica, Vidovdan, Bogojavljenje, Đurđevdan, Nikoljdan, Velika Gospojina, Preobraženje, Poklade, Thanksgiving dinner`,
   },
   {
     label: 'Food, Dinners & Cookouts',
-    terms: 'Fish Fry, Riblja večera, Pig Roast, Prase na ražnju, Pečenje, Lamb Roast, Jagnje na ražnju, Paprikash, Paprikaš, Паприкаш, Goulash, Gulaš, Sarma dinner, Ćevapi, Cevapi, BBQ, Grill Night, Roštilj, Pancake Breakfast, Palačinke, Kolo Srpskih Sestara luncheon, KSS dinner',
+    terms: 'Fish Fry, Riblja večera, Pig Roast, Prase na ražnju, Pečenje, Lamb Roast, Jagnje na ražnju, Paprikash, Paprikaš, Паприкаш, Pileći paprikaš, Goulash, Gulaš, Sarma dinner, Ćevapi, Cevapi, Pljeskavica, Karađorđeva šnicla, Prebranac, Pasulj, Riblja čorba, Mućkalica, Proja, Kajmak, Ražnjići, BBQ, Grill Night, Roštilj, Pancake Breakfast, Palačinke, Kolo Srpskih Sestara luncheon, KSS dinner, Slavska trpeza',
   },
   {
     label: 'Bake Sales & Markets',
-    terms: 'Bake Sale, Prodaja kolača, Pastry Sale, Kolači sale, Burek sale, Pita sale, Strudel, Štrudla, Krofne, Donut sale, Craft Fair, Artisan Market, Sajam rukotvorina, Flea Market, Rummage Sale, Book Sale, Takeout dinner, Drive-Thru dinner, food pre-order, order deadline',
+    terms: 'Bake Sale, Prodaja kolača, Pastry Sale, Kolači sale, Burek sale, Pita sale, Gibanica, Zeljanica, Strudel, Štrudla, Krofne, Kiflice, Baklava, Orahnjača, Vanilice, Slavski kolač, Žito pre-order, Craft Fair, Artisan Market, Sajam rukotvorina, Flea Market, Rummage Sale, Book Sale, Farmers Market, Pijaca, Takeout dinner, Drive-Thru dinner, Frozen sarma, food pre-order, order deadline, Vendor Fair, Yard Sale',
   },
   {
     label: 'Music, Choirs & Folklore',
-    terms: 'Kolo, Folklore Night, Folklorno veče, Folklore Festival, Smotra folklora, Choir Concert, Koncert hora, Choir Festival, Carol Sing, Tamburitza, Tamburica Night, Live Music, Muzika uživo, Gusle, Guslarsko veče, Classical Concert, Benefit Concert, Christmas Concert, Easter Concert',
+    terms: 'Kolo, Folklore Night, Folklorno veče, Folklore Festival, Smotra folklora, Youth folklore, Choir Concert, Koncert hora, Choir Festival, Carol Sing, Tamburitza, Tamburica Night, Live Music, Muzika uživo, Gusle, Guslarsko veče, Harmonika, Accordion Night, Kafana Night, Starogradska muzika, Frula, Byzantine Chant, Trubači, Brass Band, Classical Concert, Benefit Concert, Christmas Concert, Easter Concert, DJ Night, Žurka',
   },
   {
-    label: 'Parties, Galas, Youth, Sports & Fundraising',
-    terms: 'Banquet, Gala, Zabava, Party, Veselje, Wine Tasting, Rakija, Trivia, Game Night, Bingo, Movie Night, Maskenbal, Youth Night, Kids party, Dečija proslava, Materice, Oci, Summer Camp, Church School program, Picnic, Golf tournament, Bowling, Soccer tournament, Basketball, Chess, 5K run, Fundraiser, Auction, Raffle, Food drive, Toy drive, Blood drive, Srbi za Srbe, Lecture, Predavanje, Retreat, Sabor, Book Club, Art Show, Icon workshop, Senior Club, Pilgrimage, Annual meeting',
+    label: 'Parties, Galas & Social Nights',
+    terms: 'Banquet, Svečana večera, Gala, Zabava, Party, Veselje, Dinner Dance, Formal Ball, Cocktail Party, Anniversary, Jubilej, Kumovi dinner, Newcomers Mixer, Wine Tasting, Rakija Tasting, Trivia, Game Night, Bingo, Movie Night, Maskenbal, Costume Party, Karaoke, Comedy Night, Tablić, Garden Party, After-Hours Social',
+  },
+  {
+    label: 'Youth, Kids & Families',
+    terms: 'Youth Night, Veče mladih, Kids party, Dečija proslava, Materice, Oci, Detinjci, Summer Camp, Letnji kamp, Church School program, Sunday School, Veronauka, Young Professionals Meetup, Family Fun Day, Porodični dan, Parent-Child Workshop, Graduation, Scholarship, Orthodox Youth Day, Back-to-School BBQ, Kids Movie Night, Teen Retreat, Playgroup, Egg Decorating, Talent Show, Youth Choir, Harvest Kids Day',
+  },
+  {
+    label: 'Sports, Outdoor & Tournaments',
+    terms: 'Golf Outing, Golf Tournament, Bowling Night, Kuglanje, Soccer Tournament, Futsal, Basketball Tournament, Košarkaški turnir, Tennis, Pickleball, Volleyball, Odbojkaški turnir, Chess Tournament, Šahovski turnir, 5K Run, Charity Walk, Church Picnic, Camping, Fishing Day, Table Tennis, Ping-Pong, Bocce, Cornhole, Hiking, Bike Ride, Softball, Billiards, Darts, Ski Trip, Beach Day, Field Day, Watch Party',
+  },
+  {
+    label: 'Fundraising, Charity & Drives',
+    terms: 'Fundraiser, Benefit Dinner, Humanitarna večera, Auction, Silent Auction, Raffle, 50-50, Tombola, Food Drive, Toy Drive, Coat Drive, Blood Drive, Building Fund, Hall Renovation, Serbian Relief, Kosovo Charity, Srbi za Srbe, Trojka iz Bloka, Volunteer Day, Radna akcija, Bake-Off, Chili Cook-Off, Car Wash, Scholarship Fundraiser, Clothing Drive, School Supply Drive, Soup Kitchen, Disaster Relief, Stewardship Night',
+  },
+  {
+    label: 'Culture, Education & Club Life',
+    terms: 'Lecture, Predavanje, Guest Speaker, Spiritual Retreat, Seminar, Conference, Sabor, Diocesan Assembly, Book Club, Književno veče, Art Show, Iconography Exhibit, Izložba ikona, Icon Workshop, Language Class, Serbian School, Srpska škola, Senior Club, Klub penzionera, Pilgrimage, Hodočašće, Bus Tour, Men\'s Club, Annual Parish Meeting, Skupština, Photography Exhibit, History Night, Cooking Class, Embroidery, Health Fair, Networking, Poetry Reading, Monastery Visit, Theater Play, Predstava, Open House',
   },
 ];
 
