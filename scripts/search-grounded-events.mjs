@@ -220,7 +220,7 @@ async function callGemini(prompt) {
       body: JSON.stringify({
         model,
         input: prompt,
-        tools: [{ type: 'google_search' }, { type: 'url_context' }],
+        tools: [{ type: 'google_search' }],
       }),
       signal: AbortSignal.timeout(60000),
     });
