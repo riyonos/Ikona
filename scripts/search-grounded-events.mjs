@@ -112,8 +112,32 @@ function extractResponseText(data) {
   return chunks.join('\n').trim();
 }
 
-function matchParish(parishName = '', city = '', state = '') {
-  const hay = `${parishName} ${city} ${state}`.toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+const SERBIAN_CHURCH_SIGNAL_RE =
+  /(serb|срп|srps|orthodox|правосл|parish|парохиј|cathedral|саборн|monastery|манастир|crkv|цркв|hram|храм|saint|sveti|свети|\bst\.?\s|\bsv\.?\s|\bsts\.?\s|slava|слава|kss|kolo srpskih|srbi za srbe|savindan|svetosav|vidovdan|serbfest|srbfest)/i;
+
+function getHost(url = '') {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function matchParish(parishName = '', city = '', state = '', sourceUrl = '', title = '', description = '') {
+  const combined = `${title} ${description} ${parishName} ${sourceUrl}`;
+  const itemHost = getHost(sourceUrl);
+
+  // 1. Direct official website host match = guaranteed parish affiliation
+  if (itemHost) {
+    for (const p of parishes) {
+      const pHost = getHost(p.website || '');
+      if (pHost && itemHost === pHost) return p;
+    }
+  }
+
+  // 2. Must show explicit Serbian / Orthodox / parish affiliation (blocks random city DJ nights / fishing tournaments)
+  if (!SERBIAN_CHURCH_SIGNAL_RE.test(combined)) return null;
+
   const cityLow = (city || '').toLowerCase().trim();
   const stateLow = (state || '').toLowerCase().trim();
 
@@ -122,12 +146,16 @@ function matchParish(parishName = '', city = '', state = '') {
 
   for (const p of parishes) {
     let score = 0;
+    let nameHits = 0;
     const pCity = p.city.toLowerCase();
     const pReg = p.region.toLowerCase();
     const pName = p.name.en.toLowerCase();
 
-    if (cityLow && (pCity.includes(cityLow) || cityLow.includes(pCity))) score += 5;
-    if (stateLow && (pReg === stateLow || pReg.includes(stateLow))) score += 3;
+    const cityMatch = Boolean(cityLow && (pCity.includes(cityLow) || cityLow.includes(pCity)));
+    const stateMatch = Boolean(stateLow && (pReg === stateLow || pReg.includes(stateLow)));
+
+    if (cityMatch) score += 5;
+    if (stateMatch) score += 3;
 
     const words = parishName
       .toLowerCase()
@@ -136,16 +164,21 @@ function matchParish(parishName = '', city = '', state = '') {
       .filter((w) => w.length >= 4 && !['saint', 'church', 'serbian', 'orthodox', 'parish', 'cathedral', 'sts'].includes(w));
 
     for (const w of words) {
-      if (pName.includes(w)) score += 3;
-      if (hay.includes(pCity)) score += 1;
+      if (pName.includes(w)) {
+        nameHits++;
+        score += 4;
+      }
     }
+
+    // Require BOTH a real parish name match AND location match (never match on city alone)
+    if (nameHits === 0 || (!cityMatch && !stateMatch)) continue;
 
     if (score > bestScore) {
       bestScore = score;
       best = p;
     }
   }
-  return bestScore >= 4 ? best : null;
+  return bestScore >= 7 ? best : null;
 }
 
 function detectSourceType(url = '') {
@@ -177,7 +210,7 @@ for (const q of QUERIES) {
 
 Return ONLY a JSON array (no markdown fences, no commentary before/after). Each item must have:
 {"title":"...","parishName":"...","city":"...","region":"2-letter state/province code","startIso":"YYYY-MM-DDTHH:MM:00","description":"concise details including venue/time/price if mentioned","sourceUrl":"https://..."}
-Only include events with a real sourceUrl and a date on or after ${todayIso}. If truly none are found, return [].`;
+STRICT RULE: Every event MUST be explicitly hosted by, co-hosted by, held at, or directly affiliated with a Serbian Orthodox parish/church/monastery (or its KSS, choir, folklore, youth, or men's club). NEVER return generic unrelated city events (e.g. random DJ nights, fishing tournaments, or festivals not tied to a Serbian Orthodox parish). Only include events with a real sourceUrl and a date on or after ${todayIso}. If truly none are found, return [].`;
 
   try {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
@@ -231,9 +264,16 @@ Only include events with a real sourceUrl and a date on or after ${todayIso}. If
         continue;
       }
 
-      const parish = matchParish(item.parishName, item.city, item.region);
+      const parish = matchParish(
+        item.parishName,
+        item.city,
+        item.region,
+        item.sourceUrl,
+        item.title,
+        item.description,
+      );
       if (!parish) {
-        console.log(`  - Unmatched parish: ${item.parishName} (${item.city}, ${item.region}) | ${item.title}`);
+        console.log(`  - Rejected (no verified parish link): ${item.parishName} (${item.city}, ${item.region}) | ${item.title}`);
         continue;
       }
 
