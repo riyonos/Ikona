@@ -27,6 +27,7 @@ import {
 } from 'react-native';
 import Svg, { Line, Path, Rect } from 'react-native-svg';
 import { AnimatedAccordion } from '../../components/AnimatedAccordion';
+import { BottomSheet } from '../../components/BottomSheet';
 import { DaySaintHeroCard } from '../../components/DaySaintHeroCard';
 import { FastingGlyph } from '../../components/FastingIcons';
 import { OrthodoxCrossIcon } from '../../components/OrthodoxCrossIcon';
@@ -325,32 +326,21 @@ export default function CalendarScreen() {
             </Pressable>
           </View>
 
-          {/* Year Picker Trigger & Paschalion Button */}
-          <View style={styles.rightNavGroup}>
-            <Pressable
-              onPress={() => setShowYearModal(true)}
-              style={[styles.yearDropdownBtn, { backgroundColor: theme.surfaceElevated, borderColor: theme.border }]}
-            >
-              <Text style={[styles.yearDropdownText, { color: theme.textPrimary }]}>
-                {viewYear}
-              </Text>
-              <Svg width={12} height={12} viewBox="0 0 24 24" fill="none">
-                <Path d="M6 9L12 15L18 9" stroke={theme.gold} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-              </Svg>
-            </Pressable>
-
-            <Pressable
-              onPress={() => setShowPaschalion(true)}
-              style={[styles.paschaIconBtn, { borderColor: theme.goldBorder, backgroundColor: theme.goldSoft }]}
-              accessibilityRole="button"
-              accessibilityLabel={t(UI_STRINGS.paschalionTitle)}
-            >
-              <OrthodoxCrossIcon color={theme.gold} width={16} height={20} />
-            </Pressable>
-          </View>
+          {/* Year Picker Trigger (full breathing room for Month & Year) */}
+          <Pressable
+            onPress={() => setShowYearModal(true)}
+            style={[styles.yearDropdownBtn, { backgroundColor: theme.surfaceElevated, borderColor: theme.border }]}
+          >
+            <Text style={[styles.yearDropdownText, { color: theme.textPrimary }]}>
+              {viewYear}
+            </Text>
+            <Svg width={12} height={12} viewBox="0 0 24 24" fill="none">
+              <Path d="M6 9L12 15L18 9" stroke={theme.gold} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+            </Svg>
+          </Pressable>
         </View>
 
-        {/* View Toggle Bar (Grid vs List) + Jump to Today */}
+        {/* View Toggle Bar (Grid vs List) + Fasts / Paschalion button right-aligned */}
         <View style={styles.viewToggleRow}>
           <View style={[styles.modePillContainer, { backgroundColor: theme.surfaceElevated, borderColor: theme.border }]}>
             <Pressable
@@ -380,16 +370,30 @@ export default function CalendarScreen() {
             </Pressable>
           </View>
 
-          {(viewYear !== todayGreg.y || viewMonth !== todayGreg.m) && (
+          <View style={styles.viewToggleRightGroup}>
+            {(viewYear !== todayGreg.y || viewMonth !== todayGreg.m) && (
+              <Pressable
+                onPress={jumpToToday}
+                style={[styles.todayJumpPill, { borderColor: theme.border, backgroundColor: theme.surfaceElevated }]}
+              >
+                <Text numberOfLines={1} style={[styles.todayJumpText, { color: theme.textSecondary }]}>
+                  {t({ sr: 'Данас', en: 'Today' })}
+                </Text>
+              </Pressable>
+            )}
+
             <Pressable
-              onPress={jumpToToday}
-              style={[styles.todayJumpPill, { borderColor: theme.border, backgroundColor: theme.surfaceElevated }]}
+              onPress={() => setShowPaschalion(true)}
+              style={[styles.fastsActionPill, { borderColor: theme.goldBorder, backgroundColor: theme.goldSoft }]}
+              accessibilityRole="button"
+              accessibilityLabel={t(UI_STRINGS.paschalionTitle)}
             >
-              <Text style={[styles.todayJumpText, { color: theme.gold }]}>
-                {t({ sr: 'Текући месец', en: 'Current Month' })}
+              <OrthodoxCrossIcon color={theme.gold} width={12} height={15} />
+              <Text numberOfLines={1} style={[styles.fastsActionText, { color: theme.gold }]}>
+                {t({ sr: 'Постови', en: 'Fasts' })}
               </Text>
             </Pressable>
-          )}
+          </View>
         </View>
 
         {viewMode === 'grid' ? (
@@ -730,28 +734,22 @@ export default function CalendarScreen() {
         </View>
       </Modal>
 
-      {/* Revamped Paschalion & 4 Great Fasting Seasons Modal */}
-      <Modal visible={showPaschalion} animationType="slide" transparent onRequestClose={() => setShowPaschalion(false)}>
-        <View style={styles.modalOverlay}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setShowPaschalion(false)} />
-          <View style={[styles.paschaModalCard, { backgroundColor: theme.surface, borderColor: theme.goldBorder }, theme.cardShadow]}>
-            <View style={styles.modalHeaderRow}>
-              <View>
-                <Text style={[styles.modalHeadline, { color: theme.gold }]}>
-                  {t(UI_STRINGS.paschalionTitle)} • {viewYear}
-                </Text>
-                <Text style={[styles.modalSubheadline, { color: theme.textSecondary }]}>
-                  {t({ sr: 'Васкршњи круг и 4 велика вишедневна поста', en: 'Paschal Cycle & 4 Great Fasting Seasons' })}
-                </Text>
-              </View>
-              <Pressable onPress={() => setShowPaschalion(false)} style={styles.modalCloseBtn}>
-                <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
-                  <Path d="M18 6L6 18M6 6L18 18" stroke={theme.textSecondary} strokeWidth={2} strokeLinecap="round" />
-                </Svg>
-              </Pressable>
-            </View>
+      {/* Paschalion & 4 Great Fasting Seasons Bottom Sheet (scrollable, swipe-down to dismiss) */}
+      <BottomSheet visible={showPaschalion} onClose={() => setShowPaschalion(false)}>
+        <View style={styles.paschaHeaderBlock}>
+          <Text style={[styles.modalHeadline, { color: theme.gold }]}>
+            {t(UI_STRINGS.paschalionTitle)} • {viewYear}
+          </Text>
+          <Text style={[styles.modalSubheadline, { color: theme.textSecondary }]}>
+            {t({ sr: 'Васкршњи круг и 4 велика вишедневна поста', en: 'Paschal Cycle & 4 Great Fasting Seasons' })}
+          </Text>
+        </View>
 
-            <ScrollView style={styles.paschaScroll} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={styles.paschaSheetScroll}
+          showsVerticalScrollIndicator={true}
+          nestedScrollEnabled={true}
+        >
               {/* Orthodox Pascha Header Banner */}
               <View style={[styles.paschaHeroBanner, { backgroundColor: theme.goldSoft, borderColor: theme.goldBorder }]}>
                 <Text style={[styles.paschaBannerLabel, { color: theme.gold }]}>
@@ -859,9 +857,16 @@ export default function CalendarScreen() {
                 ))}
               </View>
             </ScrollView>
-          </View>
-        </View>
-      </Modal>
+
+            <Pressable
+              onPress={() => setShowPaschalion(false)}
+              style={[styles.paschaClosePill, { backgroundColor: theme.gold }]}
+            >
+              <Text numberOfLines={1} style={styles.paschaClosePillText}>
+                {t({ sr: 'Затвори', en: 'Close' })}
+              </Text>
+            </Pressable>
+      </BottomSheet>
     </ScrollView>
   );
 }
@@ -932,6 +937,43 @@ const styles = StyleSheet.create({
     fontSize: 14,
     includeFontPadding: false,
     textAlignVertical: 'center',
+  },
+  paschaHeaderBlock: {
+    gap: 2,
+  },
+  paschaSheetScroll: {
+    maxHeight: 460,
+  },
+  paschaClosePill: {
+    height: 44,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  paschaClosePillText: {
+    fontFamily: FONTS.sansBold,
+    fontSize: 14,
+    color: '#121214',
+    includeFontPadding: false,
+  },
+  viewToggleRightGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  fastsActionPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    height: 34,
+    paddingHorizontal: 11,
+    borderRadius: 10,
+    borderWidth: 1,
+  },
+  fastsActionText: {
+    fontFamily: FONTS.sansSemiBold,
+    fontSize: 12.5,
+    includeFontPadding: false,
   },
   paschaIconBtn: {
     width: 34,
