@@ -229,7 +229,7 @@ async function callGemini(prompt) {
         input: prompt,
         tools: [{ type: 'google_search' }],
       }),
-      signal: AbortSignal.timeout(60000),
+      signal: AbortSignal.timeout(180000),
     });
     if (res.ok) {
       if (model !== activeModel) {
@@ -254,11 +254,11 @@ let quotaExhausted = false;
 for (let qi = 0; qi < QUERIES.length; qi++) {
   const q = QUERIES[qi];
   if (quotaExhausted) break;
-  if (qi > 0) await sleep(4500); // Stay under 15 RPM free-tier limit for Flash-Lite
+  if (qi > 0) await sleep(1500); // Tier 1 pacing
   console.log(`\nSearching: ${q.label}...`);
   const prompt = `${q.prompt}
 
-Return ONLY a JSON array (no markdown fences, no commentary before/after). Each item must have:
+Execute concise, high-yield Google searches (aim for 3–5 searches max) and return ONLY a JSON array (no markdown fences, no commentary before/after). Each item must have:
 {"title":"...","parishName":"...","city":"...","region":"2-letter state/province code","startIso":"YYYY-MM-DDTHH:MM:00","description":"concise details including venue/time/price if mentioned","sourceUrl":"https://..."}
 STRICT RULE: Every event MUST be explicitly hosted by, co-hosted by, held at, or directly affiliated with a Serbian Orthodox parish/church/monastery (or its KSS, choir, folklore, youth, or men's club). NEVER return generic unrelated city events (e.g. random DJ nights, fishing tournaments, or festivals not tied to a Serbian Orthodox parish). Only include events with a real sourceUrl and a date on or after ${todayIso}. If truly none are found, return [].`;
 
