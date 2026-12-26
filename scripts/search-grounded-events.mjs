@@ -246,7 +246,7 @@ let quotaExhausted = false;
 for (let qi = 0; qi < QUERIES.length; qi++) {
   const q = QUERIES[qi];
   if (quotaExhausted) break;
-  if (qi > 0) await sleep(1500);
+  if (qi > 0) await sleep(13000); // Stay under 5 RPM free-tier limit
   console.log(`\nSearching: ${q.label}...`);
   const prompt = `${q.prompt}
 

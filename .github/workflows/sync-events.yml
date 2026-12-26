@@ -21,15 +21,15 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Extract event flyers from public parish websites (if GEMINI_API_KEY set)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/extract-flyers.mjs
-
       - name: Find upcoming parish events via Google Search grounding (if GEMINI_API_KEY set)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/search-grounded-events.mjs
+
+      - name: Extract event flyers from public parish websites (if GEMINI_API_KEY set)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/extract-flyers.mjs
 
       - name: Crawl parish .ics and Google Calendar feeds
         run: node scripts/sync-ics-events.mjs

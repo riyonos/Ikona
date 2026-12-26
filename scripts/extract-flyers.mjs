@@ -108,7 +108,11 @@ const collected = existing.filter((e) => new Date(e.startIso) >= now);
 const targets = parishes.filter((p) => p.eventsUrl || p.website).slice(0, 120);
 let found = 0;
 
+const MAX_FLYER_CALLS_PER_RUN = 6; // Keep daily free-tier RPD quota safe
+let apiCalls = 0;
+
 for (const parish of targets) {
+  if (apiCalls >= MAX_FLYER_CALLS_PER_RUN) break;
   const pageUrl = parish.eventsUrl || parish.website;
   try {
     const res = await fetch(pageUrl, {
@@ -119,7 +123,9 @@ for (const parish of targets) {
     const html = await res.text();
     const imgUrls = resolveImgUrls(html, pageUrl);
     for (const imgUrl of imgUrls) {
+      if (apiCalls >= MAX_FLYER_CALLS_PER_RUN) break;
       if (existingByUrl.has(imgUrl)) continue;
+      apiCalls++;
       const info = await analyzeFlyer(imgUrl, parish);
       if (!info) continue;
       const startDate = new Date(info.startIso);
