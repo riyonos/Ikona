@@ -1,54 +1,5 @@
 [
   {
-    "id": "serborth-343-66gen55uahquusmnn80i0ro72q@g",
-    "parishId": "serborth-343",
-    "title": {
-      "sr": "Deadline: Orders for Men’s Club Christmas Pig Roast",
-      "en": "Deadline: Orders for Men’s Club Christmas Pig Roast"
-    },
-    "description": {
-      "sr": "Let the Men’s Club roast your Christmas pig! \n\nOrders are due by Sunday, December 27. Call Larry at 724.462.1401 to place your order.\n\n$20/lb with 2 pound minimum (2-10 lbs)\n$18/lb for orders of 11 lb and up\n\nPick up Wednesday, January 6th between 9 am and noon at the Picnic Grounds.",
-      "en": "Let the Men’s Club roast your Christmas pig! \n\nOrders are due by Sunday, December 27. Call Larry at 724.462.1401 to place your order.\n\n$20/lb with 2 pound minimum (2-10 lbs)\n$18/lb for orders of 11 lb and up\n\nPick up Wednesday, January 6th between 9 am and noon at the Picnic Grounds."
-    },
-    "startIso": "2026-12-27T00:00:00",
-    "endIso": "2026-12-28T00:00:00",
-    "sourceType": "website",
-    "sourceLabel": "stelijahaliquippa.com",
-    "sourceUrl": "https://www.stelijahaliquippa.com"
-  },
-  {
-    "id": "serborth-334-search-2026-12-27-18",
-    "parishId": "serborth-334",
-    "title": {
-      "sr": "Materice Celebration & Church School Program",
-      "en": "Materice Celebration & Church School Program"
-    },
-    "description": {
-      "sr": "Celebration of Materice (Serbian Mothers' Day) beginning with 10:00 AM Divine Liturgy, followed by Sunday School and Serbian School youth programs and fellowship honoring mothers.",
-      "en": "Celebration of Materice (Serbian Mothers' Day) beginning with 10:00 AM Divine Liturgy, followed by Sunday School and Serbian School youth programs and fellowship honoring mothers."
-    },
-    "startIso": "2026-12-27T10:00:00",
-    "sourceType": "website",
-    "sourceLabel": "saintsavacathedral.org",
-    "sourceUrl": "https://saintsavacathedral.org/"
-  },
-  {
-    "id": "serborth-414-search-2026-12-27-23",
-    "parishId": "serborth-414",
-    "title": {
-      "sr": "New Year's Concert & School Fundraiser",
-      "en": "New Year's Concert & School Fundraiser"
-    },
-    "description": {
-      "sr": "Held at Saint Sava Serbian Orthodox Church, this New Year's concert and album release doubles as a school fundraiser supporting the renovation of the parish library and classrooms, and establishing a cultural and heritage museum. Free admission; donations welcome.",
-      "en": "Held at Saint Sava Serbian Orthodox Church, this New Year's concert and album release doubles as a school fundraiser supporting the renovation of the parish library and classrooms, and establishing a cultural and heritage museum. Free admission; donations welcome."
-    },
-    "startIso": "2026-12-27T14:00:00",
-    "sourceType": "website",
-    "sourceLabel": "allevents.in",
-    "sourceUrl": "https://allevents.in/san%20gabriel/new-years-concert"
-  },
-  {
     "id": "serborth-214-search-2026-12-27-7",
     "parishId": "serborth-214",
     "title": {
@@ -80,6 +31,22 @@
     "sourceType": "website",
     "sourceLabel": "stelijahaliquippa.com",
     "sourceUrl": "https://www.stelijahaliquippa.com"
+  },
+  {
+    "id": "serborth-341-search-2026-12-31-7",
+    "parishId": "serborth-341",
+    "title": {
+      "sr": "New Year's Eve Serbian Super Bingo",
+      "en": "New Year's Eve Serbian Super Bingo"
+    },
+    "description": {
+      "sr": "5th Annual New Year's Eve Serbian Super Bingo featuring a $6,000 giveaway. Dinner starts at 3:00 PM, bingo pregames at 5:00 PM; includes free dinner and dauber with buy-in.",
+      "en": "5th Annual New Year's Eve Serbian Super Bingo featuring a $6,000 giveaway. Dinner starts at 3:00 PM, bingo pregames at 5:00 PM; includes free dinner and dauber with buy-in."
+    },
+    "startIso": "2026-12-31T15:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3EP9UeNIJJXBP3sirg5gvEeq5Tju1a7Xagj7iqiCskMAAj3XhtVKr22lNuLwxVH2YpphonJbbr7TicJegy1JY9vVBKiq5MqNUdszmCd1OmchLHQ5jylF_qsLFVSDtRYQnfJ6FPZcBlXaj4XQKOujrfsyVElJcKWL-FenixITT_eBsjnq7LQ=="
   },
   {
     "id": "serborth-263-search-2026-12-31-3",
@@ -131,6 +98,22 @@
     "sourceUrl": "https://www.eventbrite.com/e/jan-6-badnje-vece-fish-dinner-christmas-bread-and-wheat-grass-sale-tickets-1082522774909"
   },
   {
+    "id": "serborth-231-search-2027-01-06-4",
+    "parishId": "serborth-231",
+    "title": {
+      "sr": "Jan. 6 Badnje Vece Fish Dinner, Christmas Bread, and Wheat Grass Sale",
+      "en": "Jan. 6 Badnje Vece Fish Dinner, Christmas Bread, and Wheat Grass Sale"
+    },
+    "description": {
+      "sr": "Organized by KSS St. Basil of Ostrog Serbian Orthodox Church. Pre-orders include traditional Christmas bread and wheat grass centerpieces (pickup begins at 5:00 PM) as well as Badnje Veče Lenten fish dinner served following evening church services at 7:30 PM (with reserved seating). Pre-order deadline ends January 2, 2027. Held at 27450 Bradley Rd, Lake Forest, IL.",
+      "en": "Organized by KSS St. Basil of Ostrog Serbian Orthodox Church. Pre-orders include traditional Christmas bread and wheat grass centerpieces (pickup begins at 5:00 PM) as well as Badnje Veče Lenten fish dinner served following evening church services at 7:30 PM (with reserved seating). Pre-order deadline ends January 2, 2027. Held at 27450 Bradley Rd, Lake Forest, IL."
+    },
+    "startIso": "2027-01-06T17:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGu-sISQ4fLcDQ1W16cIBxoitACSEcV3w4_vXvhf30owr08hrVjjA2rfAMBxC0zamOzgYCNsrXlicyvTcHiJ8mwo5A8J9M4Sqy4k3sDMHkzPFmXlqs2t6h_S5aIgISjKbfHSgcAAqEr9s-3QoDtTGIjNzlUOFD9Ha_4PKTINGnkVRwta8vlOkms49apZpt9UsRuUMmWHWIPOtYItNou8PW3vSuR3NKX8171e7Q="
+  },
+  {
     "id": "serborth-353-search-2027-01-06-1",
     "parishId": "serborth-353",
     "title": {
@@ -163,6 +146,38 @@
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAh5Ro2a8AWp8KJMQLL08BcHEZOqtcXPMwipKKN1wG3f58AOZHVysF3A7RjWdWQTilFCQsWaloe-8_kkSU0g8gvBUfTW-7uPGzVEj3nblA6OL1PIxfu576OaCZ27J_n2SBwg=="
   },
   {
+    "id": "serborth-385-search-2027-01-06-0",
+    "parishId": "serborth-385",
+    "title": {
+      "sr": "Badnje Veče (Christmas Eve)",
+      "en": "Badnje Veče (Christmas Eve)"
+    },
+    "description": {
+      "sr": "Christmas Eve church service at 6:00 PM, burning of the Badnjak (oak tree) at 6:45 PM, followed by a traditional Lenten dinner with bakalar at 7:00 PM. Tickets: $30 for adults.",
+      "en": "Christmas Eve church service at 6:00 PM, burning of the Badnjak (oak tree) at 6:45 PM, followed by a traditional Lenten dinner with bakalar at 7:00 PM. Tickets: $30 for adults."
+    },
+    "startIso": "2027-01-06T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF76MqmO8UsZgo5xT10z9e-_cmru62rOsoSUCFnxR6qqg49Ba-pLuQ0Tbiy-JIIt4fGuG3bgHugD5z6PtJKEbdGmC_nDCAGqeDkeh5JqtrC55TdQTNofXUa_NWWvkT3U8G5zacL1zJObg=="
+  },
+  {
+    "id": "serborth-414-search-2027-01-06-1",
+    "parishId": "serborth-414",
+    "title": {
+      "sr": "Nativity Vespers with Burning of the Yule Log",
+      "en": "Nativity Vespers with Burning of the Yule Log"
+    },
+    "description": {
+      "sr": "Christmas Eve Nativity Vespers with the traditional burning of the Yule log (Badnjak) from 6:30 PM to 9:00 PM.",
+      "en": "Christmas Eve Nativity Vespers with the traditional burning of the Yule log (Badnjak) from 6:30 PM to 9:00 PM."
+    },
+    "startIso": "2027-01-06T18:30:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCwN2Wpb2WvDgaBmoNJ7Xr5BELtR5yvdH5Hess-dKUqzbtdurJtIgKOSP3r8LobK5dHCIGfLfLYLulVzCX1nxtm9B4aNfwRaoJVJkU1eYOFjKmCkGHAk9iEFgUU7tEB5C-xc3xwPqW_vpUK-GiKvzAJ1wa8ZEf"
+  },
+  {
     "id": "serborth-231-search-2027-01-06-0",
     "parishId": "serborth-231",
     "title": {
@@ -177,6 +192,22 @@
     "sourceType": "website",
     "sourceLabel": "stbasilchurch.org",
     "sourceUrl": "https://stbasilchurch.org"
+  },
+  {
+    "id": "serborth-350-search-2027-01-06-2",
+    "parishId": "serborth-350",
+    "title": {
+      "sr": "Blessing of the Badnjak & Badnje Veče Vigil",
+      "en": "Blessing of the Badnjak & Badnje Veče Vigil"
+    },
+    "description": {
+      "sr": "Blessing of the Badnjak (Yule log) at 7:30 PM followed by Badnje veče Festal Nativity Vigil at 8:00 PM and fellowship hour in the church hall.",
+      "en": "Blessing of the Badnjak (Yule log) at 7:30 PM followed by Badnje veče Festal Nativity Vigil at 8:00 PM and fellowship hour in the church hall."
+    },
+    "startIso": "2027-01-06T19:30:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPxn07TIrHeZHy4BtMqoRR3bgiLEZ_eQk97pJQrzFl0R1y1Cw4FkDW7tpm9kpSLixjWIzfVEzWX9_jujyrduN6xQMX398sKJJtv75IPwo88mjcrCKRFe05Sqf32U4C9MPkPJue8_yzmbU8BESK"
   },
   {
     "id": "serborth-343-5v2cqsc7chs2enhcdqh37emhd1@g",
@@ -329,6 +360,22 @@
     "sourceUrl": "https://stbasilchurch.org/calendar/"
   },
   {
+    "id": "serborth-348-search-2027-01-15-5",
+    "parishId": "serborth-348",
+    "title": {
+      "sr": "2027 New Year's Dinner Dance",
+      "en": "2027 New Year's Dinner Dance"
+    },
+    "description": {
+      "sr": "Serbian New Year Dinner Dance hosted by SOYA at St. Nicholas Serbian Orthodox Church hall (601 S Harrisburg St). Doors open at 6:00 PM with dinner served from 6:30 PM to 8:30 PM featuring live tambura music by Sviraj, followed by open dancing with live kolo music by Orchestra Bezimeni starting at 8:30 PM. Tickets: $35 dinner & dance (ages 12+), $15 (ages 6–11), $15 dance-only admission.",
+      "en": "Serbian New Year Dinner Dance hosted by SOYA at St. Nicholas Serbian Orthodox Church hall (601 S Harrisburg St). Doors open at 6:00 PM with dinner served from 6:30 PM to 8:30 PM featuring live tambura music by Sviraj, followed by open dancing with live kolo music by Orchestra Bezimeni starting at 8:30 PM. Tickets: $35 dinner & dance (ages 12+), $15 (ages 6–11), $15 dance-only admission."
+    },
+    "startIso": "2027-01-15T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "zeffy.com",
+    "sourceUrl": "https://www.zeffy.com"
+  },
+  {
     "id": "serborth-316-srpska-nova-godina-2027-01-16",
     "parishId": "serborth-316",
     "title": {
@@ -343,6 +390,22 @@
     "sourceType": "facebook",
     "sourceLabel": "facebook.com/Atlantaserbs",
     "sourceUrl": "https://www.facebook.com/Atlantaserbs/"
+  },
+  {
+    "id": "ca-st-nicholas-cathedral-hamilton-search-2027-01-16-6",
+    "parishId": "ca-st-nicholas-cathedral-hamilton",
+    "title": {
+      "sr": "Serbian New Year's Celebration",
+      "en": "Serbian New Year's Celebration"
+    },
+    "description": {
+      "sr": "Serbian New Year Celebration evening featuring a traditional Serbian dinner, drinks, and live music and dancing with entertainment provided by the Miki Maus Band. Tickets: $100 per person; 19+ event.",
+      "en": "Serbian New Year Celebration evening featuring a traditional Serbian dinner, drinks, and live music and dancing with entertainment provided by the Miki Maus Band. Tickets: $100 per person; 19+ event."
+    },
+    "startIso": "2027-01-16T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "snsn.ca",
+    "sourceUrl": "https://snsn.ca"
   },
   {
     "id": "serborth-330-search-2027-01-16-5",
@@ -931,6 +994,22 @@
     "sourceUrl": "https://www.stelijahaliquippa.com"
   },
   {
+    "id": "serborth-387-search-2027-02-26-10",
+    "parishId": "serborth-387",
+    "title": {
+      "sr": "Fall in Love With Escondido Schools Fundraiser",
+      "en": "Fall in Love With Escondido Schools Fundraiser"
+    },
+    "description": {
+      "sr": "Charity fundraiser held at St. Petka's Serbian Orthodox Church (1854 Knob Hill Rd) featuring dinner, drinks, dessert, a Student STEAM Expo, live auction, and silent auction with gift baskets and gift cards. Event runs from 4:30 PM to 8:00 PM.",
+      "en": "Charity fundraiser held at St. Petka's Serbian Orthodox Church (1854 Knob Hill Rd) featuring dinner, drinks, dessert, a Student STEAM Expo, live auction, and silent auction with gift baskets and gift cards. Event runs from 4:30 PM to 8:00 PM."
+    },
+    "startIso": "2027-02-26T16:30:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIMLY8oDWBR5DsQgOC3md92c89vxJ_WrIfWlRO_3LObnMOPHxxAK6EOoYUmtXiHfIaafI0s-s6P_IdBg23HdGRZ6nbOg_t8Am7TMXIT2V8UPBP8TWa9ZJbiRghJ2Y_HX1EXp6HXTOQ2C6hcJlF5g=="
+  },
+  {
     "id": "serborth-210-search-2027-02-28-27",
     "parishId": "serborth-210",
     "title": {
@@ -945,6 +1024,22 @@
     "sourceType": "website",
     "sourceLabel": "serbiancathedral.org",
     "sourceUrl": "https://serbiancathedral.org"
+  },
+  {
+    "id": "serborth-210-search-2027-02-28-11",
+    "parishId": "serborth-210",
+    "title": {
+      "sr": "Annual Parish Assembly 2027",
+      "en": "Annual Parish Assembly 2027"
+    },
+    "description": {
+      "sr": "Annual parish assembly (skupština) and elections for the Cathedral Executive Board and Auditing Board, held in person following Sunday Divine Liturgy.",
+      "en": "Annual parish assembly (skupština) and elections for the Cathedral Executive Board and Auditing Board, held in person following Sunday Divine Liturgy."
+    },
+    "startIso": "2027-02-28T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "hrsoc.org",
+    "sourceUrl": "https://hrsoc.org/serve-on-the-executive-board-in-2027/"
   },
   {
     "id": "serborth-236-search-2027-03-03-10",
@@ -977,6 +1072,22 @@
     "sourceType": "website",
     "sourceLabel": "snfpaper.org",
     "sourceUrl": "https://www.snfpaper.org/event/58th-annual-mid-winter-golf-tournament/"
+  },
+  {
+    "id": "serborth-237-search-2027-03-19-3",
+    "parishId": "serborth-237",
+    "title": {
+      "sr": "Lenten Fish Fry",
+      "en": "Lenten Fish Fry"
+    },
+    "description": {
+      "sr": "Parish Great Lent Friday fish fry dinner held from 5:00 PM to 8:00 PM at St. Nicholas Serbian Orthodox Church hall (7855 Marsh Road).",
+      "en": "Parish Great Lent Friday fish fry dinner held from 5:00 PM to 8:00 PM at St. Nicholas Serbian Orthodox Church hall (7855 Marsh Road)."
+    },
+    "startIso": "2027-03-19T17:00:00",
+    "sourceType": "website",
+    "sourceLabel": "st-nicholas-indy.org",
+    "sourceUrl": "https://www.st-nicholas-indy.org"
   },
   {
     "id": "serborth-343-6rt0a6n2a47l0deu7ftpaetarl@g",
@@ -1060,6 +1171,22 @@
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsnUFrpA9amPs74l7aY1Z3in9IiYUT3W_y007TchJ2SuAUj9xLoGW0x_HM6vO25nsCaIaiq5IoLsq_cVZLW6qxxtLkIUtDGmXsmZvLE3-RlwiprTAh6zcjIMIR7pkq0h1mUozjTYDiuhLyaU_I0FWQlkZcdd7G9iwueQ=="
   },
   {
+    "id": "serborth-341-search-2027-07-25-9",
+    "parishId": "serborth-341",
+    "title": {
+      "sr": "Serbian Day Picnic",
+      "en": "Serbian Day Picnic"
+    },
+    "description": {
+      "sr": "Annual parish Serbian Day Picnic hosted in Youngstown featuring traditional Serbian barbecue, pastries, cultural music, and fellowship.",
+      "en": "Annual parish Serbian Day Picnic hosted in Youngstown featuring traditional Serbian barbecue, pastries, cultural music, and fellowship."
+    },
+    "startIso": "2027-07-25T11:00:00",
+    "sourceType": "website",
+    "sourceLabel": "snfpaper.org",
+    "sourceUrl": "https://snfpaper.org/events/"
+  },
+  {
     "id": "ca-st-stefan-ottawa-search-2027-09-04-10",
     "parishId": "ca-st-stefan-ottawa",
     "title": {
@@ -1122,6 +1249,22 @@
     "sourceType": "website",
     "sourceLabel": "newgracanica.org",
     "sourceUrl": "https://newgracanica.org"
+  },
+  {
+    "id": "serborth-210-search-2027-09-17-8",
+    "parishId": "serborth-210",
+    "title": {
+      "sr": "SABOR 2027 Youth and Young Adult Conference",
+      "en": "SABOR 2027 Youth and Young Adult Conference"
+    },
+    "description": {
+      "sr": "Continental Serbian Orthodox Youth and Young Adult Conference for youth ages 16–30, organized with the blessing of Metropolitan Longin across Holy Resurrection Cathedral, New Gracanica Monastery, and Saint Sava Monastery.",
+      "en": "Continental Serbian Orthodox Youth and Young Adult Conference for youth ages 16–30, organized with the blessing of Metropolitan Longin across Holy Resurrection Cathedral, New Gracanica Monastery, and Saint Sava Monastery."
+    },
+    "startIso": "2027-09-17T09:00:00",
+    "sourceType": "website",
+    "sourceLabel": "newgracanica.org",
+    "sourceUrl": "https://newgracanica.org/sabor-2027-youth-and-young-adult-conference-guide/"
   },
   {
     "id": "serborth-268-search-2027-09-17-29",
