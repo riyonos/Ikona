@@ -145,6 +145,54 @@
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF76MqmO8UsZgo5xT10z9e-_cmru62rOsoSUCFnxR6qqg49Ba-pLuQ0Tbiy-JIIt4fGuG3bgHugD5z6PtJKEbdGmC_nDCAGqeDkeh5JqtrC55TdQTNofXUa_NWWvkT3U8G5zacL1zJObg=="
   },
   {
+    "id": "serborth-353-search-2027-01-06-0",
+    "parishId": "serborth-353",
+    "title": {
+      "sr": "Badnje Veče Dinner 2027",
+      "en": "Badnje Veče Dinner 2027"
+    },
+    "description": {
+      "sr": "Annual Badnje Veče parish family fasting dinner held in the fellowship hall following church services. Tickets are $25; children age 12 and under are free.",
+      "en": "Annual Badnje Veče parish family fasting dinner held in the fellowship hall following church services. Tickets are $25; children age 12 and under are free."
+    },
+    "startIso": "2027-01-06T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stnicholasmonroeville.org",
+    "sourceUrl": "https://www.stnicholasmonroeville.org/event/badnje-vece-dinner-2027/"
+  },
+  {
+    "id": "serborth-385-search-2027-01-06-1",
+    "parishId": "serborth-385",
+    "title": {
+      "sr": "Badnje Veče (Christmas Eve) Traditional Lenten Dinner",
+      "en": "Badnje Veče (Christmas Eve) Traditional Lenten Dinner"
+    },
+    "description": {
+      "sr": "Christmas Eve program starting with Church service at 6:00 PM, burning of the Badnjak (oak branch) at 6:45 PM, followed by a traditional Lenten dinner at 7:00 PM featuring bakalar (cod and potatoes). Tickets are $30 for adults 13+, free for children 12 and under.",
+      "en": "Christmas Eve program starting with Church service at 6:00 PM, burning of the Badnjak (oak branch) at 6:45 PM, followed by a traditional Lenten dinner at 7:00 PM featuring bakalar (cod and potatoes). Tickets are $30 for adults 13+, free for children 12 and under."
+    },
+    "startIso": "2027-01-06T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "samichael.org",
+    "sourceUrl": "https://www.samichael.org/event/badnje-vece-christmas-eve/"
+  },
+  {
+    "id": "serborth-309-search-2027-01-06-2",
+    "parishId": "serborth-309",
+    "title": {
+      "sr": "Christmas Eve Dinner & KSS Food Sale",
+      "en": "Christmas Eve Dinner & KSS Food Sale"
+    },
+    "description": {
+      "sr": "Annual Christmas Eve (Badnje veče) dinner hosted at St. Luke Serbian Orthodox Church following evening services. Dinner ($15) features fish, prebranac, cabbage salad, homemade pogača, and cookies. In addition, the Circle of Serbian Sisters (KSS) prepares holiday specialties available for sale including česnica, sarma, pihtije, gibanica, cheese rolls (kiflice), and cookies.",
+      "en": "Annual Christmas Eve (Badnje veče) dinner hosted at St. Luke Serbian Orthodox Church following evening services. Dinner ($15) features fish, prebranac, cabbage salad, homemade pogača, and cookies. In addition, the Circle of Serbian Sisters (KSS) prepares holiday specialties available for sale including česnica, sarma, pihtije, gibanica, cheese rolls (kiflice), and cookies."
+    },
+    "startIso": "2027-01-06T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "serbianchurchdc.org",
+    "sourceUrl": "https://serbianchurchdc.org/christmas-eve-dinner-vechera-na-badnje-veche/"
+  },
+  {
     "id": "serborth-414-search-2027-01-06-1",
     "parishId": "serborth-414",
     "title": {
@@ -407,6 +455,22 @@
     "sourceUrl": "https://snsn.ca"
   },
   {
+    "id": "ca-holy-trinity-montreal-search-2027-01-16-5",
+    "parishId": "ca-holy-trinity-montreal",
+    "title": {
+      "sr": "Serbian New Year's Party 2027 / Прослава српске Нове године 2027",
+      "en": "Serbian New Year's Party 2027 / Прослава српске Нове године 2027"
+    },
+    "description": {
+      "sr": "Serbian New Year celebration and fundraising dinner party held at 349 Av. Melville. Tickets are $120 ($70 tax receipt provided). Seating is limited.",
+      "en": "Serbian New Year celebration and fundraising dinner party held at 349 Av. Melville. Tickets are $120 ($70 tax receipt provided). Seating is limited."
+    },
+    "startIso": "2027-01-16T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "zeffy.com",
+    "sourceUrl": "https://www.zeffy.com/ticketing/proslava-srpske-nove-godine-2027"
+  },
+  {
     "id": "serborth-330-search-2027-01-16-5",
     "parishId": "serborth-330",
     "title": {
@@ -581,6 +645,22 @@
     "sourceType": "website",
     "sourceLabel": "zeffy.com",
     "sourceUrl": "https://www.zeffy.com/ticketing/proslava-srpske-nove-godine-2027--celebration-du-nouvel-an-serbe-2027"
+  },
+  {
+    "id": "serborth-309-search-2027-01-17-8",
+    "parishId": "serborth-309",
+    "title": {
+      "sr": "Annual Parish Assembly (Годишња скупштина)",
+      "en": "Annual Parish Assembly (Годишња скупштина)"
+    },
+    "description": {
+      "sr": "Annual Parish Assembly (Годишња скупштина Парохије) of St. Luke Serbian Orthodox Church following Divine Liturgy to review parish life, ministries, and annual reports.",
+      "en": "Annual Parish Assembly (Годишња скупштина Парохије) of St. Luke Serbian Orthodox Church following Divine Liturgy to review parish life, ministries, and annual reports."
+    },
+    "startIso": "2027-01-17T11:30:00",
+    "sourceType": "website",
+    "sourceLabel": "serbianchurchdc.org",
+    "sourceUrl": "https://serbianchurchdc.org"
   },
   {
     "id": "serborth-309-search-2027-01-17-24",
@@ -847,6 +927,22 @@
     "sourceUrl": "https://allevents.in/east%20chicago/sveti-sava-program/200027788481335"
   },
   {
+    "id": "serborth-237-search-2027-01-31-6",
+    "parishId": "serborth-237",
+    "title": {
+      "sr": "St. Sava Celebration & Banquet",
+      "en": "St. Sava Celebration & Banquet"
+    },
+    "description": {
+      "sr": "Annual patronal celebration of Saint Sava featuring 10:00 AM Divine Liturgy followed by a festive program and parish banquet.",
+      "en": "Annual patronal celebration of Saint Sava featuring 10:00 AM Divine Liturgy followed by a festive program and parish banquet."
+    },
+    "startIso": "2027-01-31T10:00:00",
+    "sourceType": "website",
+    "sourceLabel": "st-nicholas-indy.org",
+    "sourceUrl": "https://www.st-nicholas-indy.org"
+  },
+  {
     "id": "serborth-382-search-2027-01-31-31",
     "parishId": "serborth-382",
     "title": {
@@ -943,6 +1039,22 @@
     "sourceUrl": "https://stlserbianchurch.org/fish-fest/"
   },
   {
+    "id": "serborth-364-search-2027-02-13-4",
+    "parishId": "serborth-364",
+    "title": {
+      "sr": "Serbian Concert & Slava Celebration",
+      "en": "Serbian Concert & Slava Celebration"
+    },
+    "description": {
+      "sr": "Annual Slava concert and celebration (Sretenje Gospodnje) hosted by the Stevan Hristich Serbian Choir at St. Sava Serbian Orthodox Church (4436 E McKinley St), featuring guest choir St. Elijah from Aliquippa, PA. Doors open at 5:30 PM, followed by concert, dinner, live music, and dancing.",
+      "en": "Annual Slava concert and celebration (Sretenje Gospodnje) hosted by the Stevan Hristich Serbian Choir at St. Sava Serbian Orthodox Church (4436 E McKinley St), featuring guest choir St. Elijah from Aliquippa, PA. Doors open at 5:30 PM, followed by concert, dinner, live music, and dancing."
+    },
+    "startIso": "2027-02-13T17:30:00",
+    "sourceType": "website",
+    "sourceLabel": "allevents.in",
+    "sourceUrl": "https://allevents.in/phoenix/serbian-concert-and-slava-celebration"
+  },
+  {
     "id": "serborth-231-2bpklvcijreku3nae7ucncnka5@g",
     "parishId": "serborth-231",
     "title": {
@@ -974,6 +1086,22 @@
     "sourceType": "website",
     "sourceLabel": "westsrbdio.org",
     "sourceUrl": "https://westsrbdio.org/diocesandays/"
+  },
+  {
+    "id": "serborth-361-search-2027-02-19-9",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "Diocesan Days 2027 & Diocesan Assembly",
+      "en": "Diocesan Days 2027 & Diocesan Assembly"
+    },
+    "description": {
+      "sr": "30th Annual Diocesan Days Gathering and Biennial Diocesan Assembly featuring lectures by guest speakers Metropolitan Nikolaos of Mesogaia and Lavreotiki and Archimandrite Elisseos, Abbot of Simonopetra Monastery.",
+      "en": "30th Annual Diocesan Days Gathering and Biennial Diocesan Assembly featuring lectures by guest speakers Metropolitan Nikolaos of Mesogaia and Lavreotiki and Archimandrite Elisseos, Abbot of Simonopetra Monastery."
+    },
+    "startIso": "2027-02-19T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesandays"
   },
   {
     "id": "serborth-255-search-2027-02-19-2",
@@ -1153,6 +1281,22 @@
     "sourceUrl": "https://hrsoc.org/serve-on-the-executive-board-in-2027/"
   },
   {
+    "id": "serborth-210-search-2027-02-28-10",
+    "parishId": "serborth-210",
+    "title": {
+      "sr": "Annual Cathedral Assembly (Годишња скупштина)",
+      "en": "Annual Cathedral Assembly (Годишња скупштина)"
+    },
+    "description": {
+      "sr": "Annual Assembly of Holy Resurrection Cathedral for parishioners in good standing to elect the Executive Board and Auditing Board and plan parish ministries and events.",
+      "en": "Annual Assembly of Holy Resurrection Cathedral for parishioners in good standing to elect the Executive Board and Auditing Board and plan parish ministries and events."
+    },
+    "startIso": "2027-02-28T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "hrsoc.org",
+    "sourceUrl": "https://hrsoc.org"
+  },
+  {
     "id": "serborth-236-search-2027-03-03-10",
     "parishId": "serborth-236",
     "title": {
@@ -1167,6 +1311,22 @@
     "sourceType": "website",
     "sourceLabel": "nwiiwa.org",
     "sourceUrl": "https://nwiiwa.org/event/purse-bingo/"
+  },
+  {
+    "id": "serborth-236-search-2027-03-03-3",
+    "parishId": "serborth-236",
+    "title": {
+      "sr": "Designer Purse & Sunglass Bingo & St. Sava Bake Sale",
+      "en": "Designer Purse & Sunglass Bingo & St. Sava Bake Sale"
+    },
+    "description": {
+      "sr": "Fundraiser held at the St. Sava Serbian Orthodox Church hall (9191 Mississippi St). Includes 10 bingo games, light dinner, cash bar, and a dedicated homemade dessert bake sale hosted by St. Sava (cash only). Doors open at 4:30 PM; bingo starts at 5:30 PM.",
+      "en": "Fundraiser held at the St. Sava Serbian Orthodox Church hall (9191 Mississippi St). Includes 10 bingo games, light dinner, cash bar, and a dedicated homemade dessert bake sale hosted by St. Sava (cash only). Doors open at 4:30 PM; bingo starts at 5:30 PM."
+    },
+    "startIso": "2027-03-03T16:30:00",
+    "sourceType": "website",
+    "sourceLabel": "events.humanitix.com",
+    "sourceUrl": "https://events.humanitix.com/designer-purse-and-sunglass-bingo-fundraiser-2027"
   },
   {
     "id": "serborth-364-search-2027-03-11-21",
@@ -1296,6 +1456,22 @@
     "sourceType": "website",
     "sourceLabel": "westsrbdio.org",
     "sourceUrl": "https://westsrbdio.org/camp-st-sava/"
+  },
+  {
+    "id": "serborth-361-search-2027-07-04-7",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "Camp St. Sava Summer Camp 2027",
+      "en": "Camp St. Sava Summer Camp 2027"
+    },
+    "description": {
+      "sr": "Annual Serbian Orthodox summer camp organized by the Diocese of Western America at Saint Sava Mission in Jackson, CA. The 2027 season features Serbian Culture Camp (July 4–10) followed by Diocese camp weeks, offering arts and crafts, swimming, folk dancing, singing, talent show / skit night, and daily worship.",
+      "en": "Annual Serbian Orthodox summer camp organized by the Diocese of Western America at Saint Sava Mission in Jackson, CA. The 2027 season features Serbian Culture Camp (July 4–10) followed by Diocese camp weeks, offering arts and crafts, swimming, folk dancing, singing, talent show / skit night, and daily worship."
+    },
+    "startIso": "2027-07-04T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesan-events-in-2027/"
   },
   {
     "id": "serborth-308-search-2027-07-11-7",
