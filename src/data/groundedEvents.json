@@ -1310,5 +1310,181 @@
     "sourceType": "website",
     "sourceLabel": "hrsoc.org",
     "sourceUrl": "https://hrsoc.org"
+  },
+  {
+    "id": "serborth-385-search-2027-01-06-0",
+    "parishId": "serborth-385",
+    "title": {
+      "sr": "Badnje Veče (Christmas Eve) Service, Oak Burning & Lenten Dinner",
+      "en": "Badnje Veče (Christmas Eve) Service, Oak Burning & Lenten Dinner"
+    },
+    "description": {
+      "sr": "Badnje Veče celebration begins with church service at 6:00 PM, followed by the outdoor burning of the Badnjak (oak branch) at 6:45 PM and a traditional Lenten dinner (bakalar - cod and potatoes) in the parish hall at 7:00 PM. Tickets are $30 for adults (ages 13+) and free for children 12 and under.",
+      "en": "Badnje Veče celebration begins with church service at 6:00 PM, followed by the outdoor burning of the Badnjak (oak branch) at 6:45 PM and a traditional Lenten dinner (bakalar - cod and potatoes) in the parish hall at 7:00 PM. Tickets are $30 for adults (ages 13+) and free for children 12 and under."
+    },
+    "startIso": "2027-01-06T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNrKYmnsArkl6IQt5XJjs9QTT0NkvsT9o8CI1AOS0WTXgXdHSRVdzj0mGLHQvtOCvFi3CU_Qm5U_1Gb9qUIebcbr1fBtTC1NorYCYPpS2WNqU145zMmOYv5095HxAEkJ_HSwerWvArOg=="
+  },
+  {
+    "id": "serborth-414-search-2027-01-16-1",
+    "parishId": "serborth-414",
+    "title": {
+      "sr": "Srpska Nova Godina 2027 uz Budjenje Bend",
+      "en": "Srpska Nova Godina 2027 uz Budjenje Bend"
+    },
+    "description": {
+      "sr": "Serbian New Year party organized by the Saint Sava parish (1640 S San Gabriel Blvd), featuring live music by Buđenje Bend, dancing, and Serbian specialties from 8:00 PM to 11:45 PM.",
+      "en": "Serbian New Year party organized by the Saint Sava parish (1640 S San Gabriel Blvd), featuring live music by Buđenje Bend, dancing, and Serbian specialties from 8:00 PM to 11:45 PM."
+    },
+    "startIso": "2027-01-16T20:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzr8fmucKZqF_Sta11JYl52tFqFxb0QL_oNXT7COSJqG6lc9yguhitXLcv3ilb6N1SWQ8z_KL1PrVN3Dh0JtLWfgnbQudYqKdjWMwDPWEwzqxnrKyUHpW3RIMnjlXsdIHU2_jXBQMs6Ie_PKz59WVIrOQYQ7NLjYZYmJRoQO32b3F5QopoXG1V5FjWErjyVIVuzKLyCoMsFy_jw5VMJAdhVRQvQG0eTtFL3dxl"
+  },
+  {
+    "id": "ca-st-sava-edmonton-search-2027-01-16-2",
+    "parishId": "ca-st-sava-edmonton",
+    "title": {
+      "sr": "Pravoslavna / Srpska Nova Godina 2027",
+      "en": "Pravoslavna / Srpska Nova Godina 2027"
+    },
+    "description": {
+      "sr": "Annual Serbian New Year celebration held at the St. Sava Serbian Centre (12904 112 St NW). Doors open at 6:00 PM, formal dinner at 7:00 PM, and live music by the Balkan Express Band at 8:00 PM. Admission with dinner is $70; late entry (10 PM–midnight) is $40; seniors (65+) and youth (12–18) are $30; children under 12 are free.",
+      "en": "Annual Serbian New Year celebration held at the St. Sava Serbian Centre (12904 112 St NW). Doors open at 6:00 PM, formal dinner at 7:00 PM, and live music by the Balkan Express Band at 8:00 PM. Admission with dinner is $70; late entry (10 PM–midnight) is $40; seniors (65+) and youth (12–18) are $30; children under 12 are free."
+    },
+    "startIso": "2027-01-16T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGThge-dO6i9b3qzleQs_zFpP9jJBCmeLeByTPC72BFFpTH8ncYYUXShptQOPvS7aytekXhu996ZSrJb7ZU6xkngzZ8240I1AL8BrqIDhhRDOL8ZWD5-uy9AOs98D5p-zrC1QLNbCe4WArt4VOfGqOulmB-"
+  },
+  {
+    "id": "serborth-255-search-2027-03-19-3",
+    "parishId": "serborth-255",
+    "title": {
+      "sr": "Holy Trinity Fish Fest",
+      "en": "Holy Trinity Fish Fest"
+    },
+    "description": {
+      "sr": "Lenten Fish Fest fish fry hosted every Friday during Lent at Holy Trinity Serbian Orthodox Church (1910 Serbian Drive, St. Louis, MO) from 5:00 PM to 7:30 PM. Plates are $20 and include fried catfish, tilapia, baked cod, or shrimp with two sides, bread, dessert, and full bar service.",
+      "en": "Lenten Fish Fest fish fry hosted every Friday during Lent at Holy Trinity Serbian Orthodox Church (1910 Serbian Drive, St. Louis, MO) from 5:00 PM to 7:30 PM. Plates are $20 and include fried catfish, tilapia, baked cod, or shrimp with two sides, bread, dessert, and full bar service."
+    },
+    "startIso": "2027-03-19T17:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stlserbianchurch.org",
+    "sourceUrl": "https://stlserbianchurch.org/"
+  },
+  {
+    "id": "serborth-236-search-2027-03-03-4",
+    "parishId": "serborth-236",
+    "title": {
+      "sr": "Designer Purse & Sunglass Bingo Fundraiser with St. Sava Homemade Dessert Bake Sale",
+      "en": "Designer Purse & Sunglass Bingo Fundraiser with St. Sava Homemade Dessert Bake Sale"
+    },
+    "description": {
+      "sr": "Charity fundraiser held at St. Sava Serbian Orthodox Church featuring 10 bingo games, light dinner, cash bar, and a homemade dessert bake sale prepared by St. Sava (cash only). Doors open at 4:30 PM, bingo starts at 5:30 PM. Tickets $50–$85.",
+      "en": "Charity fundraiser held at St. Sava Serbian Orthodox Church featuring 10 bingo games, light dinner, cash bar, and a homemade dessert bake sale prepared by St. Sava (cash only). Doors open at 4:30 PM, bingo starts at 5:30 PM. Tickets $50–$85."
+    },
+    "startIso": "2027-03-03T16:30:00",
+    "sourceType": "website",
+    "sourceLabel": "events.humanitix.com",
+    "sourceUrl": "https://events.humanitix.com/designer-purse-and-sunglass-bingo-fundraiser-2027"
+  },
+  {
+    "id": "serborth-361-search-2027-02-20-5",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "Benefactors' Appreciation Dinner & Wine Tasting",
+      "en": "Benefactors' Appreciation Dinner & Wine Tasting"
+    },
+    "description": {
+      "sr": "Diocesan Days 2027 Benefactors' Appreciation Dinner honoring benefactors, sponsors, and Saint Sebastian Circle members. Features a wine tasting reception, festive dinner, expressions of gratitude, and fellowship with distinguished guest hierarchs and clergy.",
+      "en": "Diocesan Days 2027 Benefactors' Appreciation Dinner honoring benefactors, sponsors, and Saint Sebastian Circle members. Features a wine tasting reception, festive dinner, expressions of gratitude, and fellowship with distinguished guest hierarchs and clergy."
+    },
+    "startIso": "2027-02-20T19:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesandays"
+  },
+  {
+    "id": "serborth-361-search-2027-02-21-6",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "Grand Diocesan Banquet",
+      "en": "Grand Diocesan Banquet"
+    },
+    "description": {
+      "sr": "Diocesan Days 2027 Grand Diocesan Banquet, a festive celebratory gathering of clergy, faithful, parish representatives, and guests following the Hierarchical Divine Liturgy, featuring a keynote banquet address by Metropolitan Nikolaos of Mesogaia and Lavreotiki.",
+      "en": "Diocesan Days 2027 Grand Diocesan Banquet, a festive celebratory gathering of clergy, faithful, parish representatives, and guests following the Hierarchical Divine Liturgy, featuring a keynote banquet address by Metropolitan Nikolaos of Mesogaia and Lavreotiki."
+    },
+    "startIso": "2027-02-21T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesandays"
+  },
+  {
+    "id": "serborth-308-search-2027-07-11-7",
+    "parishId": "serborth-308",
+    "title": {
+      "sr": "St. Sava Shadeland Camp 2027",
+      "en": "St. Sava Shadeland Camp 2027"
+    },
+    "description": {
+      "sr": "Diocesan youth summer camping program running July 11 through August 7, 2027, held at the Most Holy Mother of God Serbian Orthodox Monastery grounds in Springboro.",
+      "en": "Diocesan youth summer camping program running July 11 through August 7, 2027, held at the Most Holy Mother of God Serbian Orthodox Monastery grounds in Springboro."
+    },
+    "startIso": "2027-07-11T09:00:00",
+    "sourceType": "website",
+    "sourceLabel": "easterndiocese.org",
+    "sourceUrl": "https://easterndiocese.org"
+  },
+  {
+    "id": "serborth-377-search-2027-01-16-8",
+    "parishId": "serborth-377",
+    "title": {
+      "sr": "Annual Crabfeed Fundraiser",
+      "en": "Annual Crabfeed Fundraiser"
+    },
+    "description": {
+      "sr": "Charity crab feed fundraiser held at Holy Trinity Serbian Orthodox Church hall featuring cracked crab dinner, pasta, wine, no-host bar, and silent and live auctions ($80 per person; drive-thru pickup available 3:00 PM–5:00 PM).",
+      "en": "Charity crab feed fundraiser held at Holy Trinity Serbian Orthodox Church hall featuring cracked crab dinner, pasta, wine, no-host bar, and silent and live auctions ($80 per person; drive-thru pickup available 3:00 PM–5:00 PM)."
+    },
+    "startIso": "2027-01-16T17:00:00",
+    "sourceType": "website",
+    "sourceLabel": "moraga-lions-club.org",
+    "sourceUrl": "https://www.moraga-lions-club.org"
+  },
+  {
+    "id": "serborth-361-search-2027-02-19-9",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "30th Annual Diocesan Days Gathering and Biennial Diocesan Assembly",
+      "en": "30th Annual Diocesan Days Gathering and Biennial Diocesan Assembly"
+    },
+    "description": {
+      "sr": "Diocesan gathering and assembly featuring the Diocesan Council meeting, Biennial Diocesan Assembly, an open forum, keynote lecture by Metropolitan Nikolaos of Mesogaia and Lavreotiki ('Welcoming Converts into the Orthodox Church'), spiritual address by Archimandrite Elisseos of Simonopetra, and a grand banquet.",
+      "en": "Diocesan gathering and assembly featuring the Diocesan Council meeting, Biennial Diocesan Assembly, an open forum, keynote lecture by Metropolitan Nikolaos of Mesogaia and Lavreotiki ('Welcoming Converts into the Orthodox Church'), spiritual address by Archimandrite Elisseos of Simonopetra, and a grand banquet."
+    },
+    "startIso": "2027-02-19T17:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesan-days-2027-event-page/"
+  },
+  {
+    "id": "serborth-361-search-2027-04-16-10",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "Diocesan K.S.S. Lenten Women's Retreat",
+      "en": "Diocesan K.S.S. Lenten Women's Retreat"
+    },
+    "description": {
+      "sr": "Annual Diocesan Kolo Srpskih Sestara (K.S.S.) Lenten spiritual retreat for women during the Fifth Week of Great Lent, organized under the auspices of the Serbian Orthodox Diocese of Western America.",
+      "en": "Annual Diocesan Kolo Srpskih Sestara (K.S.S.) Lenten spiritual retreat for women during the Fifth Week of Great Lent, organized under the auspices of the Serbian Orthodox Diocese of Western America."
+    },
+    "startIso": "2027-04-16T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/calendar-episcopal-feast-day/diocesan-events-in-2027/"
   }
 ]
