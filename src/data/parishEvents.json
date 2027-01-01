@@ -1,54 +1,5 @@
 [
   {
-    "id": "serborth-332-search-2026-12-31-3",
-    "parishId": "serborth-332",
-    "title": {
-      "sr": "Doček Nove Godine 2027 uz La Flavour",
-      "en": "Doček Nove Godine 2027 uz La Flavour"
-    },
-    "description": {
-      "sr": "New Year's Eve dinner and dance hosted at the St. George Event Center of St. George Serbian Orthodox Church, catered by Generations Catering with live music by La Flavour; doors open at 6:30 PM.",
-      "en": "New Year's Eve dinner and dance hosted at the St. George Event Center of St. George Serbian Orthodox Church, catered by Generations Catering with live music by La Flavour; doors open at 6:30 PM."
-    },
-    "startIso": "2026-12-31T18:30:00",
-    "sourceType": "website",
-    "sourceLabel": "chicagodesavanja.us",
-    "sourceUrl": "https://chicagodesavanja.us/events/docek-2027-uz-la-flavour-u-nort-kantonu-st-george-event-center/"
-  },
-  {
-    "id": "serborth-263-search-2026-12-31-3",
-    "parishId": "serborth-263",
-    "title": {
-      "sr": "Дочек Нове Године / New Year's Eve",
-      "en": "Дочек Нове Године / New Year's Eve"
-    },
-    "description": {
-      "sr": "New Year's Eve party hosted by St. Sava Serbian Orthodox Cathedral at American Serb Hall Banquet (5101 W Oklahoma Ave) running from 7:00 PM to 2:00 AM CST, featuring appetizers, dinner, open bar, and live music. Tickets start at $150.",
-      "en": "New Year's Eve party hosted by St. Sava Serbian Orthodox Cathedral at American Serb Hall Banquet (5101 W Oklahoma Ave) running from 7:00 PM to 2:00 AM CST, featuring appetizers, dinner, open bar, and live music. Tickets start at $150."
-    },
-    "startIso": "2026-12-31T19:00:00",
-    "sourceType": "website",
-    "sourceLabel": "stsava-milw.org",
-    "sourceUrl": "https://www.stsava-milw.org/"
-  },
-  {
-    "id": "serborth-231-78soll2do9h12bo3i2p80o7on8@g",
-    "parishId": "serborth-231",
-    "title": {
-      "sr": "No Folklore or Cultural Classes",
-      "en": "No Folklore or Cultural Classes"
-    },
-    "description": {
-      "sr": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL",
-      "en": "St Basil of Ostrog Serbian Orthodox Church — Mettawa/Lake Forest, IL"
-    },
-    "startIso": "2027-01-01T00:00:00",
-    "endIso": "2027-01-02T00:00:00",
-    "sourceType": "website",
-    "sourceLabel": "stbasilchurch.org",
-    "sourceUrl": "https://stbasilchurch.org/calendar/"
-  },
-  {
     "id": "serborth-231-search-2027-01-06-2",
     "parishId": "serborth-231",
     "title": {
@@ -239,6 +190,22 @@
     "sourceType": "website",
     "sourceLabel": "hrsoc.org",
     "sourceUrl": "https://hrsoc.org/nativity-2027/"
+  },
+  {
+    "id": "serborth-210-search-2027-01-06-0",
+    "parishId": "serborth-210",
+    "title": {
+      "sr": "Badnje Veče Blessing of the Yule Log & Lenten Meal",
+      "en": "Badnje Veče Blessing of the Yule Log & Lenten Meal"
+    },
+    "description": {
+      "sr": "Nativity Eve Great Compline with the Blessing of the Yule Log (Badnjak) at 7:00 PM, followed by a fellowship Lenten meal in the social hall.",
+      "en": "Nativity Eve Great Compline with the Blessing of the Yule Log (Badnjak) at 7:00 PM, followed by a fellowship Lenten meal in the social hall."
+    },
+    "startIso": "2027-01-06T19:00:00",
+    "sourceType": "website",
+    "sourceLabel": "holyresurrectioncathedral.org",
+    "sourceUrl": "https://holyresurrectioncathedral.org"
   },
   {
     "id": "serborth-231-search-2027-01-06-0",
@@ -921,6 +888,22 @@
     "sourceUrl": "https://stelijahaliquippa.com/sunday-school/"
   },
   {
+    "id": "serborth-343-search-2027-01-24-2",
+    "parishId": "serborth-343",
+    "title": {
+      "sr": "Sunday School Sveti Sava Program",
+      "en": "Sunday School Sveti Sava Program"
+    },
+    "description": {
+      "sr": "Annual Sveti Sava children's program and performance presented by the church Sunday School following Divine Liturgy, celebrating the patron saint of Serbian education and schools.",
+      "en": "Annual Sveti Sava children's program and performance presented by the church Sunday School following Divine Liturgy, celebrating the patron saint of Serbian education and schools."
+    },
+    "startIso": "2027-01-24T11:30:00",
+    "sourceType": "website",
+    "sourceLabel": "stelijahaliquippa.com",
+    "sourceUrl": "https://stelijahaliquippa.com/sunday-school/"
+  },
+  {
     "id": "ca-sts-peter-paul-oakville-search-2027-01-24-25",
     "parishId": "ca-sts-peter-paul-oakville",
     "title": {
@@ -1183,6 +1166,22 @@
     "sourceUrl": "https://www.snfpaper.org/event/kolo-folklore-group-festival/"
   },
   {
+    "id": "serborth-230-search-2027-02-06-1",
+    "parishId": "serborth-230",
+    "title": {
+      "sr": "“Kolo” Folklore Group Festival",
+      "en": "“Kolo” Folklore Group Festival"
+    },
+    "description": {
+      "sr": "Annual folklore festival hosted by the Kolo Folklore Group of St. Archangel Michael Serbian Orthodox Church in Lansing, Illinois, featuring traditional Serbian folklore dancing, music, and fellowship.",
+      "en": "Annual folklore festival hosted by the Kolo Folklore Group of St. Archangel Michael Serbian Orthodox Church in Lansing, Illinois, featuring traditional Serbian folklore dancing, music, and fellowship."
+    },
+    "startIso": "2027-02-06T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "snfpaper.org",
+    "sourceUrl": "https://www.snfpaper.org/event/kolo-folklore-group-festival/"
+  },
+  {
     "id": "serborth-382-search-2027-02-06-5",
     "parishId": "serborth-382",
     "title": {
@@ -1342,6 +1341,22 @@
     "sourceType": "website",
     "sourceLabel": "vertexaisearch.cloud.google.com",
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHN3Kzy73e-vyicmvAeQ4O2rpU_8ShlYiNqL8Vf9Z5MKCNqrN9oTOfPQ55ZAwTTxyvMubd5pXJew31daC1gP7NRtxQCDWsyudY-QiSNLudEHxqo56Ob8d6cig=="
+  },
+  {
+    "id": "serborth-361-search-2027-02-19-6",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "30th Annual Diocesan Days & Diocesan Assembly",
+      "en": "30th Annual Diocesan Days & Diocesan Assembly"
+    },
+    "description": {
+      "sr": "The 30th Annual Diocesan Days and Biennial Diocesan Assembly of the Serbian Orthodox Diocese of Western America features keynote lectures and open forums with guest speakers Metropolitan Nikolaos of Mesogaia and Lavreotiki and Archimandrite Elisseos of Simonopetra, along with diocesan business sessions, committee meetings, and hierarchical liturgies.",
+      "en": "The 30th Annual Diocesan Days and Biennial Diocesan Assembly of the Serbian Orthodox Diocese of Western America features keynote lectures and open forums with guest speakers Metropolitan Nikolaos of Mesogaia and Lavreotiki and Archimandrite Elisseos of Simonopetra, along with diocesan business sessions, committee meetings, and hierarchical liturgies."
+    },
+    "startIso": "2027-02-19T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesandays/"
   },
   {
     "id": "serborth-255-search-2027-02-19-2",
@@ -1842,6 +1857,22 @@
     "sourceUrl": "https://westsrbdio.org/camp-st-sava/"
   },
   {
+    "id": "serborth-361-search-2027-07-04-3",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "Camp St. Sava Serbian Culture Camp and Diocesan Summer Camp 2027",
+      "en": "Camp St. Sava Serbian Culture Camp and Diocesan Summer Camp 2027"
+    },
+    "description": {
+      "sr": "Annual diocesan summer camp and Serbian culture camp hosted by the Western American Diocese of the Serbian Orthodox Church at the St. Sava Mission, featuring religion classes, folk dancing, arts, athletics, and liturgical services.",
+      "en": "Annual diocesan summer camp and Serbian culture camp hosted by the Western American Diocese of the Serbian Orthodox Church at the St. Sava Mission, featuring religion classes, folk dancing, arts, athletics, and liturgical services."
+    },
+    "startIso": "2027-07-04T09:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesan-events-in-2027/"
+  },
+  {
     "id": "serborth-361-search-2027-07-04-7",
     "parishId": "serborth-361",
     "title": {
@@ -1883,6 +1914,22 @@
     "description": {
       "sr": "Diocesan youth summer camping program running July 11 through August 7, 2027, held at the Most Holy Mother of God Serbian Orthodox Monastery grounds in Springboro.",
       "en": "Diocesan youth summer camping program running July 11 through August 7, 2027, held at the Most Holy Mother of God Serbian Orthodox Monastery grounds in Springboro."
+    },
+    "startIso": "2027-07-11T09:00:00",
+    "sourceType": "website",
+    "sourceLabel": "easterndiocese.org",
+    "sourceUrl": "https://easterndiocese.org"
+  },
+  {
+    "id": "serborth-308-search-2027-07-11-4",
+    "parishId": "serborth-308",
+    "title": {
+      "sr": "St. Sava Shadeland Summer Camp 2027",
+      "en": "St. Sava Shadeland Summer Camp 2027"
+    },
+    "description": {
+      "sr": "Annual St. Sava Shadeland Summer Camp organized by the Eastern American Diocese of the Serbian Orthodox Church, running July 11 through August 7, 2027, featuring Orthodox education, recreation, and fellowship for children and youth.",
+      "en": "Annual St. Sava Shadeland Summer Camp organized by the Eastern American Diocese of the Serbian Orthodox Church, running July 11 through August 7, 2027, featuring Orthodox education, recreation, and fellowship for children and youth."
     },
     "startIso": "2027-07-11T09:00:00",
     "sourceType": "website",
@@ -1968,6 +2015,22 @@
     "sourceType": "website",
     "sourceLabel": "vertexaisearch.cloud.google.com",
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFjWgOA1_DhqZT396FOowIuNir650r9TA596LZ8OW0CSYzu7shVqwFpZGnUzBGz2ditp9_Z0g5LQ9zpzc7JEZv_G0pHPfFRwyok4uxJCKkGPS8YlP30NyVnkoWZNVU="
+  },
+  {
+    "id": "serborth-242-search-2027-09-11-5",
+    "parishId": "serborth-242",
+    "title": {
+      "sr": "2027 Annual Church Golf Outing",
+      "en": "2027 Annual Church Golf Outing"
+    },
+    "description": {
+      "sr": "Annual church golf tournament hosted by St. Lazarus Serbian Orthodox Church 'Ravanica' on Saturday, September 11, 2027. Registration tiers include $150 for individual golfers, $300 for twosomes, and $600 for foursomes.",
+      "en": "Annual church golf tournament hosted by St. Lazarus Serbian Orthodox Church 'Ravanica' on Saturday, September 11, 2027. Registration tiers include $150 for individual golfers, $300 for twosomes, and $600 for foursomes."
+    },
+    "startIso": "2027-09-11T08:00:00",
+    "sourceType": "website",
+    "sourceLabel": "app.perfectgolfevent.com",
+    "sourceUrl": "https://app.perfectgolfevent.com/33094-annual-church-golf-outing"
   },
   {
     "id": "serborth-242-search-2027-09-11-11",
