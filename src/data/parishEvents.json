@@ -1,5 +1,21 @@
 [
   {
+    "id": "serborth-369-search-2027-01-06-7",
+    "parishId": "serborth-369",
+    "title": {
+      "sr": "2027 Бадњи Дан & Божић",
+      "en": "2027 Бадњи Дан & Божић"
+    },
+    "description": {
+      "sr": "Serbian Orthodox Christmas Eve (Badnji Dan) and Christmas (Božić) celebrations at 7777 Sunset Ave. Jan 6 features Divine Liturgy at 9:00 AM, Christmas Eve service at 5:30 PM, blessing and burning of the Badnjak at 6:30 PM, children's choir, vruća rakija, and appetizers at 7:00 PM. Jan 7 features Nativity Divine Liturgy at 10:00 AM, česnica blessing at 11:30 AM, and potluck lunch at 12:00 PM.",
+      "en": "Serbian Orthodox Christmas Eve (Badnji Dan) and Christmas (Božić) celebrations at 7777 Sunset Ave. Jan 6 features Divine Liturgy at 9:00 AM, Christmas Eve service at 5:30 PM, blessing and burning of the Badnjak at 6:30 PM, children's choir, vruća rakija, and appetizers at 7:00 PM. Jan 7 features Nativity Divine Liturgy at 10:00 AM, česnica blessing at 11:30 AM, and potluck lunch at 12:00 PM."
+    },
+    "startIso": "2027-01-06T09:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRxMNLjche2lkXJH4lMw_5cxAV8Vn62Iva6IT_xZfW1ryBlhoUhU2I8EGy_hs7xOVeWks6VVuadO-ToEKNkapSgohWPz_6rxUN4fwN1CMUuGr2jW0lYbcihEJ-LDDxD5b6Dvabc3xy3YnG4Yo-p1miM82EHJnyhTO_yHJg4AbXscKE6TLet8MkRukLr1mu-Kwc6asiD09WRpICOTdFPlI4PGsgQaQOHn7TlLCc5R5m-TyZvu09oByyEz7kv_h8CA=="
+  },
+  {
     "id": "serborth-231-search-2027-01-06-2",
     "parishId": "serborth-231",
     "title": {
@@ -272,6 +288,22 @@
     "sourceUrl": "https://www.stsavapa.org/news/bozic-christmas-services"
   },
   {
+    "id": "serborth-350-search-2027-01-06-1",
+    "parishId": "serborth-350",
+    "title": {
+      "sr": "Badnje Veče & Blessing of the Badnjak",
+      "en": "Badnje Veče & Blessing of the Badnjak"
+    },
+    "description": {
+      "sr": "Christmas Eve festal gathering featuring the Blessing of the Badnjak (Yule Log) at 7:30 PM, Nativity Vigil at 8:00 PM, and a fellowship hour reception in the church hall at 901 Hartman St, McKeesport, PA.",
+      "en": "Christmas Eve festal gathering featuring the Blessing of the Badnjak (Yule Log) at 7:30 PM, Nativity Vigil at 8:00 PM, and a fellowship hour reception in the church hall at 901 Hartman St, McKeesport, PA."
+    },
+    "startIso": "2027-01-06T19:30:00",
+    "sourceType": "website",
+    "sourceLabel": "stsavapa.org",
+    "sourceUrl": "https://stsavapa.org/news/bozic-christmas-services"
+  },
+  {
     "id": "serborth-343-5v2cqsc7chs2enhcdqh37emhd1@g",
     "parishId": "serborth-343",
     "title": {
@@ -387,6 +419,23 @@
     "sourceType": "website",
     "sourceLabel": "saintsavacathedral.org",
     "sourceUrl": "https://saintsavacathedral.org"
+  },
+  {
+    "id": "serborth-350-2js2pouacafb6jn4q4vj20p8t4@g",
+    "parishId": "serborth-350",
+    "title": {
+      "sr": "Festal Matins!",
+      "en": "Festal Matins!"
+    },
+    "description": {
+      "sr": "St Sava Serbian Orthodox Church — Mckeesport, PA",
+      "en": "St Sava Serbian Orthodox Church — Mckeesport, PA"
+    },
+    "startIso": "2027-01-14T14:30:00",
+    "endIso": "2027-01-14T15:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stsavapa.org",
+    "sourceUrl": "http://www.stsavapa.org"
   },
   {
     "id": "ca-st-george-niagara-search-2027-01-15-8",
@@ -855,6 +904,23 @@
     "sourceUrl": "https://stbasilchurch.org/calendar/"
   },
   {
+    "id": "serborth-350-25n7mu1piptae3b2rbjka1qb7i@g",
+    "parishId": "serborth-350",
+    "title": {
+      "sr": "Festal Matins!",
+      "en": "Festal Matins!"
+    },
+    "description": {
+      "sr": "St Sava Serbian Orthodox Church — Mckeesport, PA",
+      "en": "St Sava Serbian Orthodox Church — Mckeesport, PA"
+    },
+    "startIso": "2027-01-20T14:30:00",
+    "endIso": "2027-01-20T15:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stsavapa.org",
+    "sourceUrl": "http://www.stsavapa.org"
+  },
+  {
     "id": "serborth-343-5fiklh3jttoqlr88spesues08h_R",
     "parishId": "serborth-343",
     "title": {
@@ -1214,6 +1280,23 @@
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGG4CHInRU3qZyKuopSa-qf1vbWIaLApc76DyScGtQrjDjFyXorU8nAp9JUkPh1X-erQzU0aRnTa_qUUoqvFDH1SIXVwXV5gWrbncl5jOuLhqSoUlp8m-Tl-sflmIa4K1jNVQUalGZKHjOgXSH_zjQ8BoDsF4EHPZbOvXIQhIPxiMjaN1hd8WdDxGuLbkN4mtN0zXz53ZYHUPU9mvN6rpJOUa-84UjcV89VP0eCXm8="
   },
   {
+    "id": "serborth-350-4mfng51ci4ds88s4edj2ts94ic@g",
+    "parishId": "serborth-350",
+    "title": {
+      "sr": "St. Sava Church Slava (After Liturgy)",
+      "en": "St. Sava Church Slava (After Liturgy)"
+    },
+    "description": {
+      "sr": "St Sava Serbian Orthodox Church — Mckeesport, PA",
+      "en": "St Sava Serbian Orthodox Church — Mckeesport, PA"
+    },
+    "startIso": "2027-02-07T16:30:00",
+    "endIso": "2027-02-07T18:00:00",
+    "sourceType": "website",
+    "sourceLabel": "stsavapa.org",
+    "sourceUrl": "http://www.stsavapa.org"
+  },
+  {
     "id": "serborth-361-search-2027-02-08-13",
     "parishId": "serborth-361",
     "title": {
@@ -1359,6 +1442,22 @@
     "sourceUrl": "https://westsrbdio.org/diocesandays/"
   },
   {
+    "id": "serborth-364-search-2027-02-19-8",
+    "parishId": "serborth-364",
+    "title": {
+      "sr": "2027 Diocesan Days",
+      "en": "2027 Diocesan Days"
+    },
+    "description": {
+      "sr": "30th Annual Western American Diocesan Days Gathering and Annual Assembly hosted at St. Sava Serbian Orthodox Church, 4436 E McKinley St, Phoenix, AZ, beginning at 4:00 PM MST.",
+      "en": "30th Annual Western American Diocesan Days Gathering and Annual Assembly hosted at St. Sava Serbian Orthodox Church, 4436 E McKinley St, Phoenix, AZ, beginning at 4:00 PM MST."
+    },
+    "startIso": "2027-02-19T16:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFR5i6ndxBH7WomWwQCOqlNEErIxMknZFlgG2_XiNpaz2obbHmHhYaK_eBpbNNx3z2WANyXmTrD1_xu7Qrb9zyvv26z2DtCnSuO3UvFEnNa0Q2O6owVyOTY73koSOvRl1LEMhZ3JdSR9hagAt0pE8R4Y6bOB9Q="
+  },
+  {
     "id": "serborth-255-search-2027-02-19-2",
     "parishId": "serborth-255",
     "title": {
@@ -1421,6 +1520,22 @@
     "sourceType": "website",
     "sourceLabel": "stnicholasmonroeville.org",
     "sourceUrl": "https://www.stnicholasmonroeville.org/8th-annual-purse-bash/"
+  },
+  {
+    "id": "serborth-364-search-2027-02-20-3",
+    "parishId": "serborth-364",
+    "title": {
+      "sr": "Diocesan Days Banquet & Program",
+      "en": "Diocesan Days Banquet & Program"
+    },
+    "description": {
+      "sr": "Diocesan Days Banquet and cultural program held during the 30th Diocesan Days Gathering of the Serbian Orthodox Diocese of Western America. Held at St. Sava Serbian Orthodox Church, 4436 E McKinley Street, Phoenix, AZ.",
+      "en": "Diocesan Days Banquet and cultural program held during the 30th Diocesan Days Gathering of the Serbian Orthodox Diocese of Western America. Held at St. Sava Serbian Orthodox Church, 4436 E McKinley Street, Phoenix, AZ."
+    },
+    "startIso": "2027-02-20T17:00:00",
+    "sourceType": "website",
+    "sourceLabel": "vertexaisearch.cloud.google.com",
+    "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFGPK2bdSoPfY7b23VCCFoj1MEdMbV_jE0dthnOsEElemMVrEjMZnsrx6VPP22FPrttFnW8b7tXtDkIQNwCcEY5CYqPfK0Io4DB8dj9SVAAg1WMeZ1eOYfje4="
   },
   {
     "id": "serborth-361-search-2027-02-20-16",
@@ -1616,6 +1731,22 @@
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdTeonDCgJIArBpP2WPAbIYsCAXzvBtNQ0mmvVWQWjsqFrnRX1CUjLxYQrZzY5lpO2S7r6ocBAZIGZCxvzOk3ZV6k-57dZbpI58UWF3dZuqL68f6aI7Y-BawfLmMPqUVUX_7-7DsOYDDkGfAxRKa0="
   },
   {
+    "id": "serborth-210-search-2027-02-28-6",
+    "parishId": "serborth-210",
+    "title": {
+      "sr": "Annual Cathedral Assembly (Skupština)",
+      "en": "Annual Cathedral Assembly (Skupština)"
+    },
+    "description": {
+      "sr": "Annual Parish Assembly (Skupština) of Holy Resurrection Cathedral to review parish life and elect the 2027 Executive Board and Auditing Board in person following liturgy.",
+      "en": "Annual Parish Assembly (Skupština) of Holy Resurrection Cathedral to review parish life and elect the 2027 Executive Board and Auditing Board in person following liturgy."
+    },
+    "startIso": "2027-02-28T12:00:00",
+    "sourceType": "website",
+    "sourceLabel": "hrsoc.org",
+    "sourceUrl": "https://hrsoc.org/serve-on-the-executive-board-in-2027/"
+  },
+  {
     "id": "serborth-236-search-2027-03-03-10",
     "parishId": "serborth-236",
     "title": {
@@ -1657,6 +1788,22 @@
     "description": {
       "sr": "Charity fundraiser held at St. Sava Serbian Orthodox Church featuring 10 bingo games, light dinner, cash bar, and a homemade dessert bake sale prepared by St. Sava (cash only). Doors open at 4:30 PM, bingo starts at 5:30 PM. Tickets $50–$85.",
       "en": "Charity fundraiser held at St. Sava Serbian Orthodox Church featuring 10 bingo games, light dinner, cash bar, and a homemade dessert bake sale prepared by St. Sava (cash only). Doors open at 4:30 PM, bingo starts at 5:30 PM. Tickets $50–$85."
+    },
+    "startIso": "2027-03-03T16:30:00",
+    "sourceType": "website",
+    "sourceLabel": "events.humanitix.com",
+    "sourceUrl": "https://events.humanitix.com/designer-purse-and-sunglass-bingo-fundraiser-2027"
+  },
+  {
+    "id": "serborth-236-search-2027-03-03-2",
+    "parishId": "serborth-236",
+    "title": {
+      "sr": "Homemade Dessert Bake Sale at Designer Purse & Sunglass Bingo",
+      "en": "Homemade Dessert Bake Sale at Designer Purse & Sunglass Bingo"
+    },
+    "description": {
+      "sr": "Event held at St. Sava Serbian Orthodox Church featuring a cash-only homemade dessert bake sale organized by St. Sava, along with a light dinner, cash bar, and designer bag/sunglass bingo. Doors open at 4:30 PM; tickets $50 member / $85 non-member.",
+      "en": "Event held at St. Sava Serbian Orthodox Church featuring a cash-only homemade dessert bake sale organized by St. Sava, along with a light dinner, cash bar, and designer bag/sunglass bingo. Doors open at 4:30 PM; tickets $50 member / $85 non-member."
     },
     "startIso": "2027-03-03T16:30:00",
     "sourceType": "website",
@@ -1841,6 +1988,22 @@
     "sourceUrl": "https://snfchicago.com/"
   },
   {
+    "id": "ca-st-simeon-calgary-search-2027-06-12-0",
+    "parishId": "ca-st-simeon-calgary",
+    "title": {
+      "sr": "Serbian Fest 2027",
+      "en": "Serbian Fest 2027"
+    },
+    "description": {
+      "sr": "Annual festival celebrating Serbian culture, food, and traditions with authentic cuisine, folklore dance performances, live music, soccer tournament, and cultural exhibits on church grounds.",
+      "en": "Annual festival celebrating Serbian culture, food, and traditions with authentic cuisine, folklore dance performances, live music, soccer tournament, and cultural exhibits on church grounds."
+    },
+    "startIso": "2027-06-12T10:00:00",
+    "sourceType": "website",
+    "sourceLabel": "serbianfest.ca",
+    "sourceUrl": "https://serbianfest.ca"
+  },
+  {
     "id": "serborth-361-search-2027-07-04-6",
     "parishId": "serborth-361",
     "title": {
@@ -1866,6 +2029,22 @@
     "description": {
       "sr": "Annual diocesan summer camp and Serbian culture camp hosted by the Western American Diocese of the Serbian Orthodox Church at the St. Sava Mission, featuring religion classes, folk dancing, arts, athletics, and liturgical services.",
       "en": "Annual diocesan summer camp and Serbian culture camp hosted by the Western American Diocese of the Serbian Orthodox Church at the St. Sava Mission, featuring religion classes, folk dancing, arts, athletics, and liturgical services."
+    },
+    "startIso": "2027-07-04T09:00:00",
+    "sourceType": "website",
+    "sourceLabel": "westsrbdio.org",
+    "sourceUrl": "https://westsrbdio.org/diocesan-events-in-2027/"
+  },
+  {
+    "id": "serborth-361-search-2027-07-04-5",
+    "parishId": "serborth-361",
+    "title": {
+      "sr": "Culture Camp & Diocesan Summer Camp",
+      "en": "Culture Camp & Diocesan Summer Camp"
+    },
+    "description": {
+      "sr": "Annual diocesan youth summer camp and culture camp hosted by the Serbian Orthodox Diocese of Western America at Saint Sava Mission in Jackson, California.",
+      "en": "Annual diocesan youth summer camp and culture camp hosted by the Serbian Orthodox Diocese of Western America at Saint Sava Mission in Jackson, California."
     },
     "startIso": "2027-07-04T09:00:00",
     "sourceType": "website",
@@ -2159,6 +2338,22 @@
     "sourceType": "website",
     "sourceLabel": "vertexaisearch.cloud.google.com",
     "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7XFLD2VneFc7KIYpGWbpvaClVzw8Q2VTzj_A_2lUPSoBO75LZYIZ0M1PFcA4BzwP42NMx5svXUGzRyBhETKuK355zT9JPPdhULkFw0AV5JFQRAOs="
+  },
+  {
+    "id": "serborth-214-search-2027-09-17-4",
+    "parishId": "serborth-214",
+    "title": {
+      "sr": "SABOR 2027 – Serbian Orthodox Youth and Young Adult Conference",
+      "en": "SABOR 2027 – Serbian Orthodox Youth and Young Adult Conference"
+    },
+    "description": {
+      "sr": "Continental youth and young adult conference (SABOR) organized by the Serbian Orthodox Diocese of New Gracanica and Midwestern America, featuring worship, spiritual discussions, workshops, and fellowship.",
+      "en": "Continental youth and young adult conference (SABOR) organized by the Serbian Orthodox Diocese of New Gracanica and Midwestern America, featuring worship, spiritual discussions, workshops, and fellowship."
+    },
+    "startIso": "2027-09-17T17:00:00",
+    "sourceType": "website",
+    "sourceLabel": "newgracanica.org",
+    "sourceUrl": "https://newgracanica.org/sabor-2027-chicago/"
   },
   {
     "id": "serborth-382-search-2027-10-09-0",
